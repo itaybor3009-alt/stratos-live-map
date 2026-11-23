@@ -46,15 +46,15 @@
       ".sx-modal{position:relative;width:100%;max-width:540px;height:min(640px,calc(100vh - 32px));display:flex;flex-direction:column;background:#12122a;border:1px solid #2a2a4a;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:sx-pop .28s cubic-bezier(.2,.9,.3,1.2)}",
       "@keyframes sx-pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}",
       "@media (max-width:600px){.sx-ov{padding:0}.sx-modal{max-width:none;height:100%;border-radius:0;border:0}}",
-      ".sx-head{position:relative;padding:18px 22px 16px;background:linear-gradient(100deg,#2e1065,#4338ca 60%,#1d4ed8);flex:none}",
+      ".sx-head{position:relative;padding:18px 22px 16px;background:linear-gradient(100deg,#7c3aed,#6366f1 55%,#3b82f6);flex:none}",
       ".sx-head h2{margin:0;font-weight:900;font-size:20px;letter-spacing:.3px;color:#fff}",
-      ".sx-head p{margin:4px 0 0;font-size:13px;color:#c7d2fe}",
+      ".sx-head p{margin:4px 0 0;font-size:13px;color:#ede9fe}",
       ".sx-tline{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#ef4444 30%,#ef4444 70%,transparent)}",
       ".sx-x{position:absolute;top:10px;right:12px;width:34px;height:34px;background:none;border:0;color:#c7d2fe;font-size:24px;line-height:1;cursor:pointer;border-radius:8px}",
       ".sx-x:hover{background:rgba(255,255,255,.1)}",
       ".sx-dots{display:flex;justify-content:center;gap:9px;padding:14px 0 4px;flex:none}",
       ".sx-dot{width:9px;height:9px;border-radius:50%;background:#33335a;border:0;padding:0;cursor:default;transition:all .25s}",
-      ".sx-dot.sx-done{background:#7c3aed;cursor:pointer}",
+      ".sx-dot.sx-done{background:#a78bfa;cursor:pointer}",
       ".sx-dot.sx-cur{background:#ef4444;width:24px;border-radius:5px}",
       ".sx-steptitle{text-align:center;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#94a3b8;padding-bottom:8px;flex:none}",
       ".sx-view{flex:1;overflow:hidden;position:relative}",
@@ -67,7 +67,7 @@
       ".sx-f input[type=text],.sx-f input[type=url],.sx-f input[type=email],.sx-f select,.sx-f textarea{width:100%;box-sizing:border-box;background:#0d0d22;border:1px solid #2a2a4a;border-radius:10px;padding:11px 12px;color:#e2e8f0;font:inherit;font-size:14px}",
       ".sx-f select{appearance:auto;color-scheme:dark}",
       ".sx-f textarea{resize:vertical;min-height:84px}",
-      ".sx-f input:focus,.sx-f select:focus,.sx-f textarea:focus{outline:none;border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.25)}",
+      ".sx-f input:focus,.sx-f select:focus,.sx-f textarea:focus{outline:none;border-color:#a78bfa;box-shadow:0 0 0 3px rgba(167,139,250,.28)}",
       ".sx-f.sx-bad input,.sx-f.sx-bad select,.sx-f.sx-bad textarea,.sx-f.sx-bad .sx-file,.sx-f.sx-bad .sx-choices{border-color:#ef4444}",
       ".sx-err{font-size:12px;color:#f87171;min-height:0}",
       ".sx-hint{font-size:12px;color:#94a3b8}",
@@ -75,30 +75,58 @@
       ".sx-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}",
       "@media (max-width:600px){.sx-row{grid-template-columns:1fr}}",
       ".sx-file{display:flex;align-items:center;gap:12px;background:#0d0d22;border:1px dashed #2a2a4a;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;color:#94a3b8}",
-      ".sx-file:hover{border-color:#7c3aed}",
+      ".sx-file:hover{border-color:#a78bfa}",
       ".sx-file .sx-btn{background:#1e1b4b;color:#e0e7ff;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:700;letter-spacing:.6px;flex:none}",
       ".sx-file img{width:44px;height:44px;object-fit:contain;background:#f1f5f9;border-radius:6px;flex:none}",
       ".sx-choices{display:flex;gap:8px;flex-wrap:wrap;border:1px solid transparent;border-radius:10px}",
       ".sx-choices label{flex:1;min-width:110px}",
       ".sx-choices input{position:absolute;opacity:0;pointer-events:none}",
       ".sx-choices span{display:block;text-align:center;padding:11px 10px;border:1px solid #2a2a4a;border-radius:10px;background:#0d0d22;cursor:pointer;font-size:14px;font-weight:600;transition:all .15s}",
-      ".sx-choices input:checked+span{border-color:#7c3aed;background:#2e1065;color:#fff}",
+      ".sx-choices input:checked+span{border-color:#a78bfa;background:linear-gradient(100deg,rgba(139,92,246,.45),rgba(59,130,246,.45));color:#fff}",
       ".sx-choices input:focus-visible+span{box-shadow:0 0 0 3px rgba(124,58,237,.35)}",
+      ".sx-side label{min-width:180px}",
+      ".sx-side span{display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px 14px}",
+      ".sx-side b{font-size:14px}.sx-side small{font-size:12px;font-weight:500;color:#a5b4fc}",
+      ".sx-side input:checked+span small{color:#ede9fe}",
+      ".sx-pickwrap{display:grid;gap:8px;margin-top:6px}",
+      ".sx-pickwrap[hidden]{display:none}",
+      ".sx-pickwrap>span{font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#94a3b8}",
+      ".sx-pills{display:flex;flex-wrap:wrap;gap:8px}",
+      ".sx-pills label{position:relative}",
+      ".sx-pills input{position:absolute;opacity:0;pointer-events:none}",
+      ".sx-pills span{display:block;padding:9px 14px;border:1px solid #2f2f5a;border-radius:999px;background:#0d0d22;cursor:pointer;font-size:13.5px;font-weight:600;color:#dbe1f0;transition:all .15s}",
+      ".sx-pills span:hover{border-color:#a78bfa}",
+      ".sx-pills input:checked+span{border-color:#c4b5fd;background:linear-gradient(100deg,#8b5cf6,#3b82f6);color:#fff;box-shadow:0 4px 14px rgba(139,92,246,.35)}",
+      ".sx-pills input:focus-visible+span{box-shadow:0 0 0 3px rgba(167,139,250,.45)}",
+      ".sx-f.sx-bad .sx-pills span{border-color:#ef4444}",
       ".sx-sep{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#c4b5fd;margin-top:4px;padding-top:12px;border-top:1px solid #23234a}",
       ".sx-sep:first-of-type{border-top:0;padding-top:0}",
-      ".sx-rev{border:1px solid #23234a;border-radius:12px;padding:12px 14px;background:#0f0f26}",
-      ".sx-rev-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}",
-      ".sx-rev-h b{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#c4b5fd}",
-      ".sx-rev-h button{background:none;border:0;color:#a5b4fc;font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:2px 4px}",
-      ".sx-rev-h button:hover{color:#fff;text-decoration:underline}",
-      ".sx-rev dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:5px 10px;font-size:13px}",
-      ".sx-rev dt{color:#94a3b8}.sx-rev dd{margin:0;color:#e2e8f0;word-break:break-word;white-space:pre-wrap}",
-      ".sx-rev img{max-width:80px;max-height:40px;background:#f1f5f9;border-radius:4px;padding:2px}",
+      ".sx-review{display:grid;gap:18px;padding-bottom:6px}",
+      ".sx-hero{display:flex;gap:16px;align-items:center;padding:18px;border-radius:14px;background:linear-gradient(120deg,rgba(139,92,246,.28),rgba(59,130,246,.22));border:1px solid rgba(167,139,250,.45)}",
+      ".sx-hero .sx-logo{width:72px;height:72px;flex:none;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}",
+      ".sx-hero .sx-logo img{max-width:62px;max-height:62px;object-fit:contain}",
+      ".sx-hero h4{margin:0;font-size:20px;font-weight:900;color:#fff}",
+      ".sx-hero a{color:#c4b5fd;font-size:13px;text-decoration:none;word-break:break-all}",
+      ".sx-hero p{margin:6px 0 0;font-size:13px;color:#dbe1f0;line-height:1.45}",
+      ".sx-rev{position:relative;border-radius:14px;padding:16px 18px 16px 20px;background:#16163a;border:1px solid #26265a;overflow:hidden}",
+      ".sx-rev:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc)}",
+      ".sx-rev-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}",
+      ".sx-rev-h b{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--acc)}",
+      ".sx-edit{background:rgba(255,255,255,.06);border:1px solid #33336a;color:#e0e7ff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:5px 12px;border-radius:999px}",
+      ".sx-edit:hover{border-color:#c4b5fd;color:#fff}",
+      ".sx-rev ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}",
+      ".sx-rev li{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.4}",
+      ".sx-rev li:before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc);transform:translateY(-1px)}",
+      ".sx-rev li em{font-style:normal;color:#94a3b8;flex:none;min-width:120px}",
+      ".sx-rev li span{color:#f1f5f9;font-weight:600;word-break:break-word;white-space:pre-wrap}",
+      ".sx-rev li span.sx-chip{display:inline-block;padding:3px 11px;border-radius:999px;background:var(--accbg);border:1px solid var(--acc);color:#fff;font-size:13px;font-weight:700;white-space:normal}",
+      ".sx-none{color:#64748b;font-size:13px;font-style:italic;font-weight:500}",
+      "@media (max-width:600px){.sx-rev li{flex-wrap:wrap}.sx-rev li em{min-width:0}.sx-hero{flex-wrap:wrap}}",
       ".sx-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px;border-top:1px solid #23234a;background:#101026}",
       ".sx-back{background:none;border:1px solid #2a2a4a;color:#cbd5e1;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}",
-      ".sx-back:hover{border-color:#7c3aed;color:#fff}",
+      ".sx-back:hover{border-color:#a78bfa;color:#fff}",
       ".sx-back[hidden]{display:block;visibility:hidden}",
-      ".sx-next{margin-left:auto;border:0;border-radius:10px;padding:12px 22px;background:linear-gradient(100deg,#6d28d9,#2563eb);color:#fff;font:inherit;font-weight:800;font-size:14px;letter-spacing:1px;cursor:pointer}",
+      ".sx-next{margin-left:auto;border:0;border-radius:10px;padding:12px 22px;background:linear-gradient(100deg,#8b5cf6,#3b82f6);color:#fff;font:inherit;font-weight:800;font-size:14px;letter-spacing:1px;cursor:pointer}",
       ".sx-next:hover{filter:brightness(1.12)}.sx-next:disabled{opacity:.6;cursor:wait}",
       ".sx-formerr{font-size:13px;color:#f87171;text-align:center;padding:0 22px 6px;flex:none}",
       ".sx-thanks{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}",
@@ -122,7 +150,7 @@
         { k: "blurb", t: "textarea", l: "Short description", req: 1, max: 300, ph: "What does your company do?" },
       ]},
       { title: "Where you fit", sub: "Helps us place you in the right section.", fields: [
-        { k: "industry", t: "select", l: "Industry", req: 1, groups: O.industryGroups },
+        { k: "industry", t: "industry", l: "Your sector", req: 1 },
         { k: "companyType", t: "choice", l: "Company type", req: 1, opts: O.companyType },
         { k: "stealth", t: "choice", l: "Are you in stealth mode?", req: 1, opts: ["yes", "no"], names: { yes: "Yes", no: "No" } },
       ]},
@@ -152,6 +180,11 @@
       { title: "Review & apply", review: true, fields: [] },
     ];
 
+    // Industry is picked in two parts (side, then sector) but saved as ONE Airtable value
+    var SIDES = [
+      { name: "Technology company", desc: "You build products, tech or solutions", group: O.industryGroups[0] },
+      { name: "Investor or ecosystem", desc: "Funds, primes, government, programs", group: O.industryGroups[1] },
+    ];
     var data = {};       // answers
     var logo = null;     // { name, type, data(dataURL) }
     var cur = 0, maxSeen = 0, startedAt = 0, sending = false;
@@ -164,7 +197,7 @@
     b.setAttribute("aria-label", "Add your company");
     b.innerHTML =
       '<div class="sx-float"><svg viewBox="0 0 200 200" aria-hidden="true"><defs>' +
-      '<radialGradient id="sx-fill" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#5b21b6"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient>' +
+      '<radialGradient id="sx-fill" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b82f6"/></radialGradient>' +
       '<radialGradient id="sx-shine" cx="35%" cy="25%" r="35%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
       '<filter id="sx-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
       '<circle cx="100" cy="100" r="80" fill="url(#sx-fill)"/><circle cx="100" cy="100" r="80" fill="url(#sx-shine)"/>' +
@@ -269,6 +302,14 @@
       if (f.sep) return '<div class="sx-sep">' + esc(f.sep) + "</div>";
       var id = "sx-" + f.k, h = '<div class="sx-f" data-k="' + f.k + '">';
       var lab = '<span>' + esc(f.l) + (f.req ? "" : ' <em style="text-transform:none;font-style:normal;color:#64748b">(optional)</em>') + "</span>";
+      if (f.t === "industry") {
+        h += '<span>Which side are you on?</span><div class="sx-choices sx-side" role="radiogroup" aria-label="Which side are you on?">';
+        SIDES.forEach(function (sd, i) {
+          h += '<label><input type="radio" name="industrySide" value="' + i + '"><span><b>' + esc(sd.name) + '</b><small>' + esc(sd.desc) + "</small></span></label>";
+        });
+        h += '</div><div class="sx-pickwrap" hidden><span>' + esc(f.l) + '</span><div class="sx-pills" role="radiogroup" aria-label="' + esc(f.l) + '"></div></div>';
+        return h + '<div class="sx-err"></div></div>';
+      }
       if (f.t === "choice") {
         h += lab + '<div class="sx-choices" role="radiogroup" aria-label="' + esc(f.l) + '">';
         f.opts.forEach(function (o) {
@@ -326,8 +367,17 @@
         data[t.name] = t.value;
         var f = t.closest(".sx-f"); if (f) { f.classList.remove("sx-bad"); f.querySelector(".sx-err").textContent = ""; }
         if (t.name === "ownership") syncConditional();
+        if (t.name === "industrySide") renderPills(+t.value);
       }
     });
+    function renderPills(side) {
+      var g = SIDES[side].group.options, wrap = $(".sx-pickwrap"), box = $(".sx-pills");
+      if (g.indexOf(data.industry) < 0) data.industry = "";
+      box.innerHTML = g.map(function (o) {
+        return '<label><input type="radio" name="industry" value="' + esc(o) + '"' + (data.industry === o ? " checked" : "") + "><span>" + esc(label(o)) + "</span></label>";
+      }).join("");
+      wrap.hidden = false;
+    }
     function updateCount(t) { var c = t.parentNode.querySelector(".sx-count"); if (c) c.textContent = t.value.length + " / " + t.maxLength; }
     Array.prototype.forEach.call(ov.querySelectorAll("textarea"), updateCount);
 
@@ -396,25 +446,45 @@
 
     /* ───────────────────────── review ───────────────────────── */
     function buildReview() {
-      var box = $(".sx-review"), html = "";
-      STEPS.slice(0, -1).forEach(function (s, i) {
-        var rows = s.fields.filter(function (f) { return f.k && (!f.when || f.when(data)); }).map(function (f) {
-          var v;
-          if (f.k === "logo") v = logo ? '<img src="' + esc(logo.data) + '" alt="">' : "—";
-          else {
-            var raw = (data[f.k] || "").trim();
-            if (f.names) raw = f.names[raw] || raw;
-            if (raw === "N/A" && f.k === "companyType") raw = "Other / N/A";
-            v = raw ? esc(label(raw)) : '<span style="color:#64748b">—</span>';
-          }
-          var name = f.grp ? "Contact " + f.grp + " " + f.l.toLowerCase() : f.l;
-          return "<dt>" + esc(name) + "</dt><dd>" + v + "</dd>";
-        });
-        if (s.fields.some(function (f) { return f.grp; }) && !rows.length) return;
-        html += '<div class="sx-rev"><div class="sx-rev-h"><b>' + esc(s.title) + '</b><button type="button" data-go="' + i + '">Edit</button></div><dl>' + rows.join("") + "</dl></div>";
+      var box = $(".sx-review");
+      var val = function (k) { return (data[k] || "").trim(); };
+      var li = function (lab, v, chip) {
+        return "<li><em>" + esc(lab) + "</em>" + (v ? "<span" + (chip ? ' class="sx-chip"' : "") + ">" + esc(v) + "</span>" : '<span class="sx-none">—</span>') + "</li>";
+      };
+      var card = function (title, step, acc, accbg, inner) {
+        return '<div class="sx-rev" style="--acc:' + acc + ";--accbg:" + accbg + '"><div class="sx-rev-h"><b>' + esc(title) + '</b><button type="button" class="sx-edit" data-go="' + step + '">Edit</button></div>' + inner + "</div>";
+      };
+      var html = "";
+
+      // company — a hero card, close to how it will look on the map
+      html += '<div class="sx-hero"><div class="sx-logo">' + (logo ? '<img src="' + esc(logo.data) + '" alt="">' : "") + "</div><div>" +
+        "<h4>" + esc(val("name") || "—") + "</h4>" +
+        (val("website") ? '<a href="' + esc(val("website")) + '" target="_blank" rel="noopener">' + esc(val("website").replace(/^https?:\/\//, "")) + "</a>" : "") +
+        "<p>" + esc(val("blurb")) + '</p></div><button type="button" class="sx-edit" data-go="0" style="align-self:flex-start;margin-left:auto">Edit</button></div>';
+
+      var stealth = val("stealth") === "yes" ? "Yes" : val("stealth") === "no" ? "No" : "";
+      var type = val("companyType") === "N/A" ? "Other / N/A" : val("companyType");
+      html += card("Where you fit", 1, "#a78bfa", "rgba(167,139,250,.2)", "<ul>" +
+        li("Sector", label(val("industry")), true) + li("Company type", type, true) + li("Stealth mode", stealth, true) + "</ul>");
+
+      html += card("Ownership & funding", 2, "#60a5fa", "rgba(96,165,250,.2)", "<ul>" +
+        li("Ownership", val("ownership"), true) +
+        (O.needsOwnershipNote.indexOf(val("ownership")) > -1 ? li("Ticker / acquirer", val("ownershipNote")) : "") +
+        li("Funding stage", val("fundingStage"), true) + li("Funding details", val("fundingNotes")) + "</ul>");
+
+      html += card("Main contact", 3, "#f472b6", "rgba(244,114,182,.2)", "<ul>" +
+        li("Name", val("c1Name")) + li("Role", val("c1Role")) + li("Email", val("c1Email")) +
+        li("LinkedIn", val("c1LinkedIn").replace(/^https?:\/\/(www\.)?/, "")) + "</ul>");
+
+      var extra = [2, 3].filter(function (n) { return val("c" + n + "Name"); }).map(function (n) {
+        var who = val("c" + n + "Name") + (val("c" + n + "Role") ? " — " + val("c" + n + "Role") : "");
+        var link = val("c" + n + "LinkedIn").replace(/^https?:\/\/(www\.)?/, "");
+        return "<li><span>" + esc(who) + (link ? '<br><small style="color:#94a3b8;font-weight:500">' + esc(link) + "</small>" : "") + "</span></li>";
       });
+      html += card("More contacts", 4, "#2dd4bf", "rgba(45,212,191,.2)",
+        extra.length ? "<ul>" + extra.join("") + "</ul>" : '<div class="sx-none">No extra contacts added</div>');
+
       box.innerHTML = html;
-      box.style.display = "grid"; box.style.gap = "12px";
       Array.prototype.forEach.call(box.querySelectorAll("[data-go]"), function (btn) {
         btn.addEventListener("click", function () { go(+btn.getAttribute("data-go")); });
       });
