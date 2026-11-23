@@ -71,5 +71,5 @@ const EXPECT = {
   const extra = t.fields.filter((x) => !(x.name in EXPECT)).map((x) => `${x.name} (${x.type})`);
   if (extra.length) console.log(`\nOther columns (fine, the form leaves them empty): ${extra.join(", ")}`);
   console.log(problems ? `\n✗ ${problems} problem(s) to fix before going live.` : "\n✓ Queue table matches the form.");
-  process.exit(problems ? 1 : 0);
+  process.exitCode = problems ? 1 : 0;
 })().catch((e) => { console.log("✗ Error:", e.message); process.exit(1); });
