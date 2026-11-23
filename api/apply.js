@@ -201,3 +201,6 @@ module.exports = async (req, res) => {
     res.status(500).json({ ok: false, error: "server" });
   }
 };
+
+// exposed for scripts/check-queue.js
+module.exports.FIELDS = N;
