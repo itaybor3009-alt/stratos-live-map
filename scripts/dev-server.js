@@ -16,8 +16,7 @@ const LIVE = "https://stratos-live-map.vercel.app";
 const SAVE = process.argv.includes("--save");
 const envFile = path.join(ROOT, ".env.local");
 if (fs.existsSync(envFile)) {
-  for (const line of fs.readFileSync(envFile, "utf8").split(/?
-/)) {
+  for (const line of fs.readFileSync(envFile, "utf8").split(/\r?\n/)) {
     const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/);
     if (m && m[2] && !process.env[m[1]]) process.env[m[1]] = m[2];
   }
