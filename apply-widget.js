@@ -178,14 +178,19 @@
           { name: "Publicly listed", desc: "Traded on a stock exchange", group: O.fundingGroups[1] },
           { name: "Investor / fund", desc: "Fund size under management", group: O.fundingGroups[2] },
         ],
-          // earlier answers narrow which kind of funding stage applies
+          // Earlier answers decide which kind applies — matches how the Companies
+          // table is filled in (checked against all records, Nov 2026):
+          //   investor sectors → fund size (AUM) · Public → stock exchange
+          //   Private / Acquired / JV / State-owned → round or maturity
+          //   other N/A entities (government, programs) → always "Unknown", so we skip the question
           allowed: function (d) {
             if (O.investorIndustries.indexOf(d.industry) > -1) return [2];
             if (d.ownership === "Public") return [1];
-            if (d.ownership === "Private" || d.ownership === "Acquired") return [0];
-            return [0, 1, 2];
-          } },
-        { k: "fundingNotes", t: "textarea", l: "Funding details", req: 1, max: 1000, ph: "Who invested and how much? e.g. $4M seed led by …" },
+            if (d.ownership === "N/A") return [];
+            return [0];
+          },
+          auto: function (d) { return O.fundingNotNeeded(d) ? "Unknown" : null; } },
+        { k: "fundingNotes", t: "textarea", l: "Funding details", req: 1, when: function (d) { return !O.fundingNotNeeded(d); }, max: 1000, ph: "Who invested and how much? e.g. $4M seed led by …" },
       ]},
       { title: "Main contact", sub: "Who should Stratos talk to?", fields: [
         { k: "c1Name", t: "text", l: "Full name", req: 1 },
@@ -396,7 +401,7 @@
         if (t.name === "ownership") syncConditional();
         var tw = TWO[t.name.replace(/Side$/, "")];
         if (tw && /Side$/.test(t.name)) renderPills(tw, +t.value);
-        if (t.name === "industry" || t.name === "ownership") syncTwo();
+        if (t.name === "industry" || t.name === "ownership") { syncTwo(); syncConditional(); }
       }
     });
     var TWO = {};
@@ -418,6 +423,10 @@
     function syncTwo() {
       Object.keys(TWO).forEach(function (k) {
         var f = TWO[k], w = wrapOf(f), all = f.sides.map(function (_, i) { return i; });
+        var autoVal = f.auto ? f.auto(data) : null;
+        w.style.display = autoVal ? "none" : "";
+        if (autoVal) { data[k] = autoVal; data[k + "Side"] = ""; return; }
+        if (data[k] === "Unknown" && f.auto && !w.querySelector('input[name="' + k + '"]:checked')) data[k] = "";
         var ok = f.allowed ? f.allowed(data) : all;
         var labels = w.querySelectorAll(".sx-side label");
         Array.prototype.forEach.call(labels, function (l, i) { l.hidden = ok.indexOf(i) < 0; });
@@ -486,6 +495,7 @@
         if (!f.k) return;
         var wrap = ov.querySelector('.sx-f[data-k="' + f.k + '"]');
         if (f.when && !f.when(data)) return;
+        if (f.auto && f.auto(data)) return;
         if (f.t === "url") fixUrl(f.k);
         var v = f.k === "logo" ? logo : (data[f.k] || "").trim();
         var msg = "";
@@ -532,7 +542,8 @@
       html += card("Ownership & funding", 2, "#60a5fa", "rgba(96,165,250,.2)", "<ul>" +
         li("Ownership", val("ownership"), true) +
         (O.needsOwnershipNote.indexOf(val("ownership")) > -1 ? li("Ticker / acquirer", val("ownershipNote")) : "") +
-        li("Funding stage", val("fundingStage"), true) + li("Funding details", val("fundingNotes")) + "</ul>");
+        li("Funding stage", O.fundingNotNeeded(data) ? "Not applicable" : val("fundingStage"), true) +
+        (O.fundingNotNeeded(data) ? "" : li("Funding details", val("fundingNotes"))) + "</ul>");
 
       html += card("Main contact", 3, "#f472b6", "rgba(244,114,182,.2)", "<ul>" +
         li("Name", val("c1Name")) + li("Role", val("c1Role")) + li("Email", val("c1Email")) +

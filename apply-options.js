@@ -64,6 +64,11 @@
     needsOwnershipNote: ["Public", "Acquired"],
     // Industries that are investors (their funding stage is a fund size)
     investorIndustries: ["Israeli Investors", "Foreign Investors"],
+    // Government units, programs and other N/A-owned non-investors have no funding stage
+    // (every such record in Companies is "Unknown"), so the form fills it in for them.
+    fundingNotNeeded: function (d) {
+      return d.ownership === "N/A" && ["Israeli Investors", "Foreign Investors"].indexOf(d.industry) < 0;
+    },
     // Display-only fixes for Airtable option names (the saved value is unchanged)
     labels: { "Sensing, Vision & C4I 22": "Sensing, Vision & C4I", "infrastructure": "Infrastructure" },
   };

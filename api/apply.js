@@ -74,8 +74,12 @@ function validate(b) {
   };
 
   const req = (k) => { if (!v[k]) errors[k] = "required"; };
-  ["name", "website", "blurb", "industry", "companyType", "ownership", "fundingStage", "fundingNotes",
+  // Government units / programs (Ownership N/A, not investors) have no funding stage
+  const noFunding = OPTIONS.fundingNotNeeded({ ownership: v.ownership, industry: v.industry });
+  if (noFunding) { v.fundingStage = "Unknown"; v.fundingNotes = ""; }
+  ["name", "website", "blurb", "industry", "companyType", "ownership", "fundingStage",
    "c1Name", "c1Role", "c1LinkedIn", "c1Email"].forEach(req);
+  if (!noFunding) req("fundingNotes");
   if (v.stealthAnswer !== "yes" && v.stealthAnswer !== "no" && typeof v.stealthAnswer !== "boolean") errors.stealth = "required";
 
   if (v.website && !isUrl(v.website)) errors.website = "invalid";
@@ -120,7 +124,6 @@ function toFields(v) {
     [N.stealth]: v.stealth,
     [N.ownership]: v.ownership,
     [N.fundingStage]: v.fundingStage,
-    [N.fundingNotes]: v.fundingNotes,
     [N.c1Name]: v.c1Name,
     [N.c1Role]: v.c1Role,
     [N.c1LinkedIn]: v.c1LinkedIn,
@@ -128,6 +131,7 @@ function toFields(v) {
     [N.reviewStatus]: "New",
   };
   if (v.ownershipNote) f[N.ownershipNote] = v.ownershipNote;
+  if (v.fundingNotes) f[N.fundingNotes] = v.fundingNotes;
   for (const n of [2, 3]) {
     if (v[`c${n}Name`])     f[N[`c${n}Name`]] = v[`c${n}Name`];
     if (v[`c${n}Role`])     f[N[`c${n}Role`]] = v[`c${n}Role`];
