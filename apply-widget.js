@@ -41,99 +41,111 @@
       ".sx-bubble.sx-applied{cursor:default}.sx-bubble.sx-applied .sx-plus{font-size:34px}",
       "@media (max-width:600px){.sx-bubble{width:124px;height:124px}.sx-plus{font-size:32px}.sx-txt{font-size:8.5px;letter-spacing:1.2px}}",
 
-      ".sx-ov{position:fixed;inset:0;z-index:10500;background:rgba(5,4,15,.62);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;font-family:'Archivo','Segoe UI',system-ui,sans-serif;color:#e2e8f0}",
+      ".sx-ov{position:fixed;inset:0;z-index:10500;background:rgba(5,4,15,.62);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;font-family:'Archivo','Segoe UI',system-ui,sans-serif;color:#fff}",
       ".sx-ov.sx-open{display:flex}",
       ".sx-modal{position:relative;width:100%;max-width:540px;height:min(640px,calc(100vh - 32px));display:flex;flex-direction:column;background:#12122a;border:1px solid #2a2a4a;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:sx-pop .28s cubic-bezier(.2,.9,.3,1.2)}",
       "@keyframes sx-pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}",
       "@media (max-width:600px){.sx-ov{padding:0}.sx-modal{max-width:none;height:100%;border-radius:0;border:0}}",
-      ".sx-head{position:relative;padding:18px 22px 16px;background:linear-gradient(100deg,#7c3aed,#6366f1 55%,#3b82f6);flex:none}",
-      ".sx-head h2{margin:0;font-weight:900;font-size:20px;letter-spacing:.3px;color:#fff}",
-      ".sx-head p{margin:4px 0 0;font-size:13px;color:#ede9fe}",
+      ".sx-head{position:relative;padding:20px 58px 19px 24px;background:linear-gradient(100deg,#7c3aed,#6366f1 55%,#3b82f6);flex:none}",
+      ".sx-head h2{margin:0;font-weight:900;font-size:19px;line-height:1.25;letter-spacing:.2px;color:#fff}",
+      ".sx-head p{display:none}",
       ".sx-tline{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#ef4444 30%,#ef4444 70%,transparent)}",
-      ".sx-x{position:absolute;top:10px;right:12px;width:34px;height:34px;background:none;border:0;color:#c7d2fe;font-size:24px;line-height:1;cursor:pointer;border-radius:8px}",
+      ".sx-x{position:absolute;top:50%;right:12px;transform:translateY(-50%);width:34px;height:34px;background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;border-radius:8px}",
       ".sx-x:hover{background:rgba(255,255,255,.1)}",
-      ".sx-dots{display:flex;justify-content:center;gap:9px;padding:14px 0 4px;flex:none}",
-      ".sx-dot{width:9px;height:9px;border-radius:50%;background:#33335a;border:0;padding:0;cursor:default;transition:all .25s}",
-      ".sx-dot.sx-done{background:#a78bfa;cursor:pointer}",
-      ".sx-dot.sx-cur{background:#ef4444;width:24px;border-radius:5px}",
-      ".sx-steptitle{text-align:center;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#94a3b8;padding-bottom:8px;flex:none}",
-      ".sx-view{flex:1;overflow:hidden;position:relative}",
+      ".sx-dots{display:flex;justify-content:center;align-items:center;gap:10px;padding:16px 0 6px;flex:none}",
+      ".sx-dot{display:block;width:10px;height:10px;border-radius:999px;background:#3a3a66;border:0;padding:0;cursor:default;transition:width .25s ease,background-color .25s ease}",
+      ".sx-dot.sx-done{background:#c4b5fd;cursor:pointer}",
+      ".sx-dot.sx-cur{background:#ef4444;width:30px}",
+      ".sx-steptitle{text-align:center;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#fff;padding-bottom:10px;flex:none}",
+      ".sx-view{flex:1;overflow:hidden;overflow:clip;position:relative;min-height:0}",
       ".sx-track{display:flex;height:100%;transition:transform .38s cubic-bezier(.4,0,.2,1)}",
-      ".sx-step{flex:0 0 100%;height:100%;overflow-y:auto;padding:8px 24px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}",
+      ".sx-step{flex:0 0 100%;height:100%;overflow-y:auto;padding:8px 18px 20px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;scrollbar-gutter:stable}",
+      ".sx-step::-webkit-scrollbar{width:10px}",
+      ".sx-step::-webkit-scrollbar-track{background:#12122a}",
+      ".sx-step::-webkit-scrollbar-thumb{background:#b8bfcc;border-radius:999px;border:2px solid #12122a}",
+      ".sx-step::-webkit-scrollbar-thumb:hover{background:#d6dbe4}",
+      ".sx-step::-webkit-scrollbar-button{display:none;width:0;height:0}",
+      "@supports not selector(::-webkit-scrollbar){.sx-step{scrollbar-width:thin;scrollbar-color:#b8bfcc #12122a}}",
       ".sx-step h3{margin:0;font-size:18px;font-weight:800;color:#fff}",
-      ".sx-step .sx-sub{margin:-8px 0 0;font-size:13px;color:#94a3b8}",
+      ".sx-step .sx-sub{margin:-8px 0 0;font-size:13px;color:#fff}",
       ".sx-f{display:grid;gap:6px}",
-      ".sx-f>span{font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#94a3b8}",
-      ".sx-f input[type=text],.sx-f input[type=url],.sx-f input[type=email],.sx-f select,.sx-f textarea{width:100%;box-sizing:border-box;background:#0d0d22;border:1px solid #2a2a4a;border-radius:10px;padding:11px 12px;color:#e2e8f0;font:inherit;font-size:14px}",
+      ".sx-f>span{font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#fff}",
+      ".sx-f input[type=text],.sx-f input[type=url],.sx-f input[type=email],.sx-f select,.sx-f textarea{width:100%;box-sizing:border-box;background:#0d0d22;border:1.5px solid rgba(255,255,255,.92);border-radius:10px;padding:11px 12px;color:#fff;font:inherit;font-size:14px;transition:border-color .15s,box-shadow .15s}",
       ".sx-f select{appearance:auto;color-scheme:dark}",
       ".sx-f textarea{resize:vertical;min-height:84px}",
-      ".sx-f input:focus,.sx-f select:focus,.sx-f textarea:focus{outline:none;border-color:#a78bfa;box-shadow:0 0 0 3px rgba(167,139,250,.28)}",
+      ".sx-f ::placeholder{color:rgba(255,255,255,.45);opacity:1}",
+      ".sx-f input:focus,.sx-f select:focus,.sx-f textarea:focus{outline:none;border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.35),0 0 16px rgba(168,85,247,.55)}",
       ".sx-f.sx-bad input,.sx-f.sx-bad select,.sx-f.sx-bad textarea,.sx-f.sx-bad .sx-file,.sx-f.sx-bad .sx-choices{border-color:#ef4444}",
       ".sx-err{font-size:12px;color:#f87171;min-height:0}",
-      ".sx-hint{font-size:12px;color:#94a3b8}",
-      ".sx-count{font-size:11px;color:#64748b;text-align:right}",
+      ".sx-hint{font-size:12px;color:#fff}",
+      ".sx-count{font-size:11px;color:#fff;text-align:right}",
       ".sx-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}",
       "@media (max-width:600px){.sx-row{grid-template-columns:1fr}}",
-      ".sx-file{display:flex;align-items:center;gap:12px;background:#0d0d22;border:1px dashed #2a2a4a;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;color:#94a3b8}",
-      ".sx-file:hover{border-color:#a78bfa}",
-      ".sx-file .sx-btn{background:#1e1b4b;color:#e0e7ff;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:700;letter-spacing:.6px;flex:none}",
+      ".sx-file{display:flex;align-items:center;gap:12px;background:#0d0d22;border:1.5px dashed rgba(255,255,255,.92);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;color:#fff;transition:border-color .15s,box-shadow .15s}",
+      ".sx-file:hover{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.35),0 0 16px rgba(168,85,247,.55)}",
+      ".sx-file .sx-btn{background:#fff;color:#1e1b4b;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:800;letter-spacing:.6px;flex:none}",
       ".sx-file img{width:44px;height:44px;object-fit:contain;background:#f1f5f9;border-radius:6px;flex:none}",
       ".sx-choices{display:flex;gap:8px;flex-wrap:wrap;border:1px solid transparent;border-radius:10px}",
-      ".sx-choices label{flex:1;min-width:110px}",
+      ".sx-choices label{flex:1;min-width:110px;position:relative}",
       ".sx-choices input{position:absolute;opacity:0;pointer-events:none}",
-      ".sx-choices span{display:block;text-align:center;padding:11px 10px;border:1px solid #2a2a4a;border-radius:10px;background:#0d0d22;cursor:pointer;font-size:14px;font-weight:600;transition:all .15s}",
-      ".sx-choices input:checked+span{border-color:#a78bfa;background:linear-gradient(100deg,rgba(139,92,246,.45),rgba(59,130,246,.45));color:#fff}",
+      ".sx-choices span{display:block;text-align:center;padding:11px 10px;border:1.5px solid rgba(255,255,255,.92);border-radius:10px;background:#0d0d22;cursor:pointer;font-size:14px;font-weight:700;color:#fff;transition:border-color .15s,box-shadow .15s,background .15s}",
+      ".sx-choices span:hover{border-color:#a855f7}",
+      ".sx-choices input:checked+span{border-color:#a855f7;background:linear-gradient(100deg,rgba(139,92,246,.45),rgba(59,130,246,.45));color:#fff;box-shadow:0 0 0 3px rgba(168,85,247,.35),0 0 16px rgba(168,85,247,.55)}",
       ".sx-choices input:focus-visible+span{box-shadow:0 0 0 3px rgba(124,58,237,.35)}",
-      ".sx-side label{min-width:180px}",
+      ".sx-side label{min-width:150px}",
+      ".sx-q{font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#fff}",
       ".sx-side span{display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px 14px}",
-      ".sx-side b{font-size:14px}.sx-side small{font-size:12px;font-weight:500;color:#a5b4fc}",
-      ".sx-side input:checked+span small{color:#ede9fe}",
+      ".sx-side b{font-size:14px}.sx-side small{font-size:12px;font-weight:500;color:#fff}",
+      ".sx-side label[hidden]{display:none}",
       ".sx-pickwrap{display:grid;gap:8px;margin-top:6px}",
       ".sx-pickwrap[hidden]{display:none}",
-      ".sx-pickwrap>span{font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#94a3b8}",
+      ".sx-pickwrap>span{font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#fff}",
       ".sx-pills{display:flex;flex-wrap:wrap;gap:8px}",
       ".sx-pills label{position:relative}",
       ".sx-pills input{position:absolute;opacity:0;pointer-events:none}",
-      ".sx-pills span{display:block;padding:9px 14px;border:1px solid #2f2f5a;border-radius:999px;background:#0d0d22;cursor:pointer;font-size:13.5px;font-weight:600;color:#dbe1f0;transition:all .15s}",
-      ".sx-pills span:hover{border-color:#a78bfa}",
-      ".sx-pills input:checked+span{border-color:#c4b5fd;background:linear-gradient(100deg,#8b5cf6,#3b82f6);color:#fff;box-shadow:0 4px 14px rgba(139,92,246,.35)}",
+      ".sx-pills span{display:block;padding:9px 14px;border:1.5px solid rgba(255,255,255,.92);border-radius:999px;background:#0d0d22;cursor:pointer;font-size:13.5px;font-weight:700;color:#fff;transition:border-color .15s,box-shadow .15s,background .15s}",
+      ".sx-pills span:hover{border-color:#a855f7}",
+      ".sx-pills input:checked+span{border-color:#a855f7;background:linear-gradient(100deg,#8b5cf6,#3b82f6);color:#fff;box-shadow:0 0 0 3px rgba(168,85,247,.35),0 0 16px rgba(168,85,247,.55)}",
       ".sx-pills input:focus-visible+span{box-shadow:0 0 0 3px rgba(167,139,250,.45)}",
       ".sx-f.sx-bad .sx-pills span{border-color:#ef4444}",
-      ".sx-sep{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#c4b5fd;margin-top:4px;padding-top:12px;border-top:1px solid #23234a}",
+      ".sx-sep{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#fff;margin-top:4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}",
       ".sx-sep:first-of-type{border-top:0;padding-top:0}",
       ".sx-review{display:grid;gap:18px;padding-bottom:6px}",
       ".sx-hero{display:flex;gap:16px;align-items:center;padding:18px;border-radius:14px;background:linear-gradient(120deg,rgba(139,92,246,.28),rgba(59,130,246,.22));border:1px solid rgba(167,139,250,.45)}",
       ".sx-hero .sx-logo{width:72px;height:72px;flex:none;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}",
       ".sx-hero .sx-logo img{max-width:62px;max-height:62px;object-fit:contain}",
       ".sx-hero h4{margin:0;font-size:20px;font-weight:900;color:#fff}",
-      ".sx-hero a{color:#c4b5fd;font-size:13px;text-decoration:none;word-break:break-all}",
-      ".sx-hero p{margin:6px 0 0;font-size:13px;color:#dbe1f0;line-height:1.45}",
+      ".sx-hero a{color:#fff;font-size:13px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);word-break:break-all}",
+      ".sx-hero p{margin:6px 0 0;font-size:13px;color:#fff;line-height:1.45}",
       ".sx-rev{position:relative;border-radius:14px;padding:16px 18px 16px 20px;background:#16163a;border:1px solid #26265a;overflow:hidden}",
       ".sx-rev:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc)}",
       ".sx-rev-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}",
-      ".sx-rev-h b{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--acc)}",
-      ".sx-edit{background:rgba(255,255,255,.06);border:1px solid #33336a;color:#e0e7ff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:5px 12px;border-radius:999px}",
-      ".sx-edit:hover{border-color:#c4b5fd;color:#fff}",
+      ".sx-rev-h b{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#fff}",
+      ".sx-edit{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.85);color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer;padding:5px 12px;border-radius:999px}",
+      ".sx-edit:hover{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.35),0 0 16px rgba(168,85,247,.55)}",
       ".sx-rev ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}",
       ".sx-rev li{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.4}",
       ".sx-rev li:before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc);transform:translateY(-1px)}",
-      ".sx-rev li em{font-style:normal;color:#94a3b8;flex:none;min-width:120px}",
-      ".sx-rev li span{color:#f1f5f9;font-weight:600;word-break:break-word;white-space:pre-wrap}",
+      ".sx-rev li em{font-style:normal;color:#fff;opacity:.8;flex:none;min-width:120px}",
+      ".sx-rev li span{color:#fff;font-weight:700;word-break:break-word;white-space:pre-wrap}",
       ".sx-rev li span.sx-chip{display:inline-block;padding:3px 11px;border-radius:999px;background:var(--accbg);border:1px solid var(--acc);color:#fff;font-size:13px;font-weight:700;white-space:normal}",
-      ".sx-none{color:#64748b;font-size:13px;font-style:italic;font-weight:500}",
+      ".sx-none{color:#fff;opacity:.6;font-size:13px;font-style:italic;font-weight:500}",
       "@media (max-width:600px){.sx-rev li{flex-wrap:wrap}.sx-rev li em{min-width:0}.sx-hero{flex-wrap:wrap}}",
       ".sx-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px;border-top:1px solid #23234a;background:#101026}",
-      ".sx-back{background:none;border:1px solid #2a2a4a;color:#cbd5e1;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}",
-      ".sx-back:hover{border-color:#a78bfa;color:#fff}",
+      ".sx-back{background:none;border:1.5px solid rgba(255,255,255,.92);color:#fff;border-radius:10px;padding:11px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:border-color .15s,box-shadow .15s}",
+      ".sx-back:hover{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.35),0 0 16px rgba(168,85,247,.55)}",
       ".sx-back[hidden]{display:block;visibility:hidden}",
       ".sx-next{margin-left:auto;border:0;border-radius:10px;padding:12px 22px;background:linear-gradient(100deg,#8b5cf6,#3b82f6);color:#fff;font:inherit;font-weight:800;font-size:14px;letter-spacing:1px;cursor:pointer}",
       ".sx-next:hover{filter:brightness(1.12)}.sx-next:disabled{opacity:.6;cursor:wait}",
       ".sx-formerr{font-size:13px;color:#f87171;text-align:center;padding:0 22px 6px;flex:none}",
       ".sx-thanks{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}",
-      ".sx-thanks h3{margin:0 0 8px;font-size:24px;font-weight:900;color:#fff}",
-      ".sx-thanks p{margin:0;color:#94a3b8}",
-      ".sx-thanks i{display:block;height:3px;width:0;margin:22px auto 0;background:#ef4444;border-radius:2px;animation:sx-grow 1.4s ease forwards}",
-      "@keyframes sx-grow{to{width:60%}}",
+      ".sx-thanks h3{margin:0 0 8px;font-size:22px;font-weight:900;color:#fff}",
+      ".sx-thanks p{margin:0;color:#fff;font-size:15px}",
+      ".sx-tk{position:relative;width:320px;max-width:100%;aspect-ratio:320/214}",
+      ".sx-tk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}",
+      ".sx-tk-ring,.sx-tk-bar{transform-origin:160px 62px;animation:sx-draw .9s cubic-bezier(.3,.8,.3,1) both}",
+      "@keyframes sx-draw{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}",
+      ".sx-tk-text{position:absolute;left:0;right:0;top:53%;text-align:center;animation:sx-pop .5s .25s both}",
       ".sx-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}",
     ].join("\n");
     var style = document.createElement("style");
@@ -150,7 +162,10 @@
         { k: "blurb", t: "textarea", l: "Short description", req: 1, max: 300, ph: "What does your company do?" },
       ]},
       { title: "Where you fit", sub: "Helps us place you in the right section.", fields: [
-        { k: "industry", t: "industry", l: "Your sector", req: 1 },
+        { k: "industry", t: "two", l: "Your sector", q: "Which side are you on?", req: 1, sides: [
+          { name: "Technology company", desc: "You build products, tech or solutions", group: O.industryGroups[0] },
+          { name: "Investor or ecosystem", desc: "Funds, primes, government, programs", group: O.industryGroups[1] },
+        ]},
         { k: "companyType", t: "choice", l: "Company type", req: 1, opts: O.companyType },
         { k: "stealth", t: "choice", l: "Are you in stealth mode?", req: 1, opts: ["yes", "no"], names: { yes: "Yes", no: "No" } },
       ]},
@@ -158,7 +173,18 @@
         { k: "ownership", t: "select", l: "Ownership", req: 1, opts: O.ownership },
         { k: "ownershipNote", t: "text", l: "Stock ticker, or acquirer + year", req: 1, ph: "e.g. NASDAQ: ESLT  /  Acquired by Rafael, 2024",
           when: function (d) { return O.needsOwnershipNote.indexOf(d.ownership) > -1; } },
-        { k: "fundingStage", t: "select", l: "Funding stage", req: 1, groups: O.fundingGroups, hint: "Not raised yet? Choose Private." },
+        { k: "fundingStage", t: "two", l: "Funding stage", q: "Which describes you?", req: 1, sides: [
+          { name: "Startup / private", desc: "Funding round or maturity", group: O.fundingGroups[0], hint: "Not raised yet? Choose Private." },
+          { name: "Publicly listed", desc: "Traded on a stock exchange", group: O.fundingGroups[1] },
+          { name: "Investor / fund", desc: "Fund size under management", group: O.fundingGroups[2] },
+        ],
+          // earlier answers narrow which kind of funding stage applies
+          allowed: function (d) {
+            if (O.investorIndustries.indexOf(d.industry) > -1) return [2];
+            if (d.ownership === "Public") return [1];
+            if (d.ownership === "Private" || d.ownership === "Acquired") return [0];
+            return [0, 1, 2];
+          } },
         { k: "fundingNotes", t: "textarea", l: "Funding details", req: 1, max: 1000, ph: "Who invested and how much? e.g. $4M seed led by …" },
       ]},
       { title: "Main contact", sub: "Who should Stratos talk to?", fields: [
@@ -180,11 +206,6 @@
       { title: "Review & apply", review: true, fields: [] },
     ];
 
-    // Industry is picked in two parts (side, then sector) but saved as ONE Airtable value
-    var SIDES = [
-      { name: "Technology company", desc: "You build products, tech or solutions", group: O.industryGroups[0] },
-      { name: "Investor or ecosystem", desc: "Funds, primes, government, programs", group: O.industryGroups[1] },
-    ];
     var data = {};       // answers
     var logo = null;     // { name, type, data(dataURL) }
     var cur = 0, maxSeen = 0, startedAt = 0, sending = false;
@@ -283,7 +304,7 @@
     ov.innerHTML =
       '<div class="sx-modal" role="dialog" aria-modal="true" aria-labelledby="sx-mt">' +
         '<div class="sx-head"><button type="button" class="sx-x" aria-label="Close">×</button>' +
-          '<h2 id="sx-mt">Add your company</h2><p>Join the Israeli DefenseTech Ecosystem map</p><div class="sx-tline"></div></div>' +
+          '<h2 id="sx-mt">Sign to the Israeli Defense Tech Ecosystem</h2><div class="sx-tline"></div></div>' +
         '<div class="sx-dots" role="tablist"></div><div class="sx-steptitle"></div>' +
         '<form class="sx-form" novalidate style="display:contents">' +
           '<input class="sx-hp" type="text" name="website2" tabindex="-1" autocomplete="off" aria-hidden="true">' +
@@ -291,7 +312,12 @@
         '</form>' +
         '<div class="sx-formerr" role="alert"></div>' +
         '<div class="sx-foot"><button type="button" class="sx-back">← Back</button><button type="button" class="sx-next">Continue →</button></div>' +
-        '<div class="sx-thanks"><h3>Thanks for applying!</h3><p>Stratos will contact you.</p><i></i></div>' +
+        '<div class="sx-thanks"><div class="sx-tk"><svg viewBox="0 0 320 214" aria-hidden="true">' +
+          '<path class="sx-tk-ring" fill="#ef4444" filter="url(#sx-glow2)"/>' +
+          '<defs><filter id="sx-glow2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
+          '<text class="sx-tk-word" x="160" font-family="Archivo" font-weight="800" font-size="46" fill="#fff" stroke="#12122a" stroke-width="9" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">Stratos</text>' +
+          '<rect class="sx-tk-bar" fill="#ef4444" rx="2"/></svg>' +
+          '<div class="sx-tk-text"><h3>Thanks for applying!</h3><p>We will contact you.</p></div></div></div>' +
       '</div>';
     document.body.appendChild(ov);
 
@@ -301,13 +327,14 @@
     function fieldHTML(f) {
       if (f.sep) return '<div class="sx-sep">' + esc(f.sep) + "</div>";
       var id = "sx-" + f.k, h = '<div class="sx-f" data-k="' + f.k + '">';
-      var lab = '<span>' + esc(f.l) + (f.req ? "" : ' <em style="text-transform:none;font-style:normal;color:#64748b">(optional)</em>') + "</span>";
-      if (f.t === "industry") {
-        h += '<span>Which side are you on?</span><div class="sx-choices sx-side" role="radiogroup" aria-label="Which side are you on?">';
-        SIDES.forEach(function (sd, i) {
-          h += '<label><input type="radio" name="industrySide" value="' + i + '"><span><b>' + esc(sd.name) + '</b><small>' + esc(sd.desc) + "</small></span></label>";
+      var lab = '<span>' + esc(f.l) + (f.req ? "" : ' <em style="text-transform:none;font-style:normal;font-weight:500;opacity:.7">(optional)</em>') + "</span>";
+      if (f.t === "two") {
+        // two-part pick: choose a side first, then the option — saved as ONE Airtable value
+        h += '<span class="sx-q">' + esc(f.q) + '</span><div class="sx-choices sx-side" role="radiogroup" aria-label="' + esc(f.q) + '">';
+        f.sides.forEach(function (sd, i) {
+          h += '<label><input type="radio" name="' + f.k + 'Side" value="' + i + '"><span><b>' + esc(sd.name) + '</b><small>' + esc(sd.desc) + "</small></span></label>";
         });
-        h += '</div><div class="sx-pickwrap" hidden><span>' + esc(f.l) + '</span><div class="sx-pills" role="radiogroup" aria-label="' + esc(f.l) + '"></div></div>';
+        h += '</div><div class="sx-pickwrap" hidden><span>' + esc(f.l) + '</span><div class="sx-pills" role="radiogroup" aria-label="' + esc(f.l) + '"></div><div class="sx-hint" hidden></div></div>';
         return h + '<div class="sx-err"></div></div>';
       }
       if (f.t === "choice") {
@@ -367,17 +394,47 @@
         data[t.name] = t.value;
         var f = t.closest(".sx-f"); if (f) { f.classList.remove("sx-bad"); f.querySelector(".sx-err").textContent = ""; }
         if (t.name === "ownership") syncConditional();
-        if (t.name === "industrySide") renderPills(+t.value);
+        var tw = TWO[t.name.replace(/Side$/, "")];
+        if (tw && /Side$/.test(t.name)) renderPills(tw, +t.value);
+        if (t.name === "industry" || t.name === "ownership") syncTwo();
       }
     });
-    function renderPills(side) {
-      var g = SIDES[side].group.options, wrap = $(".sx-pickwrap"), box = $(".sx-pills");
-      if (g.indexOf(data.industry) < 0) data.industry = "";
-      box.innerHTML = g.map(function (o) {
-        return '<label><input type="radio" name="industry" value="' + esc(o) + '"' + (data.industry === o ? " checked" : "") + "><span>" + esc(label(o)) + "</span></label>";
+    var TWO = {};
+    STEPS.forEach(function (st) { st.fields.forEach(function (f) { if (f.t === "two") TWO[f.k] = f; }); });
+    var wrapOf = function (f) { return ov.querySelector('.sx-f[data-k="' + f.k + '"]'); };
+    function renderPills(f, side) {
+      var w = wrapOf(f), sd = f.sides[side], g = sd.group.options;
+      data[f.k + "Side"] = String(side);
+      var r = w.querySelector('input[name="' + f.k + 'Side"][value="' + side + '"]'); if (r) r.checked = true;
+      if (g.indexOf(data[f.k]) < 0) data[f.k] = "";
+      w.querySelector(".sx-pills").innerHTML = g.map(function (o) {
+        return '<label><input type="radio" name="' + f.k + '" value="' + esc(o) + '"' + (data[f.k] === o ? " checked" : "") + "><span>" + esc(label(o)) + "</span></label>";
       }).join("");
-      wrap.hidden = false;
+      var hint = w.querySelector(".sx-pickwrap .sx-hint");
+      hint.textContent = sd.hint || ""; hint.hidden = !sd.hint;
+      w.querySelector(".sx-pickwrap").hidden = false;
     }
+    // show only the sides that fit earlier answers; with one side left, skip straight to its options
+    function syncTwo() {
+      Object.keys(TWO).forEach(function (k) {
+        var f = TWO[k], w = wrapOf(f), all = f.sides.map(function (_, i) { return i; });
+        var ok = f.allowed ? f.allowed(data) : all;
+        var labels = w.querySelectorAll(".sx-side label");
+        Array.prototype.forEach.call(labels, function (l, i) { l.hidden = ok.indexOf(i) < 0; });
+        var single = ok.length === 1;
+        w.querySelector(".sx-side").style.display = single ? "none" : "";
+        w.querySelector(".sx-q").style.display = single ? "none" : "";
+        var curSide = data[k + "Side"] === undefined || data[k + "Side"] === "" ? -1 : +data[k + "Side"];
+        if (single) renderPills(f, ok[0]);
+        else if (curSide > -1 && ok.indexOf(curSide) > -1) renderPills(f, curSide);
+        else {
+          data[k] = ""; data[k + "Side"] = "";
+          Array.prototype.forEach.call(w.querySelectorAll('input[name="' + k + 'Side"]'), function (r) { r.checked = false; });
+          w.querySelector(".sx-pickwrap").hidden = true;
+        }
+      });
+    }
+    syncTwo();
     function updateCount(t) { var c = t.parentNode.querySelector(".sx-count"); if (c) c.textContent = t.value.length + " / " + t.maxLength; }
     Array.prototype.forEach.call(ov.querySelectorAll("textarea"), updateCount);
 
@@ -434,13 +491,18 @@
         var msg = "";
         var grpStarted = f.grp && ["Name", "Role", "LinkedIn"].some(function (x) { return (data["c" + f.grp + x] || "").trim(); });
         var required = f.req || (f.grp && grpStarted && !/LinkedIn$/.test(f.k));
-        if (required && !v) msg = f.k === "logo" ? "Please upload your logo." : "This is required.";
+        if (required && !v) msg = f.k === "logo" ? "Please upload your logo." : f.t === "two" ? "Please choose one." : "This is required.";
         else if (v && f.t === "url" && f.li && !isLi(v)) msg = "Please enter a LinkedIn profile link.";
         else if (v && f.t === "url" && !isUrl(v)) msg = "Please enter a full link, e.g. https://example.com";
         else if (v && f.t === "email" && !isEmail(v)) msg = "Please enter a valid email.";
         if (msg) { bad(wrap, msg); ok = false; if (!first) first = wrap; }
       });
-      if (first) { var inp = first.querySelector("input:not([type=file]),select,textarea"); if (inp) inp.focus({ preventScroll: true }); first.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      if (first) {
+        var inp = first.querySelector("input:not([type=file]),select,textarea"); if (inp) inp.focus({ preventScroll: true });
+        // scroll only this step's own list, never the sliding area around it
+        var st = steps[i], top = first.getBoundingClientRect().top - st.getBoundingClientRect().top + st.scrollTop - 12;
+        if (top < st.scrollTop || top > st.scrollTop + st.clientHeight - 60) st.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
       return ok;
     }
 
@@ -479,7 +541,7 @@
       var extra = [2, 3].filter(function (n) { return val("c" + n + "Name"); }).map(function (n) {
         var who = val("c" + n + "Name") + (val("c" + n + "Role") ? " — " + val("c" + n + "Role") : "");
         var link = val("c" + n + "LinkedIn").replace(/^https?:\/\/(www\.)?/, "");
-        return "<li><span>" + esc(who) + (link ? '<br><small style="color:#94a3b8;font-weight:500">' + esc(link) + "</small>" : "") + "</span></li>";
+        return "<li><span>" + esc(who) + (link ? '<br><small style="color:#fff;opacity:.75;font-weight:500">' + esc(link) + "</small>" : "") + "</span></li>";
       });
       html += card("More contacts", 4, "#2dd4bf", "rgba(45,212,191,.2)",
         extra.length ? "<ul>" + extra.join("") + "</ul>" : '<div class="sx-none">No extra contacts added</div>');
@@ -503,8 +565,10 @@
       back.hidden = i === 0;
       next.textContent = i === STEPS.length - 1 ? "Apply" : "Continue →";
       formErr.textContent = "";
+      syncTwo();
       if (STEPS[i].review) buildReview();
       steps[i].scrollTop = 0;
+      var vw = $(".sx-view"); vw.scrollTop = 0; vw.scrollLeft = 0;
     }
     back.addEventListener("click", function () { if (cur > 0) go(cur - 1); });
     next.addEventListener("click", function () {
@@ -562,10 +626,38 @@
         .then(function () { sending = false; next.disabled = false; if (STEPS[cur].review) next.textContent = "Apply"; });
     }
 
+    // geometry for the thank-you mark: a bar joining the two t's that continues
+    // sideways and bends into a half circle under the text, thinning as it goes
+    function drawThanks() {
+      var svg = $(".sx-tk svg"), word = svg.querySelector(".sx-tk-word"), bar = svg.querySelector(".sx-tk-bar");
+      var cx = 160, y0 = 62, R = 140, wMax = 7, fs = 46;
+      // like the Stratos logo: the line rides on top of the two t's, above "ra"
+      word.setAttribute("y", (y0 + 0.66 * fs).toFixed(1));
+      var x0 = cx - word.getComputedTextLength() / 2;
+      var t1 = x0 + (word.getSubStringLength(0, 1) + word.getSubStringLength(0, 2)) / 2;   // middle of first t
+      var t2 = x0 + (word.getSubStringLength(0, 4) + word.getSubStringLength(0, 5)) / 2;   // middle of second t
+      bar.setAttribute("x", t1.toFixed(1)); bar.setAttribute("width", (t2 - t1).toFixed(1));
+      bar.setAttribute("y", (y0 - wMax / 2).toFixed(1)); bar.setAttribute("height", wMax);
+      var path = "", n = 140;
+      [[1, t2], [-1, t1]].forEach(function (sd) {
+        var dir = sd[0], start = sd[1], L1 = R - Math.abs(start - cx), L2 = Math.PI * R / 2, total = L1 + L2, out = [], inn = [];
+        for (var i = 0; i <= n; i++) {
+          var sLen = total * i / n, px, py, nx, ny;
+          if (sLen <= L1) { px = start + dir * sLen; py = y0; nx = 0; ny = 1; }
+          else { var a = (sLen - L1) / R; px = cx + dir * R * Math.cos(a); py = y0 + R * Math.sin(a); nx = dir * Math.cos(a); ny = Math.sin(a); }
+          var w = Math.max(0.6, wMax * Math.pow(1 - sLen / total, 1.2)) / 2;
+          out.push([px - nx * w, py - ny * w]); inn.push([px + nx * w, py + ny * w]);
+        }
+        path += "M" + out.concat(inn.reverse()).map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("L") + "Z";
+      });
+      svg.querySelector(".sx-tk-ring").setAttribute("d", path);
+    }
+
     function done() {
       store.set("sessionStorage", APPLIED_KEY, "1");
       ["sx-dots", "sx-steptitle", "sx-view", "sx-foot", "sx-formerr"].forEach(function (c) { $("." + c).style.display = "none"; });
       $(".sx-thanks").style.display = "flex";
+      try { drawThanks(); } catch (e) {}
       setTimeout(function () { closeForm(); markApplied(); }, 2800);
     }
   } catch (err) {

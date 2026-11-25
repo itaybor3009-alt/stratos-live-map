@@ -29,16 +29,19 @@
     ]},
   ];
 
+  // Funding Stage holds three kinds of answer; each record uses one kind.
   var fundingGroups = [
-    { label: "Startup / general maturity", options: [
+    { label: "Startup / private", options: [
       "Pre-Seed", "Seed", "Series A", "Series B", "Series C", "Series D+",
-      "Public/Listed", "Listed", "Acquired", "Private", "Investor / Fund", "Unknown",
+      "Private", "Acquired", "Unknown",
     ]},
-    { label: "Stock exchange (listed companies)", options: [
+    { label: "Publicly listed", options: [
+      "Public/Listed", "Listed",
       "Euronext", "NYSE", "Nasdaq", "ASX", "Frankfurt", "Milan", "TASE", "KRX", "LSE", "SGX",
     ]},
-    { label: "Investor fund size (AUM)", options: [
-      "AUM undisclosed", "~$35M AUM", "~$50M AUM", "~$59M AUM", "~$60M AUM", "~$70M AUM",
+    { label: "Investor / fund", options: [
+      "Investor / Fund", "AUM undisclosed",
+      "~$35M AUM", "~$50M AUM", "~$59M AUM", "~$60M AUM", "~$70M AUM",
       "~$150M AUM", "~$186M AUM", "~$250M AUM", "~$300M AUM", "~$355M AUM", "~$380M AUM",
       "~$400M AUM", "~$450M AUM", "~$500M AUM", "~$630M AUM", "~$650M AUM", "~$780M AUM",
       "~$800M AUM", "~$1B AUM", "~$1.3B AUM", "~$1.5B AUM", "~$2B AUM", "~$2.2B AUM",
@@ -59,6 +62,8 @@
     companyType: ["Startup", "Enterprise", "N/A"],
     // Ownership answers that need a ticker / acquirer note
     needsOwnershipNote: ["Public", "Acquired"],
+    // Industries that are investors (their funding stage is a fund size)
+    investorIndustries: ["Israeli Investors", "Foreign Investors"],
     // Display-only fixes for Airtable option names (the saved value is unchanged)
     labels: { "Sensing, Vision & C4I 22": "Sensing, Vision & C4I", "infrastructure": "Infrastructure" },
   };
