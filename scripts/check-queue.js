@@ -35,6 +35,7 @@ const EXPECT = {
   [FIELDS.stealth]: ["checkbox"],
   [FIELDS.companyType]: ["singleSelect", O.companyType],
   [FIELDS.reviewStatus]: ["singleSelect", ["New"]],
+  [FIELDS.companyStatus]: ["singleSelect", ["Active"]],
 };
 
 (async () => {

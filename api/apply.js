@@ -37,6 +37,7 @@ const N = {
   stealth:       "Stealth",
   companyType:   "Company Type",
   reviewStatus:  "Review Status",
+  companyStatus: "Company Status",
 };
 
 // Must match the Airtable single-select options exactly (no new options are
@@ -131,6 +132,8 @@ function toFields(v) {
     [N.c1LinkedIn]: v.c1LinkedIn,
     [N.c1Email]: v.c1Email,
     [N.reviewStatus]: "New",
+    // applying = active in the ecosystem; stealth is carried by the Stealth tick box (the map hides either way)
+    [N.companyStatus]: "Active",
   };
   if (v.ownershipNote) f[N.ownershipNote] = v.ownershipNote;
   if (v.fundingNotes) f[N.fundingNotes] = v.fundingNotes;
