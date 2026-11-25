@@ -175,8 +175,6 @@
           "Private": "Privately held startup or company", "Public": "Traded on a stock exchange",
           "Acquired": "Bought by another company", "N/A": "Government, military, programs",
           "Joint Venture": "Owned jointly by companies", "State-owned": "Owned by a government" } },
-        { k: "ownershipNote", t: "text", l: "Stock ticker, or acquirer + year", req: 1, ph: "e.g. NASDAQ: ESLT  /  Acquired by Rafael, 2024",
-          when: function (d) { return O.needsOwnershipNote.indexOf(d.ownership) > -1; } },
         { k: "fundingStage", t: "two", l: "Funding stage", q: "Which describes you?", req: 1, sides: [
           { name: "Startup / private", desc: "Funding round or maturity", group: O.fundingGroups[0], hint: "Not raised yet? Choose Private." },
           { name: "Publicly listed", desc: "Traded on a stock exchange", group: O.fundingGroups[1], hint: "Not listed above? Choose Other exchange." },
@@ -472,10 +470,6 @@
       var inv = O.isInvestor(data), t = inv ? notesF.alt : notesF;
       notesEl.querySelector("span").innerHTML = esc(t.l) + (O.fundingNotNeeded(data) ? ' <em style="text-transform:none;font-style:normal;font-weight:500;opacity:.7">(optional)</em>' : "");
       notesEl.querySelector("textarea").placeholder = t.ph;
-      // ticker for public companies, buyer for acquired ones
-      var on = ov.querySelector('.sx-f[data-k="ownershipNote"]'), acq = data.ownership === "Acquired";
-      on.querySelector("span").textContent = acq ? "Acquired by + year" : "Stock ticker";
-      on.querySelector("input").placeholder = acq ? "e.g. Acquired by Rafael, 2024" : "e.g. NASDAQ: ESLT";
     }
     syncNotes();
 
@@ -563,8 +557,6 @@
 
       html += card("Ownership & funding", 2, "#60a5fa", "rgba(96,165,250,.2)", "<ul>" +
         li("Ownership", val("ownership") === "N/A" ? "Other / N/A" : val("ownership"), true) +
-        (O.needsOwnershipNote.indexOf(val("ownership")) > -1 ? li(val("ownership") === "Acquired" ? "Acquired by" : "Stock ticker", val("ownershipNote"))
-          : val("ownershipNote") ? li("Ownership note", val("ownershipNote")) : "") +
         (O.fundingNotNeeded(data) ? li("Funding stage", "Not applicable", true) + (val("fundingNotes") ? li("Funding details", val("fundingNotes")) : "")
           : O.isInvestor(data) ? li("Assets under management", val("fundingNotes"))
           : li("Funding stage", label(val("fundingStage")), true) + li("Funding details", val("fundingNotes"))) + "</ul>");

@@ -92,7 +92,6 @@ function validate(b) {
   if (v.companyType && !OPTIONS.companyType.includes(v.companyType)) errors.companyType = "invalid";
   if (v.ownership && !OPTIONS.ownership.includes(v.ownership)) errors.ownership = "invalid";
   if (v.fundingStage && !OPTIONS.fundingStage.includes(v.fundingStage)) errors.fundingStage = "invalid";
-  if (OPTIONS.needsOwnershipNote.includes(v.ownership) && !v.ownershipNote) errors.ownershipNote = "required";
 
   // Contacts 2 and 3 are optional, but a started contact must have name + role
   for (const n of [2, 3]) {
