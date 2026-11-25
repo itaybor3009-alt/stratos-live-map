@@ -59,7 +59,7 @@
       ".sx-steptitle{text-align:center;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#fff;padding-bottom:10px;flex:none}",
       ".sx-view{flex:1;overflow:hidden;overflow:clip;position:relative;min-height:0}",
       ".sx-track{display:flex;height:100%;transition:transform .38s cubic-bezier(.4,0,.2,1)}",
-      ".sx-step{flex:0 0 100%;height:100%;overflow-y:auto;padding:8px 18px 20px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;scrollbar-gutter:stable}",
+      ".sx-step{flex:0 0 100%;height:100%;overflow-y:auto;padding:6px 18px 12px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;scrollbar-gutter:stable}",
       ".sx-step::-webkit-scrollbar{width:10px}",
       ".sx-step::-webkit-scrollbar-track{background:#12122a}",
       ".sx-step::-webkit-scrollbar-thumb{background:#b8bfcc;border-radius:999px;border:2px solid #12122a}",
@@ -72,7 +72,7 @@
       ".sx-f>span{font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#fff}",
       ".sx-f input[type=text],.sx-f input[type=url],.sx-f input[type=email],.sx-f select,.sx-f textarea{width:100%;box-sizing:border-box;background:#0d0d22;border:1.5px solid rgba(255,255,255,.92);border-radius:10px;padding:11px 12px;color:#fff;font:inherit;font-size:14px;transition:border-color .15s,box-shadow .15s}",
       ".sx-f select{appearance:auto;color-scheme:dark}",
-      ".sx-f textarea{resize:vertical;min-height:84px}",
+      ".sx-f textarea{resize:vertical;min-height:76px}",
       ".sx-f ::placeholder{color:rgba(255,255,255,.45);opacity:1}",
       ".sx-f input:focus,.sx-f select:focus,.sx-f textarea:focus{outline:none;border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.35),0 0 16px rgba(168,85,247,.55)}",
       ".sx-f.sx-bad input,.sx-f.sx-bad select,.sx-f.sx-bad textarea,.sx-f.sx-bad .sx-file,.sx-f.sx-bad .sx-choices{border-color:#ef4444}",
@@ -170,12 +170,12 @@
         { k: "stealth", t: "choice", l: "Are you in stealth mode?", req: 1, opts: ["yes", "no"], names: { yes: "Yes", no: "No" } },
       ]},
       { title: "Ownership & funding", sub: "", fields: [
-        { k: "ownership", t: "select", l: "Ownership", req: 1, opts: O.ownership },
+        { k: "ownership", t: "choice", l: "Ownership", req: 1, opts: O.ownership },
         { k: "ownershipNote", t: "text", l: "Stock ticker, or acquirer + year", req: 1, ph: "e.g. NASDAQ: ESLT  /  Acquired by Rafael, 2024",
           when: function (d) { return O.needsOwnershipNote.indexOf(d.ownership) > -1; } },
         { k: "fundingStage", t: "two", l: "Funding stage", q: "Which describes you?", req: 1, sides: [
           { name: "Startup / private", desc: "Funding round or maturity", group: O.fundingGroups[0], hint: "Not raised yet? Choose Private." },
-          { name: "Publicly listed", desc: "Traded on a stock exchange", group: O.fundingGroups[1] },
+          { name: "Publicly listed", desc: "Traded on a stock exchange", group: O.fundingGroups[1], hint: "Not listed above? Choose Other exchange." },
           { name: "Investor / fund", desc: "Fund size under management", group: O.fundingGroups[2] },
         ],
           // Earlier answers decide which kind applies — matches how the Companies
@@ -189,8 +189,8 @@
             if (d.ownership === "N/A") return [];
             return [0];
           },
-          auto: function (d) { return O.fundingNotNeeded(d) ? "Unknown" : null; } },
-        { k: "fundingNotes", t: "textarea", l: "Funding details", req: 1, when: function (d) { return !O.fundingNotNeeded(d); }, max: 1000, ph: "Who invested and how much? e.g. $4M seed led by …" },
+          auto: function (d) { return O.fundingNotNeeded(d) ? "Unknown" : O.isInvestor(d) ? "AUM undisclosed" : null; } },
+        { k: "fundingNotes", t: "textarea", l: "Funding details", alt: { l: "Assets under management", ph: "Roughly how much does the fund manage? e.g. ~$250M — or \"prefer not to say\"" }, req: 1, when: function (d) { return !O.fundingNotNeeded(d); }, max: 1000, ph: "Who invested and how much? e.g. $4M seed led by …" },
       ]},
       { title: "Main contact", sub: "Who should Stratos talk to?", fields: [
         { k: "c1Name", t: "text", l: "Full name", req: 1 },
@@ -401,14 +401,14 @@
         if (t.name === "ownership") syncConditional();
         var tw = TWO[t.name.replace(/Side$/, "")];
         if (tw && /Side$/.test(t.name)) renderPills(tw, +t.value);
-        if (t.name === "industry" || t.name === "ownership") { syncTwo(); syncConditional(); }
+        if (t.name === "industry" || t.name === "ownership") { syncTwo(); syncConditional(); syncNotes(); }
       }
     });
     var TWO = {};
     STEPS.forEach(function (st) { st.fields.forEach(function (f) { if (f.t === "two") TWO[f.k] = f; }); });
     var wrapOf = function (f) { return ov.querySelector('.sx-f[data-k="' + f.k + '"]'); };
     function renderPills(f, side) {
-      var w = wrapOf(f), sd = f.sides[side], g = sd.group.options;
+      var w = wrapOf(f), sd = f.sides[side], g = sd.group.pick || sd.group.options;
       data[f.k + "Side"] = String(side);
       var r = w.querySelector('input[name="' + f.k + 'Side"][value="' + side + '"]'); if (r) r.checked = true;
       if (g.indexOf(data[f.k]) < 0) data[f.k] = "";
@@ -457,6 +457,15 @@
       }); });
     }
     syncConditional();
+    // investors describe their fund size in the same box (Stratos sets the exact AUM when approving)
+    var notesEl = ov.querySelector('.sx-f[data-k="fundingNotes"]'), notesF = null;
+    STEPS.forEach(function (st) { st.fields.forEach(function (f) { if (f.k === "fundingNotes") notesF = f; }); });
+    function syncNotes() {
+      var inv = O.isInvestor(data), t = inv ? notesF.alt : notesF;
+      notesEl.querySelector("span").textContent = t.l;
+      notesEl.querySelector("textarea").placeholder = t.ph;
+    }
+    syncNotes();
 
     // logo
     var fileInput = $("#sx-logo"), fileBox = $(".sx-file");
@@ -540,10 +549,11 @@
         li("Sector", label(val("industry")), true) + li("Company type", type, true) + li("Stealth mode", stealth, true) + "</ul>");
 
       html += card("Ownership & funding", 2, "#60a5fa", "rgba(96,165,250,.2)", "<ul>" +
-        li("Ownership", val("ownership"), true) +
+        li("Ownership", val("ownership") === "N/A" ? "Other / N/A" : val("ownership"), true) +
         (O.needsOwnershipNote.indexOf(val("ownership")) > -1 ? li("Ticker / acquirer", val("ownershipNote")) : "") +
-        li("Funding stage", O.fundingNotNeeded(data) ? "Not applicable" : val("fundingStage"), true) +
-        (O.fundingNotNeeded(data) ? "" : li("Funding details", val("fundingNotes"))) + "</ul>");
+        (O.fundingNotNeeded(data) ? li("Funding stage", "Not applicable", true)
+          : O.isInvestor(data) ? li("Assets under management", val("fundingNotes"))
+          : li("Funding stage", label(val("fundingStage")), true) + li("Funding details", val("fundingNotes"))) + "</ul>");
 
       html += card("Main contact", 3, "#f472b6", "rgba(244,114,182,.2)", "<ul>" +
         li("Name", val("c1Name")) + li("Role", val("c1Role")) + li("Email", val("c1Email")) +

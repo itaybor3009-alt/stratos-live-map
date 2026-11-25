@@ -38,7 +38,9 @@
     { label: "Publicly listed", options: [
       "Public/Listed", "Listed",
       "Euronext", "NYSE", "Nasdaq", "ASX", "Frankfurt", "Milan", "TASE", "KRX", "LSE", "SGX",
-    ]},
+    ],
+      // what the form offers: exchanges only ("Public/Listed" is never used; "Listed" = other exchange)
+      pick: ["TASE", "Nasdaq", "NYSE", "LSE", "Euronext", "Frankfurt", "Milan", "ASX", "KRX", "SGX", "Listed"] },
     { label: "Investor / fund", options: [
       "Investor / Fund", "AUM undisclosed",
       "~$35M AUM", "~$50M AUM", "~$59M AUM", "~$60M AUM", "~$70M AUM",
@@ -66,11 +68,15 @@
     investorIndustries: ["Israeli Investors", "Foreign Investors"],
     // Government units, programs and other N/A-owned non-investors have no funding stage
     // (every such record in Companies is "Unknown"), so the form fills it in for them.
+    isInvestor: function (d) { return ["Israeli Investors", "Foreign Investors"].indexOf(d.industry) > -1; },
     fundingNotNeeded: function (d) {
       return d.ownership === "N/A" && ["Israeli Investors", "Foreign Investors"].indexOf(d.industry) < 0;
     },
     // Display-only fixes for Airtable option names (the saved value is unchanged)
-    labels: { "Sensing, Vision & C4I 22": "Sensing, Vision & C4I", "infrastructure": "Infrastructure" },
+    labels: { "Sensing, Vision & C4I 22": "Sensing, Vision & C4I", "infrastructure": "Infrastructure",
+      "TASE": "TASE · Tel Aviv", "Nasdaq": "Nasdaq · US", "NYSE": "NYSE · New York", "LSE": "LSE · London",
+      "Euronext": "Euronext · Europe", "Frankfurt": "Frankfurt · Germany", "Milan": "Milan · Italy",
+      "ASX": "ASX · Australia", "KRX": "KRX · Korea", "SGX": "SGX · Singapore", "Listed": "Other exchange" },
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = OPTIONS;
