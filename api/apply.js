@@ -77,7 +77,7 @@ function validate(b) {
   const req = (k) => { if (!v[k]) errors[k] = "required"; };
   // Government units / programs (Ownership N/A, not investors) have no funding stage
   const noFunding = OPTIONS.fundingNotNeeded({ ownership: v.ownership, industry: v.industry });
-  if (noFunding) { v.fundingStage = "Unknown"; v.fundingNotes = ""; }
+  if (noFunding) v.fundingStage = "Unknown";   // notes still saved if they wrote any
   // Investors type their fund size into the notes; Stratos sets the exact AUM option on approval
   else if (OPTIONS.isInvestor({ industry: v.industry })) v.fundingStage = "AUM undisclosed";
   ["name", "website", "blurb", "industry", "companyType", "ownership", "fundingStage",

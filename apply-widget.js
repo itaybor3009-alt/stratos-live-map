@@ -195,7 +195,7 @@
           },
           auto: function (d) { return O.fundingNotNeeded(d) ? "Unknown" : O.isInvestor(d) ? "AUM undisclosed" : null; },
           needs: "ownership" },
-        { k: "fundingNotes", t: "textarea", l: "Funding details", alt: { l: "Assets under management", ph: "Roughly how much does the fund manage? e.g. ~$250M — or \"prefer not to say\"" }, req: 1, when: function (d) { return !!d.ownership && !O.fundingNotNeeded(d); }, max: 1000, ph: "Who invested and how much? e.g. $4M seed led by …" },
+        { k: "fundingNotes", t: "textarea", l: "Funding details", alt: { l: "Assets under management", ph: "Roughly how much does the fund manage? e.g. ~$250M — or \"prefer not to say\"" }, req: 1, optional: function (d) { return O.fundingNotNeeded(d); }, when: function (d) { return !!d.ownership; }, max: 1000, ph: "Who invested and how much? e.g. $4M seed led by …" },
       ]},
       { title: "Main contact", sub: "Who should Stratos talk to?", fields: [
         { k: "c1Name", t: "text", l: "Full name", req: 1 },
@@ -462,7 +462,6 @@
         var show = f.when(data), was = el.style.display !== "none";
         el.style.display = show ? "" : "none";
         if (show && !was) { el.classList.remove("sx-in"); void el.offsetWidth; el.classList.add("sx-in"); }
-        if (!show) { data[f.k] = ""; var inp = el.querySelector("input"); if (inp) inp.value = ""; }
       }); });
     }
     syncConditional();
@@ -471,7 +470,7 @@
     STEPS.forEach(function (st) { st.fields.forEach(function (f) { if (f.k === "fundingNotes") notesF = f; }); });
     function syncNotes() {
       var inv = O.isInvestor(data), t = inv ? notesF.alt : notesF;
-      notesEl.querySelector("span").textContent = t.l;
+      notesEl.querySelector("span").innerHTML = esc(t.l) + (O.fundingNotNeeded(data) ? ' <em style="text-transform:none;font-style:normal;font-weight:500;opacity:.7">(optional)</em>' : "");
       notesEl.querySelector("textarea").placeholder = t.ph;
       // ticker for public companies, buyer for acquired ones
       var on = ov.querySelector('.sx-f[data-k="ownershipNote"]'), acq = data.ownership === "Acquired";
@@ -523,7 +522,7 @@
         var v = f.k === "logo" ? logo : (data[f.k] || "").trim();
         var msg = "";
         var grpStarted = f.grp && ["Name", "Role", "LinkedIn"].some(function (x) { return (data["c" + f.grp + x] || "").trim(); });
-        var required = f.req || (f.grp && grpStarted && !/LinkedIn$/.test(f.k));
+        var required = (f.req && !(f.optional && f.optional(data))) || (f.grp && grpStarted && !/LinkedIn$/.test(f.k));
         if (required && !v) msg = f.k === "logo" ? "Please upload your logo." : f.t === "two" ? "Please choose one." : "This is required.";
         else if (v && f.t === "url" && f.li && !isLi(v)) msg = "Please enter a LinkedIn profile link.";
         else if (v && f.t === "url" && !isUrl(v)) msg = "Please enter a full link, e.g. https://example.com";
@@ -564,8 +563,9 @@
 
       html += card("Ownership & funding", 2, "#60a5fa", "rgba(96,165,250,.2)", "<ul>" +
         li("Ownership", val("ownership") === "N/A" ? "Other / N/A" : val("ownership"), true) +
-        (O.needsOwnershipNote.indexOf(val("ownership")) > -1 ? li(val("ownership") === "Acquired" ? "Acquired by" : "Stock ticker", val("ownershipNote")) : "") +
-        (O.fundingNotNeeded(data) ? li("Funding stage", "Not applicable", true)
+        (O.needsOwnershipNote.indexOf(val("ownership")) > -1 ? li(val("ownership") === "Acquired" ? "Acquired by" : "Stock ticker", val("ownershipNote"))
+          : val("ownershipNote") ? li("Ownership note", val("ownershipNote")) : "") +
+        (O.fundingNotNeeded(data) ? li("Funding stage", "Not applicable", true) + (val("fundingNotes") ? li("Funding details", val("fundingNotes")) : "")
           : O.isInvestor(data) ? li("Assets under management", val("fundingNotes"))
           : li("Funding stage", label(val("fundingStage")), true) + li("Funding details", val("fundingNotes"))) + "</ul>");
 
