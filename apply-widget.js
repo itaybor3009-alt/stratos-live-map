@@ -98,6 +98,7 @@
       ".sx-side b{font-size:14px}.sx-side small{font-size:12px;font-weight:500;color:#fff}",
       ".sx-side label[hidden]{display:none}",
       ".sx-pickwrap{display:grid;gap:8px;margin-top:6px}",
+      ".sx-in{animation:sx-in .28s ease}@keyframes sx-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}",
       ".sx-pickwrap[hidden]{display:none}",
       ".sx-pickwrap>span{font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#fff}",
       ".sx-pills{display:flex;flex-wrap:wrap;gap:8px}",
@@ -170,7 +171,10 @@
         { k: "stealth", t: "choice", l: "Are you in stealth mode?", req: 1, opts: ["yes", "no"], names: { yes: "Yes", no: "No" } },
       ]},
       { title: "Ownership & funding", sub: "", fields: [
-        { k: "ownership", t: "choice", l: "Ownership", req: 1, opts: O.ownership },
+        { k: "ownership", t: "choice", l: "Ownership", req: 1, opts: O.ownership, cards: 1, descs: {
+          "Private": "Privately held startup or company", "Public": "Traded on a stock exchange",
+          "Acquired": "Bought by another company", "N/A": "Government, military, programs",
+          "Joint Venture": "Owned jointly by companies", "State-owned": "Owned by a government" } },
         { k: "ownershipNote", t: "text", l: "Stock ticker, or acquirer + year", req: 1, ph: "e.g. NASDAQ: ESLT  /  Acquired by Rafael, 2024",
           when: function (d) { return O.needsOwnershipNote.indexOf(d.ownership) > -1; } },
         { k: "fundingStage", t: "two", l: "Funding stage", q: "Which describes you?", req: 1, sides: [
@@ -189,8 +193,9 @@
             if (d.ownership === "N/A") return [];
             return [0];
           },
-          auto: function (d) { return O.fundingNotNeeded(d) ? "Unknown" : O.isInvestor(d) ? "AUM undisclosed" : null; } },
-        { k: "fundingNotes", t: "textarea", l: "Funding details", alt: { l: "Assets under management", ph: "Roughly how much does the fund manage? e.g. ~$250M — or \"prefer not to say\"" }, req: 1, when: function (d) { return !O.fundingNotNeeded(d); }, max: 1000, ph: "Who invested and how much? e.g. $4M seed led by …" },
+          auto: function (d) { return O.fundingNotNeeded(d) ? "Unknown" : O.isInvestor(d) ? "AUM undisclosed" : null; },
+          needs: "ownership" },
+        { k: "fundingNotes", t: "textarea", l: "Funding details", alt: { l: "Assets under management", ph: "Roughly how much does the fund manage? e.g. ~$250M — or \"prefer not to say\"" }, req: 1, when: function (d) { return !!d.ownership && !O.fundingNotNeeded(d); }, max: 1000, ph: "Who invested and how much? e.g. $4M seed led by …" },
       ]},
       { title: "Main contact", sub: "Who should Stratos talk to?", fields: [
         { k: "c1Name", t: "text", l: "Full name", req: 1 },
@@ -343,10 +348,10 @@
         return h + '<div class="sx-err"></div></div>';
       }
       if (f.t === "choice") {
-        h += lab + '<div class="sx-choices" role="radiogroup" aria-label="' + esc(f.l) + '">';
+        h += lab + '<div class="sx-choices' + (f.cards ? " sx-side" : "") + '" role="radiogroup" aria-label="' + esc(f.l) + '">';
         f.opts.forEach(function (o) {
           var name = (f.names && f.names[o]) || (o === "N/A" ? "Other / N/A" : o);
-          h += '<label><input type="radio" name="' + f.k + '" value="' + esc(o) + '"><span>' + esc(name) + "</span></label>";
+          h += '<label><input type="radio" name="' + f.k + '" value="' + esc(o) + '"><span>' + (f.descs ? "<b>" + esc(name) + "</b><small>" + esc(f.descs[o] || "") + "</small>" : esc(name)) + "</span></label>";
         });
         h += "</div>";
       } else {
@@ -423,8 +428,11 @@
     function syncTwo() {
       Object.keys(TWO).forEach(function (k) {
         var f = TWO[k], w = wrapOf(f), all = f.sides.map(function (_, i) { return i; });
+        if (f.needs && !data[f.needs]) { w.style.display = "none"; return; }
         var autoVal = f.auto ? f.auto(data) : null;
+        var wasHidden = w.style.display === "none";
         w.style.display = autoVal ? "none" : "";
+        if (!autoVal && wasHidden) { w.classList.remove("sx-in"); void w.offsetWidth; w.classList.add("sx-in"); }
         if (autoVal) { data[k] = autoVal; data[k + "Side"] = ""; return; }
         if (data[k] === "Unknown" && f.auto && !w.querySelector('input[name="' + k + '"]:checked')) data[k] = "";
         var ok = f.allowed ? f.allowed(data) : all;
@@ -451,8 +459,9 @@
       STEPS.forEach(function (s) { s.fields.forEach(function (f) {
         if (!f.when) return;
         var el = ov.querySelector('.sx-f[data-k="' + f.k + '"]');
-        var show = f.when(data);
+        var show = f.when(data), was = el.style.display !== "none";
         el.style.display = show ? "" : "none";
+        if (show && !was) { el.classList.remove("sx-in"); void el.offsetWidth; el.classList.add("sx-in"); }
         if (!show) { data[f.k] = ""; var inp = el.querySelector("input"); if (inp) inp.value = ""; }
       }); });
     }
@@ -464,6 +473,10 @@
       var inv = O.isInvestor(data), t = inv ? notesF.alt : notesF;
       notesEl.querySelector("span").textContent = t.l;
       notesEl.querySelector("textarea").placeholder = t.ph;
+      // ticker for public companies, buyer for acquired ones
+      var on = ov.querySelector('.sx-f[data-k="ownershipNote"]'), acq = data.ownership === "Acquired";
+      on.querySelector("span").textContent = acq ? "Acquired by + year" : "Stock ticker";
+      on.querySelector("input").placeholder = acq ? "e.g. Acquired by Rafael, 2024" : "e.g. NASDAQ: ESLT";
     }
     syncNotes();
 
@@ -505,6 +518,7 @@
         var wrap = ov.querySelector('.sx-f[data-k="' + f.k + '"]');
         if (f.when && !f.when(data)) return;
         if (f.auto && f.auto(data)) return;
+        if (f.needs && !data[f.needs]) return;
         if (f.t === "url") fixUrl(f.k);
         var v = f.k === "logo" ? logo : (data[f.k] || "").trim();
         var msg = "";
@@ -550,7 +564,7 @@
 
       html += card("Ownership & funding", 2, "#60a5fa", "rgba(96,165,250,.2)", "<ul>" +
         li("Ownership", val("ownership") === "N/A" ? "Other / N/A" : val("ownership"), true) +
-        (O.needsOwnershipNote.indexOf(val("ownership")) > -1 ? li("Ticker / acquirer", val("ownershipNote")) : "") +
+        (O.needsOwnershipNote.indexOf(val("ownership")) > -1 ? li(val("ownership") === "Acquired" ? "Acquired by" : "Stock ticker", val("ownershipNote")) : "") +
         (O.fundingNotNeeded(data) ? li("Funding stage", "Not applicable", true)
           : O.isInvestor(data) ? li("Assets under management", val("fundingNotes"))
           : li("Funding stage", label(val("fundingStage")), true) + li("Funding details", val("fundingNotes"))) + "</ul>");
