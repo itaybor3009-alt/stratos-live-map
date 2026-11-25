@@ -10,7 +10,7 @@
     if (!O) { console.warn("[apply] options missing"); return; }
 
     var APPLIED_KEY = "stratosApplied";
-    var POS_KEY = "stratosBubblePos";
+    var POS_KEY = "stratosBubblePos2";
     var MAX_LOGO = 3 * 1024 * 1024;
     var store = {
       get: function (s, k) { try { return window[s].getItem(k); } catch (e) { return null; } },
@@ -26,20 +26,53 @@
     document.head.appendChild(font);
 
     var css = [
-      ".sx-bubble{position:fixed;width:168px;height:168px;z-index:6500;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}",
+      /* bubble — shared */
+      ".sx-bubble{position:fixed;width:200px;height:200px;z-index:6500;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}",
       ".sx-bubble.sx-drag{cursor:grabbing}",
-      ".sx-bubble:focus-visible{outline:none}.sx-bubble:focus-visible svg{filter:drop-shadow(0 0 0 3px #fff)}",
-      ".sx-float{width:100%;height:100%;animation:sx-drift 7s ease-in-out infinite}",
-      ".sx-bubble.sx-drag .sx-float,.sx-bubble:hover .sx-float{animation-play-state:paused}",
-      "@keyframes sx-drift{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(5px,-7px) rotate(1.2deg)}45%{transform:translate(-4px,-3px) rotate(-.8deg)}70%{transform:translate(3px,6px) rotate(.6deg)}100%{transform:translate(0,0) rotate(0)}}",
-      "@media (prefers-reduced-motion:reduce){.sx-float{animation:none}}",
-      ".sx-bubble svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 10px 24px rgba(76,29,149,.55));transition:filter .2s}",
-      ".sx-bubble:hover svg{filter:drop-shadow(0 10px 30px rgba(124,58,237,.85))}",
-      ".sx-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:14px;pointer-events:none}",
-      ".sx-plus{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:44px;line-height:1;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.35)}",
-      ".sx-txt{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#e9e5ff;text-align:center;margin-top:6px;line-height:1.35}",
+      ".sx-bubble:focus-visible{outline:none}.sx-bubble:focus-visible .sx-orb{outline:2px solid #fff;outline-offset:4px;border-radius:50%}",
+      ".sx-float{position:relative;width:100%;height:100%;animation:sx-drift 7s ease-in-out infinite}",
+      ".sx-bubble.sx-drag .sx-float{animation-play-state:paused}",
+      "@keyframes sx-drift{0%,100%{transform:translate(0,0)}25%{transform:translate(3px,-8px)}50%{transform:translate(-2px,-3px)}75%{transform:translate(2px,5px)}}",
+      ".sx-orb{position:absolute;inset:0;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),filter .3s}",
+      ".sx-bubble:hover .sx-orb{transform:scale(1.05)}",
+      ".sx-orb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}",
+      ".sx-blob,.sx-iris,.sx-rise,.sx-surf,.sx-ticks,.sx-star{transform-box:fill-box;transform-origin:center}",
+      ".sx-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:3;text-shadow:0 1px 10px rgba(0,0,0,.7)}",
+      ".sx-kick{font-family:'Archivo',sans-serif;font-weight:800;font-size:10px;letter-spacing:3.6px;padding-left:3.6px;color:rgba(255,255,255,.8)}",
+      ".sx-kick:after{content:'';display:block;width:24px;height:2px;margin:5px auto 0;border-radius:2px;background:#ef4444;box-shadow:0 0 8px #ef4444,0 0 2px #ef4444}",
+      ".sx-plus{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:44px;line-height:1;margin-top:4px;color:#fff}",
+      ".sx-txt{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#fff;text-align:center;margin-top:5px;line-height:1.4}",
       ".sx-bubble.sx-applied{cursor:default}.sx-bubble.sx-applied .sx-plus{font-size:34px}",
-      "@media (max-width:600px){.sx-bubble{width:124px;height:124px}.sx-plus{font-size:32px}.sx-txt{font-size:8.5px;letter-spacing:1.2px}}",
+      "@media (max-width:600px){.sx-bubble{width:144px;height:144px}.sx-kick{font-size:8px;letter-spacing:2.6px}.sx-plus{font-size:32px}.sx-txt{font-size:8px;letter-spacing:1.2px}}",
+      "@media (prefers-reduced-motion:reduce){.sx-bubble *{animation:none!important}}",
+
+      /* 1 — liquid chrome with rising bubbles */
+      ".sx-v1 .sx-orb{filter:drop-shadow(0 12px 28px rgba(56,189,248,.35))}",
+      ".sx-v1:hover .sx-orb{filter:drop-shadow(0 12px 34px rgba(125,211,252,.6))}",
+      ".sx-v1 .sx-blob{animation:sx-blob 6s ease-in-out infinite}",
+      "@keyframes sx-blob{0%,100%{transform:translate(0,0) scale(.8)}35%{transform:translate(var(--dx),var(--dy)) scale(1.05)}55%{transform:translate(calc(var(--dx)*1.2),calc(var(--dy)*1.2)) scale(.55)}75%{transform:translate(calc(var(--dx)*.3),calc(var(--dy)*.3)) scale(.9)}}",
+      ".sx-v1 .sx-iris{animation:sx-spin 22s linear infinite}",
+      ".sx-v1 .sx-rise{animation:sx-rise var(--t) linear infinite;animation-delay:var(--d);opacity:0}",
+      "@keyframes sx-rise{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:.95}80%{opacity:.7}100%{transform:translate(var(--sw),-120px) scale(1.05);opacity:0}}",
+
+      /* 2 — dark planet */
+      ".sx-v2 .sx-orb{filter:drop-shadow(0 0 22px rgba(124,58,237,.45))}",
+      ".sx-v2:hover .sx-orb{filter:drop-shadow(0 0 32px rgba(139,92,246,.75))}",
+      ".sx-v2 .sx-surf{animation:sx-surf 26s linear infinite}",
+      "@keyframes sx-surf{from{transform:translateX(0)}to{transform:translateX(-160px)}}",
+      ".sx-v2 .sx-star{animation:sx-twinkle var(--t) ease-in-out infinite;animation-delay:var(--d)}",
+      "@keyframes sx-twinkle{0%,100%{opacity:.15}50%{opacity:1}}",
+
+      /* 3 — radar */
+      ".sx-v3 .sx-orb{filter:drop-shadow(0 0 20px rgba(56,189,248,.35))}",
+      ".sx-v3:hover .sx-orb{filter:drop-shadow(0 0 30px rgba(56,189,248,.65))}",
+      ".sx-sweep{position:absolute;inset:10%;border-radius:50%;z-index:1;background:conic-gradient(from 0deg,rgba(56,189,248,0) 0deg,rgba(56,189,248,0) 270deg,rgba(56,189,248,.22) 340deg,rgba(186,230,253,.55) 360deg);animation:sx-spin 4s linear infinite}",
+      ".sx-sweep:after{content:'';position:absolute;left:50%;top:0;width:2px;height:50%;margin-left:-1px;background:linear-gradient(#e0f2fe,rgba(224,242,254,.15));box-shadow:0 0 8px #7dd3fc}",
+      ".sx-blip{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:1.5px;z-index:2;background:#7dd3fc;box-shadow:0 0 10px #38bdf8;opacity:.12;animation:sx-blip 4s linear infinite}",
+      ".sx-blip.sx-hot{background:#ef4444;box-shadow:0 0 12px #ef4444}",
+      "@keyframes sx-blip{0%{opacity:1;transform:scale(1.5)}8%{opacity:1;transform:scale(1)}70%{opacity:.12}100%{opacity:.12}}",
+      ".sx-v3 .sx-ticks{animation:sx-spin 60s linear infinite reverse}",
+      "@keyframes sx-spin{to{transform:rotate(360deg)}}",
 
       ".sx-ov{position:fixed;inset:0;z-index:10500;background:rgba(5,4,15,.62);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;font-family:'Archivo','Segoe UI',system-ui,sans-serif;color:#fff}",
       ".sx-ov.sx-open{display:flex}",
@@ -219,50 +252,118 @@
     var cur = 0, maxSeen = 0, startedAt = 0, sending = false;
 
     /* ───────────────────────── bubble ───────────────────────── */
+    var VARIANT = (function () {
+      var m = /[?&]bubble=([123])/.exec(location.search);
+      if (m) { store.set("localStorage", "stratosBubbleLook", m[1]); return m[1]; }
+      return store.get("localStorage", "stratosBubbleLook") || "1";
+    })();
     var b = document.createElement("div");
-    b.className = "sx-bubble";
+    b.className = "sx-bubble sx-v" + VARIANT;
     b.setAttribute("role", "button");
     b.setAttribute("tabindex", "0");
     b.setAttribute("aria-label", "Add your company");
-    b.innerHTML =
-      '<div class="sx-float"><svg viewBox="0 0 200 200" aria-hidden="true"><defs>' +
-      '<radialGradient id="sx-fill" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b82f6"/></radialGradient>' +
-      '<radialGradient id="sx-shine" cx="35%" cy="25%" r="35%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
-      '<filter id="sx-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
-      '<circle cx="100" cy="100" r="80" fill="url(#sx-fill)"/><circle cx="100" cy="100" r="80" fill="url(#sx-shine)"/>' +
-      '<path class="sx-ring" fill="#ef4444" filter="url(#sx-glow)"/>' +
-      '<text class="sx-word" x="100" font-family="Archivo" font-weight="800" font-size="27" fill="#fff" stroke="#140c33" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">Stratos</text>' +
-      '<rect class="sx-tbar" fill="#ef4444" filter="url(#sx-glow)" rx="1.2"/></svg></div>' +
-      '<div class="sx-label"><div class="sx-plus">+</div><div class="sx-txt">Add your<br>company</div></div>';
-    document.body.appendChild(b);
-
-    (function drawRing() {
-      var cx = 100, cy = 100, R = 81, wMax = 7, span = 170, steps = 90;
-      var side = function (dir) {
-        var outer = [], inner = [];
-        for (var i = 0; i <= steps; i++) {
-          var t = i / steps, a = (-90 + dir * t * span) * Math.PI / 180;
-          var w = Math.max(0.4, wMax * Math.pow(1 - t, 1.9));
-          outer.push([cx + (R + w / 2) * Math.cos(a), cy + (R + w / 2) * Math.sin(a)]);
-          inner.push([cx + (R - w / 2) * Math.cos(a), cy + (R - w / 2) * Math.sin(a)]);
+    var rnd = (function (seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; })(7);
+    var LOOKS = {
+      // 1 — liquid chrome: a metal-rimmed glass core inside a living liquid splash, bubbles rising
+      "1": function () {
+        // liquid tongues around the rim: [angle, size, how far it reaches]
+        var blobs = [[-62, 15, 16], [-18, 11, 20], [24, 16, 14], [70, 12, 22], [118, 15, 15], [160, 10, 20], [205, 17, 13], [250, 12, 19], [292, 14, 17]]
+          .map(function (q, i) {
+            var a = q[0] * Math.PI / 180, c = Math.cos(a), n = Math.sin(a);
+            return '<circle class="sx-blob" cx="' + (100 + 66 * c).toFixed(1) + '" cy="' + (100 + 66 * n).toFixed(1) + '" r="' + q[1] + '" fill="url(#sx-liq)" style="--dx:' + (q[2] * c).toFixed(1) + 'px;--dy:' + (q[2] * n).toFixed(1) + 'px;animation-delay:-' + (i * .7).toFixed(1) + 's"/>';
+          }).join("");
+        var rise = "";
+        for (var i = 0; i < 11; i++) {
+          var x = 30 + rnd() * 140, r = 1.6 + rnd() * 3.6;
+          rise += '<circle class="sx-rise" cx="' + x.toFixed(1) + '" cy="' + (150 + rnd() * 40).toFixed(1) + '" r="' + r.toFixed(1) + '" fill="url(#sx-drop)" stroke="rgba(255,255,255,.75)" stroke-width=".7" style="--t:' + (3.5 + rnd() * 3).toFixed(1) + 's;--d:-' + (rnd() * 6).toFixed(1) + 's;--sw:' + ((rnd() - .5) * 24).toFixed(1) + 'px"/>';
         }
-        return "M" + outer.concat(inner.reverse()).map(function (p) { return p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("L") + "Z";
-      };
-      b.querySelector(".sx-ring").setAttribute("d", side(1) + side(-1));
-      var word = b.querySelector(".sx-word"), bar = b.querySelector(".sx-tbar");
-      var topY = cy - R;
-      word.setAttribute("y", (topY + 0.53 * 27 * 0.9).toFixed(2));
-      var place = function () {
-        try {
-          var total = word.getComputedTextLength(), x0 = 100 - total / 2;
-          var s = x0 + word.getSubStringLength(0, 1), e = x0 + word.getSubStringLength(0, 5);
-          bar.setAttribute("x", (s + 1).toFixed(2)); bar.setAttribute("width", Math.max(0, e - s - 2).toFixed(2));
-          bar.setAttribute("y", (topY - 1.8).toFixed(2)); bar.setAttribute("height", 3.6);
-        } catch (e) {}
-      };
-      place();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    })();
+        return '<svg viewBox="0 0 200 200" aria-hidden="true"><defs>' +
+          '<filter id="sx-goo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>' +
+          '<linearGradient id="sx-liq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f7ff"/><stop offset=".35" stop-color="#7dd3fc"/><stop offset=".7" stop-color="#8b5cf6"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>' +
+          '<linearGradient id="sx-chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#9aa6bd"/><stop offset=".5" stop-color="#2a2f3d"/><stop offset=".72" stop-color="#e5ecf6"/><stop offset="1" stop-color="#4b5263"/></linearGradient>' +
+          '<radialGradient id="sx-core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0b0820"/><stop offset=".55" stop-color="#140f3a"/><stop offset=".82" stop-color="#3b2a8c"/><stop offset="1" stop-color="#60a5fa"/></radialGradient>' +
+          '<radialGradient id="sx-drop" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#bae6fd" stop-opacity=".35"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".1"/></radialGradient>' +
+          '<radialGradient id="sx-gloss" cx="35%" cy="22%" r="45%"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+          '</defs>' +
+          '<g filter="url(#sx-goo)"><circle cx="100" cy="100" r="70" fill="url(#sx-liq)"/>' + blobs + '</g>' +
+          '<circle cx="100" cy="100" r="66" fill="none" stroke="url(#sx-chrome)" stroke-width="9"/>' +
+          '<circle cx="100" cy="100" r="61.5" fill="url(#sx-core)"/>' +
+          '<g class="sx-iris" opacity=".5">' + Array.apply(null, Array(36)).map(function (_, k) {
+            var a = k * 10 * Math.PI / 180, r1 = 40 + (k % 3) * 3, r2 = 60;
+            return '<line x1="' + (100 + r1 * Math.cos(a)).toFixed(1) + '" y1="' + (100 + r1 * Math.sin(a)).toFixed(1) + '" x2="' + (100 + r2 * Math.cos(a)).toFixed(1) + '" y2="' + (100 + r2 * Math.sin(a)).toFixed(1) + '" stroke="#93c5fd" stroke-width=".6"/>';
+          }).join("") + '</g>' +
+          '<circle cx="100" cy="100" r="61.5" fill="url(#sx-gloss)"/>' +
+          rise + '</svg>';
+      },
+      // 2 — a dark, quiet planet: slow-turning surface, thin atmosphere, a tilted ring and a red moon
+      "2": function () {
+        var stars = "";
+        for (var i = 0; i < 16; i++) {
+          var a = rnd() * Math.PI * 2, d = 84 + rnd() * 22;
+          stars += '<circle class="sx-star" cx="' + (100 + d * Math.cos(a)).toFixed(1) + '" cy="' + (100 + d * Math.sin(a)).toFixed(1) + '" r="' + (.5 + rnd() * 1.1).toFixed(1) + '" fill="#e0e7ff" style="--t:' + (2 + rnd() * 3).toFixed(1) + 's;--d:-' + (rnd() * 4).toFixed(1) + 's"/>';
+        }
+        // surface: soft bands and craters, drawn twice side by side so the turn loops seamlessly
+        var surf = function (ox) {
+          return '<g transform="translate(' + ox + ' 0)">' +
+            '<ellipse cx="60" cy="62" rx="70" ry="7" fill="#7c3aed" opacity=".22"/>' +
+            '<ellipse cx="120" cy="84" rx="60" ry="5" fill="#60a5fa" opacity=".16"/>' +
+            '<ellipse cx="40" cy="108" rx="66" ry="9" fill="#a78bfa" opacity=".14"/>' +
+            '<ellipse cx="130" cy="130" rx="54" ry="6" fill="#6366f1" opacity=".2"/>' +
+            '<ellipse cx="70" cy="150" rx="60" ry="5" fill="#7c3aed" opacity=".16"/>' +
+            '<circle cx="48" cy="86" r="6" fill="#05040d" opacity=".35"/><circle cx="118" cy="112" r="9" fill="#05040d" opacity=".3"/>' +
+            '<circle cx="146" cy="70" r="4" fill="#05040d" opacity=".35"/><circle cx="84" cy="136" r="5" fill="#05040d" opacity=".3"/>' +
+            '<ellipse cx="104" cy="96" rx="7" ry="4" fill="#ef4444" opacity=".35"/>' +
+            '</g>';
+        };
+        var orbit = "M6 100A94 22 0 0 0 194 100A94 22 0 0 0 6 100";
+        return '<svg viewBox="0 0 200 200" aria-hidden="true"><defs>' +
+          '<radialGradient id="sx-pl" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="#3b2d82"/><stop offset=".45" stop-color="#17113d"/><stop offset="1" stop-color="#05040d"/></radialGradient>' +
+          '<radialGradient id="sx-shade" cx="30%" cy="25%" r="85%"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>' +
+          '<radialGradient id="sx-atm" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#8b5cf6" stop-opacity="0"/><stop offset=".94" stop-color="#8b5cf6" stop-opacity=".55"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>' +
+          '<clipPath id="sx-pclip"><circle cx="100" cy="100" r="66"/></clipPath>' +
+          '<filter id="sx-mglow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+          '</defs>' + stars +
+          '<g transform="rotate(-16 100 100)"><ellipse cx="100" cy="100" rx="94" ry="22" fill="none" stroke="rgba(167,139,250,.35)" stroke-width="1.4"/>' +
+          '<circle r="4" fill="#ef4444" filter="url(#sx-mglow)"><animateMotion dur="10s" repeatCount="indefinite" path="' + orbit + '"/></circle></g>' +
+          '<circle cx="100" cy="100" r="76" fill="url(#sx-atm)"/>' +
+          '<circle cx="100" cy="100" r="66" fill="url(#sx-pl)"/>' +
+          '<g clip-path="url(#sx-pclip)"><g class="sx-surf">' + surf(20) + surf(180) + '</g></g>' +
+          '<circle cx="100" cy="100" r="66" fill="url(#sx-shade)"/>' +
+          '<circle cx="100" cy="100" r="66" fill="none" stroke="rgba(196,181,253,.5)" stroke-width=".8"/>' +
+          // front half of the ring + the moon when it passes in front
+          '<g transform="rotate(-16 100 100)"><path d="M6 100A94 22 0 0 0 194 100" fill="none" stroke="rgba(196,181,253,.7)" stroke-width="1.6"/>' +
+          '<circle r="4" fill="#ef4444" filter="url(#sx-mglow)"><animateMotion dur="10s" repeatCount="indefinite" path="' + orbit + '"/>' +
+          '<animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.5" values="1;0"/></circle></g>' +
+          '</svg>';
+      },
+      // 3 — radar: a sweeping beam over a scope; contacts light up as the beam passes them
+      "3": function () {
+        var ticks = "";
+        for (var k = 0; k < 72; k++) {
+          var a = k * 5 * Math.PI / 180, r1 = k % 6 ? 84 : 80, r2 = 87;
+          ticks += '<line x1="' + (100 + r1 * Math.cos(a)).toFixed(1) + '" y1="' + (100 + r1 * Math.sin(a)).toFixed(1) + '" x2="' + (100 + r2 * Math.cos(a)).toFixed(1) + '" y2="' + (100 + r2 * Math.sin(a)).toFixed(1) + '" stroke="#7dd3fc" stroke-opacity="' + (k % 6 ? .35 : .8) + '" stroke-width="1"/>';
+        }
+        return '<svg viewBox="0 0 200 200" aria-hidden="true"><defs>' +
+          '<radialGradient id="sx-scope" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0d2236"/><stop offset=".75" stop-color="#081320"/><stop offset="1" stop-color="#050a13"/></radialGradient></defs>' +
+          '<circle cx="100" cy="100" r="80" fill="url(#sx-scope)" stroke="#38bdf8" stroke-opacity=".7" stroke-width="1.6"/>' +
+          '<g fill="none" stroke="#7dd3fc" stroke-opacity=".18"><circle cx="100" cy="100" r="26.7"/><circle cx="100" cy="100" r="53.3"/>' +
+          '<line x1="20" y1="100" x2="180" y2="100"/><line x1="100" y1="20" x2="100" y2="180"/>' +
+          '<line x1="43.4" y1="43.4" x2="156.6" y2="156.6" stroke-opacity=".08"/><line x1="156.6" y1="43.4" x2="43.4" y2="156.6" stroke-opacity=".08"/></g>' +
+          '<g class="sx-ticks">' + ticks + '</g></svg>';
+      },
+    };
+    var extra = "";
+    if (VARIANT === "3") {
+      extra = '<div class="sx-sweep"></div>';
+      // contacts: [angle clockwise from top, distance 0..1]; each flashes as the beam passes
+      [[28, .62], [74, .38], [118, .8], [163, .55], [205, .72], [248, .3], [296, .66], [332, .84]].forEach(function (q, i) {
+        var a = (q[0] - 90) * Math.PI / 180, r = q[1] * 40;
+        extra += '<span class="sx-blip' + (i === 2 ? " sx-hot" : "") + '" style="left:' + (50 + r * Math.cos(a)).toFixed(2) + "%;top:" + (50 + r * Math.sin(a)).toFixed(2) + "%;animation-delay:" + (q[0] / 360 * 4 - 4).toFixed(2) + 's"></span>';
+      });
+    }
+    b.innerHTML = '<div class="sx-float"><div class="sx-orb">' + LOOKS[VARIANT]() + extra + "</div>" +
+      '<div class="sx-label"><div class="sx-kick">STRATOS</div><div class="sx-plus">+</div><div class="sx-txt">Add your<br>company</div></div></div>';
+    document.body.appendChild(b);
 
     var clamp = function (v, a, z) { return Math.max(a, Math.min(z, v)); };
     function setPos(x, y) {
@@ -272,7 +373,7 @@
     var saved = null;
     try { saved = JSON.parse(store.get("localStorage", POS_KEY)); } catch (e) {}
     if (saved && isFinite(saved.x) && isFinite(saved.y)) setPos(saved.x * window.innerWidth, saved.y * window.innerHeight);
-    else setPos(window.innerWidth - b.offsetWidth - 28, window.innerHeight - b.offsetHeight - 28);
+    else setPos(24, window.innerHeight - b.offsetHeight - 24);
     window.addEventListener("resize", function () { setPos(b.offsetLeft, b.offsetTop); });
 
     var drag = null, moved = false;
