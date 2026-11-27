@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preload" href="/api/companies" as="fetch" crossorigin="anonymous">
+<link rel="preconnect" href="https://v5.airtableusercontent.com" crossorigin>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Israeli Defense Tech Ecosystem 2026</title>
@@ -271,7 +273,7 @@ body{
 .masthead{
   background:
     linear-gradient(rgba(7,5,16,.10),rgba(7,5,16,.30)),
-    url('https://lh3.googleusercontent.com/d/1PEi3KLClQTAVjfBe6AKYcPrIAOjGy6N2=w1600') center/cover no-repeat,
+    url('/masthead-bg.jpg') center/cover no-repeat,
     #0c0820;
   background-size:cover;
   border-radius:10px;padding:20px 30px 18px;
@@ -377,6 +379,9 @@ body{
 /* logo area */
 .lw{width:90px;height:36px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .li{max-width:90px;max-height:34px;width:auto;height:auto;object-fit:contain;display:block}
+.chip .li{opacity:0;transition:opacity .35s ease}.chip .li.on{opacity:1}
+.lw-wait{position:relative}.lw-wait:after{content:"";position:absolute;left:12%;right:12%;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:linear-gradient(90deg,#e5e7f0 0%,#f5f6fb 50%,#e5e7f0 100%);background-size:200% 100%;animation:lwShimmer 1.2s linear infinite}
+@keyframes lwShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
 .badge{height:28px;padding:0 8px;border-radius:4px;min-width:46px;
   display:flex;align-items:center;justify-content:center;
   font-size:10px;font-weight:900;color:#fff;letter-spacing:.3px;white-space:nowrap}
@@ -1074,7 +1079,7 @@ body.admin-active .row-rsz:active::after{
 <!-- MASTHEAD -->
 <div class="masthead" style="position:relative">
   <div style="display:flex;flex-direction:column;align-items:flex-start;gap:0;position:relative">
-    <img id="stratosVCLogo" src="https://lh3.googleusercontent.com/d/1GrryPYO2znHZtpttQS2j2FW0OD4r6wcQ=w900" onerror="if(this.dataset.s!=\'2\'){this.dataset.s=\'2\';this.src=\'https://drive.google.com/thumbnail?id=1GrryPYO2znHZtpttQS2j2FW0OD4r6wcQ&sz=w900\';}else{this.onerror=null;this.src=\'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODAgMTIwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXJjRyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiAgIHN0b3AtY29sb3I9IiM1Yjc4ZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1NSUiICBzdG9wLWNvbG9yPSIjN2E0NGVlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzkwMjJkZCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHBhdGggZD0iTSAxMjEgNzggTCAxMjEgNDQgUSAxNjMgNiAyMDUgNDQgTCAyMDUgNzgiCiAgICAgICAgc3Ryb2tlPSJ1cmwoI2FyY0cpIiBzdHJva2Utd2lkdGg9IjEyIgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHRleHQgeD0iMiIgeT0iOTAiCiAgICAgICAgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEhlbHZldGljYSBOZXVlLEFyaWFsLHNhbnMtc2VyaWYiCiAgICAgICAgZm9udC1zaXplPSI3NiIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0id2hpdGUiIGxldHRlci1zcGFjaW5nPSItMiI+U3RyYXRvczwvdGV4dD4KICA8dGV4dCB4PSIzNzUiIHk9IjExMyIKICAgICAgICBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhIE5ldWUsc2Fucy1zZXJpZiIKICAgICAgICBmb250LXNpemU9IjE4LjUiIGZvbnQtd2VpZ2h0PSIzMDAiIGZpbGw9IndoaXRlIgogICAgICAgIGxldHRlci1zcGFjaW5nPSI1LjUiIHRleHQtYW5jaG9yPSJlbmQiPlZFTlRVUkVTPC90ZXh0Pgo8L3N2Zz4=\';}" alt="Stratos Ventures"
+    <img id="stratosVCLogo" src="/stratos-logo-white.png" alt="Stratos Ventures"
          style="height:62px;width:auto;object-fit:contain;display:block;margin-bottom:6px">
     <div class="m-title" style="font-size:15px;letter-spacing:1.8px">Israeli Defense Tech Ecosystem</div>
     <div style="display:flex;align-items:center;gap:10px;margin-top:3px">
@@ -1734,7 +1739,7 @@ function _stratosCard(co){
   const hasData=kb.description||(kb.links&&kb.links.length)||(kb.contacts&&kb.contacts.length);
   const sc=_SEC_COLORS[co.sectionKey]||{bg:'rgba(100,116,139,.18)',bc:'rgba(100,116,139,.4)',c:'#94a3b8'};
   const logo=window.LOGOS&&window.LOGOS[co.d]
-    ?`<img class="sp-c-logo" src="${window.LOGOS[co.d]}">`
+    ?`<img class="sp-c-logo" loading="lazy" src="${window.LOGOS[co.d]}">`
     :`<div class="sp-c-badge" style="background:${hc(co.n)}">${ini(co.n)}</div>`;
   const desc=kb.description?`<div class="sp-c-desc">${kb.description}</div>`:`<div class="sp-no-data">No intelligence recorded yet</div>`;
   const contacts=(kb.contacts&&kb.contacts.length)?`<div class="sp-c-contacts">${kb.contacts.map(c=>`<div class="sp-contact"><span style="font-size:13px">👤</span><div><div class="sp-c-cname">${c.name}</div><div class="sp-c-crole">${c.role}</div></div></div>`).join('')}</div>`:'';
@@ -2674,7 +2679,7 @@ function chipHTML(co, cls){
   const ok   = window.LOGOS && co.d && window.LOGOS[co.d] && !SKIP.has(co.d);
   const dark = DARK_CHIP.has(co.d);
   const _aturl = (typeof atLogo==='function') ? atLogo(co) : null;
-  const logo = _aturl ? `<div class="lw"><img class="li" crossorigin="anonymous" onload="_trimLogo(this)" onerror="_logoRetry(this)" src="${_aturl}" alt="${(co.n||'').replace(/"/g,'&quot;')}" loading="lazy"></div>` : `<div class="lw"><span class="lwtext">${(co.n||'').replace(/</g,'&lt;')}</span></div>`;  /* blank white logo box — ready for Airtable logos */
+  const logo = (!window.AT_LOGOS) ? '<div class="lw lw-wait"></div>' : _aturl ? `<div class="lw lw-wait"><img class="li" crossorigin="anonymous" onload="_trimLogo(this);this.classList.add('on');this.parentNode.classList.remove('lw-wait')" onerror="if(this.dataset.retry)this.parentNode.classList.remove('lw-wait');_logoRetry(this)" src="${_aturl}" alt="${(co.n||'').replace(/"/g,'&quot;')}" loading="lazy"></div>` : `<div class="lw"><span class="lwtext">${(co.n||'').replace(/</g,'&lt;')}</span></div>`;  /* blank white logo box — ready for Airtable logos */
   const attrs = co.d ? ` data-domain="${co.d}" data-name="${co.n.replace(/"/g,'&quot;')}"` : '';
   const stealth = (window.AT_STEALTH && co.d && window.AT_STEALTH.has(co.d)) ? '<span class="stealth-tag">STEALTH</span>' : '';
   return `<div class="chip ${cls}${dark?' chip-dark':''}" title="${co.n}${stealth?' (stealth)':''}"${attrs}>${logo}${stealth}</div>`;
@@ -2974,8 +2979,8 @@ function _balanceRows(){
 }
 (async function loadAirtableData(){
   try{
-    const r = await fetch('/api/companies', {cache:'no-store'});
-    if(!r.ok) return;
+    const r = await fetch('/api/companies');
+    if(!r.ok){ _atFallback(); return; }
     const data = await r.json();
     const comps = data.companies||[];
     const dom={}, name={};
@@ -3010,8 +3015,10 @@ function _balanceRows(){
     if(typeof _fullRender==='function') _fullRender();
     _balanceRows();
     if(typeof renderStratos==='function'){ try{ renderStratos(); }catch(e){} }
-  }catch(e){ console.warn('Airtable load failed', e); }
+  }catch(e){ console.warn('Airtable load failed', e); _atFallback(); }
 })();
+function _atFallback(){ if(window.AT_LOGOS) return; window.AT_LOGOS={dom:{},name:{}}; try{ _fullRender(); _balanceRows(); }catch(e){} }
+setTimeout(_atFallback, 10000);
 </script>
 
 <!-- JSZip for logo export -->

@@ -155,11 +155,10 @@
       ".sx-thanks{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}",
       ".sx-thanks h3{margin:0 0 8px;font-size:22px;font-weight:900;color:#fff}",
       ".sx-thanks p{margin:0;color:#fff;font-size:15px}",
-      ".sx-tk{position:relative;width:320px;max-width:100%;aspect-ratio:320/214}",
-      ".sx-tk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}",
-      ".sx-tk-ring,.sx-tk-bar{transform-origin:160px 62px;animation:sx-draw .9s cubic-bezier(.3,.8,.3,1) both}",
-      "@keyframes sx-draw{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}",
-      ".sx-tk-text{position:absolute;left:0;right:0;top:53%;text-align:center;animation:sx-pop .5s .25s both}",
+      ".sx-tk{display:flex;flex-direction:column;align-items:center;gap:26px}",
+      ".sx-tk img{width:220px;max-width:70vw;height:auto;animation:sx-draw .8s cubic-bezier(.3,.8,.3,1) both}",
+      "@keyframes sx-draw{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}",
+      ".sx-tk-text{text-align:center;animation:sx-pop .5s .3s both}",
       ".sx-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}",
     ].join("\n");
     var style = document.createElement("style");
@@ -267,7 +266,7 @@
         '<filter id="sx-mglow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
         '</defs>' + stars +
         '<g transform="rotate(-16 100 100)"><ellipse cx="100" cy="100" rx="94" ry="22" fill="none" stroke="rgba(167,139,250,.35)" stroke-width="1.4"/>' +
-        '<circle r="4" fill="#ef4444" filter="url(#sx-mglow)"><animateMotion dur="10s" repeatCount="indefinite" path="' + orbit + '"/></circle></g>' +
+        '<circle r="4" fill="#ef4444" filter="url(#sx-mglow)"><animateMotion dur="10s" begin="-3.4s" repeatCount="indefinite" path="' + orbit + '"/></circle></g>' +
         '<circle cx="100" cy="100" r="76" fill="url(#sx-atm)"/>' +
         '<circle cx="100" cy="100" r="66" fill="url(#sx-pl)"/>' +
         '<g clip-path="url(#sx-pclip)"><g class="sx-surf">' + surf(20) + surf(180) + '</g></g>' +
@@ -275,8 +274,8 @@
         '<circle cx="100" cy="100" r="66" fill="none" stroke="rgba(196,181,253,.5)" stroke-width=".8"/>' +
         // front half of the ring, and the moon only while it passes in front
         '<g transform="rotate(-16 100 100)"><path d="M6 100A94 22 0 0 0 194 100" fill="none" stroke="rgba(196,181,253,.7)" stroke-width="1.6"/>' +
-        '<circle r="4" fill="#ef4444" filter="url(#sx-mglow)"><animateMotion dur="10s" repeatCount="indefinite" path="' + orbit + '"/>' +
-        '<animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.5" values="1;0"/></circle></g>' +
+        '<circle r="4" fill="#ef4444" filter="url(#sx-mglow)"><animateMotion dur="10s" begin="-3.4s" repeatCount="indefinite" path="' + orbit + '"/>' +
+        '<animate attributeName="opacity" dur="10s" begin="-3.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.5" values="1;0"/></circle></g>' +
         '</svg>';
     }
     b.innerHTML = '<div class="sx-float"><div class="sx-orb">' + planetSVG() + "</div>" +
@@ -339,11 +338,7 @@
         '</form>' +
         '<div class="sx-formerr" role="alert"></div>' +
         '<div class="sx-foot"><button type="button" class="sx-back">← Back</button><button type="button" class="sx-next">Continue →</button></div>' +
-        '<div class="sx-thanks"><div class="sx-tk"><svg viewBox="0 0 320 214" aria-hidden="true">' +
-          '<path class="sx-tk-ring" fill="#ef4444" filter="url(#sx-glow2)"/>' +
-          '<defs><filter id="sx-glow2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
-          '<text class="sx-tk-word" x="160" font-family="Archivo" font-weight="800" font-size="46" fill="#fff" stroke="#12122a" stroke-width="9" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">Stratos</text>' +
-          '<rect class="sx-tk-bar" fill="#ef4444" rx="2"/></svg>' +
+        '<div class="sx-thanks"><div class="sx-tk"><img src="/stratos-logo-white.png" alt="Stratos Ventures">' +
           '<div class="sx-tk-text"><h3>Thanks for applying!</h3><p>We will contact you.</p></div></div></div>' +
       '</div>';
     document.body.appendChild(ov);
@@ -698,38 +693,10 @@
         .then(function () { sending = false; next.disabled = false; if (STEPS[cur].review) next.textContent = "Apply"; });
     }
 
-    // geometry for the thank-you mark: a bar joining the two t's that continues
-    // sideways and bends into a half circle under the text, thinning as it goes
-    function drawThanks() {
-      var svg = $(".sx-tk svg"), word = svg.querySelector(".sx-tk-word"), bar = svg.querySelector(".sx-tk-bar");
-      var cx = 160, y0 = 62, R = 140, wMax = 7, fs = 46;
-      // like the Stratos logo: the line rides on top of the two t's, above "ra"
-      word.setAttribute("y", (y0 + 0.66 * fs).toFixed(1));
-      var x0 = cx - word.getComputedTextLength() / 2;
-      var t1 = x0 + (word.getSubStringLength(0, 1) + word.getSubStringLength(0, 2)) / 2;   // middle of first t
-      var t2 = x0 + (word.getSubStringLength(0, 4) + word.getSubStringLength(0, 5)) / 2;   // middle of second t
-      bar.setAttribute("x", t1.toFixed(1)); bar.setAttribute("width", (t2 - t1).toFixed(1));
-      bar.setAttribute("y", (y0 - wMax / 2).toFixed(1)); bar.setAttribute("height", wMax);
-      var path = "", n = 140;
-      [[1, t2], [-1, t1]].forEach(function (sd) {
-        var dir = sd[0], start = sd[1], L1 = R - Math.abs(start - cx), L2 = Math.PI * R / 2, total = L1 + L2, out = [], inn = [];
-        for (var i = 0; i <= n; i++) {
-          var sLen = total * i / n, px, py, nx, ny;
-          if (sLen <= L1) { px = start + dir * sLen; py = y0; nx = 0; ny = 1; }
-          else { var a = (sLen - L1) / R; px = cx + dir * R * Math.cos(a); py = y0 + R * Math.sin(a); nx = dir * Math.cos(a); ny = Math.sin(a); }
-          var w = Math.max(0.6, wMax * Math.pow(1 - sLen / total, 1.2)) / 2;
-          out.push([px - nx * w, py - ny * w]); inn.push([px + nx * w, py + ny * w]);
-        }
-        path += "M" + out.concat(inn.reverse()).map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("L") + "Z";
-      });
-      svg.querySelector(".sx-tk-ring").setAttribute("d", path);
-    }
-
     function done() {
       store.set("sessionStorage", APPLIED_KEY, "1");
       ["sx-dots", "sx-steptitle", "sx-view", "sx-foot", "sx-formerr"].forEach(function (c) { $("." + c).style.display = "none"; });
       $(".sx-thanks").style.display = "flex";
-      try { drawThanks(); } catch (e) {}
       setTimeout(function () { closeForm(markApplied); }, 2800);
     }
   } catch (err) {
