@@ -10,7 +10,6 @@
     if (!O) { console.warn("[apply] options missing"); return; }
 
     var APPLIED_KEY = "stratosApplied";
-    var POS_KEY = "stratosBubblePos2";
     var MAX_LOGO = 3 * 1024 * 1024;
     var store = {
       get: function (s, k) { try { return window[s].getItem(k); } catch (e) { return null; } },
@@ -27,12 +26,10 @@
 
     var css = [
       /* bubble — a small dark planet */
-      ".sx-bubble{position:fixed;width:250px;height:250px;z-index:6500;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}",
-      ".sx-bubble.sx-drag{cursor:grabbing}",
+      ".sx-bubble{position:fixed;top:16px;right:16px;width:250px;height:250px;z-index:6500;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}",
       ".sx-bubble.sx-away{visibility:hidden}",
       ".sx-bubble:focus-visible{outline:none}.sx-bubble:focus-visible .sx-orb{outline:2px solid #fff;outline-offset:-30px;border-radius:50%}",
       ".sx-float{position:relative;width:100%;height:100%;animation:sx-drift 7s ease-in-out infinite}",
-      ".sx-bubble.sx-drag .sx-float{animation-play-state:paused}",
       "@keyframes sx-drift{0%,100%{transform:translate(0,0)}25%{transform:translate(3px,-8px)}50%{transform:translate(-2px,-3px)}75%{transform:translate(2px,5px)}}",
       ".sx-orb{position:absolute;inset:0;filter:drop-shadow(0 0 22px rgba(124,58,237,.45));transition:transform .3s cubic-bezier(.2,.9,.3,1.3),filter .3s}",
       ".sx-bubble:hover .sx-orb{transform:scale(1.05);filter:drop-shadow(0 0 32px rgba(139,92,246,.75))}",
@@ -282,38 +279,8 @@
       '<div class="sx-label"><img class="sx-mark" src="/stratos-logo-white.png" alt="Stratos Ventures" draggable="false"><div class="sx-plus">+</div><div class="sx-txt">Add your<br>company</div></div></div>';
     document.body.appendChild(b);
 
-    var clamp = function (v, a, z) { return Math.max(a, Math.min(z, v)); };
-    function setPos(x, y) {
-      b.style.left = clamp(x, 4, window.innerWidth - b.offsetWidth - 4) + "px";
-      b.style.top = clamp(y, 4, window.innerHeight - b.offsetHeight - 4) + "px";
-    }
-    var saved = null;
-    try { saved = JSON.parse(store.get("localStorage", POS_KEY)); } catch (e) {}
-    if (saved && isFinite(saved.x) && isFinite(saved.y)) setPos(saved.x * window.innerWidth, saved.y * window.innerHeight);
-    else setPos(24, window.innerHeight - b.offsetHeight - 24);
-    window.addEventListener("resize", function () { setPos(b.offsetLeft, b.offsetTop); });
-
-    var drag = null, moved = false;
-    b.addEventListener("pointerdown", function (e) {
-      if (e.button !== undefined && e.button !== 0) return;
-      drag = { px: e.clientX, py: e.clientY, x: b.offsetLeft, y: b.offsetTop }; moved = false;
-      try { b.setPointerCapture(e.pointerId); } catch (_) {}
-    });
-    b.addEventListener("pointermove", function (e) {
-      if (!drag) return;
-      var dx = e.clientX - drag.px, dy = e.clientY - drag.py;
-      if (!moved && Math.sqrt(dx * dx + dy * dy) < 6) return;
-      moved = true; b.classList.add("sx-drag"); setPos(drag.x + dx, drag.y + dy);
-    });
-    var endDrag = function () {
-      if (!drag) return;
-      b.classList.remove("sx-drag");
-      if (moved) store.set("localStorage", POS_KEY, JSON.stringify({ x: b.offsetLeft / window.innerWidth, y: b.offsetTop / window.innerHeight }));
-      else openForm();
-      drag = null;
-    };
-    b.addEventListener("pointerup", endDrag);
-    b.addEventListener("pointercancel", function () { b.classList.remove("sx-drag"); drag = null; });
+    // fixed in the top-right corner; a click (or Enter) opens the form
+    b.addEventListener("click", function () { openForm(); });
     b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openForm(); } });
 
     function markApplied() {
