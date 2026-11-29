@@ -28,6 +28,8 @@
       /* bubble — a small dark planet */
       ".sx-bubble{position:fixed;top:16px;right:16px;width:250px;height:250px;z-index:6500;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}",
       ".sx-bubble.sx-away{visibility:hidden}",
+      ".sx-bubble.sx-inbar{position:absolute;top:50%;right:28px;left:auto;width:210px;height:210px;margin-top:-105px;z-index:20}",
+      "@media (max-width:600px){.sx-bubble.sx-inbar{width:116px;height:116px;top:0;margin-top:-8px;right:0}.sx-inbar .sx-mark{width:40px}.sx-inbar .sx-plus{font-size:20px}.sx-inbar .sx-txt{font-size:6px;letter-spacing:.8px}}",
       ".sx-bubble:focus-visible{outline:none}.sx-bubble:focus-visible .sx-orb{outline:2px solid #fff;outline-offset:-30px;border-radius:50%}",
       ".sx-float{position:relative;width:100%;height:100%;animation:sx-drift 7s ease-in-out infinite}",
       "@keyframes sx-drift{0%,100%{transform:translate(0,0)}25%{transform:translate(3px,-8px)}50%{transform:translate(-2px,-3px)}75%{transform:translate(2px,5px)}}",
@@ -277,7 +279,8 @@
     }
     b.innerHTML = '<div class="sx-float"><div class="sx-orb">' + planetSVG() + "</div>" +
       '<div class="sx-label"><img class="sx-mark" src="/stratos-logo-white.png" alt="Stratos Ventures" draggable="false"><div class="sx-plus">+</div><div class="sx-txt">Add your<br>company</div></div></div>';
-    document.body.appendChild(b);
+    var bar = document.querySelector(".masthead");
+    if (bar) { b.classList.add("sx-inbar"); bar.appendChild(b); } else document.body.appendChild(b);
 
     // fixed in the top-right corner; a click (or Enter) opens the form
     b.addEventListener("click", function () { openForm(); });
