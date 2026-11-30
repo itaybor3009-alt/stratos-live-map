@@ -29,8 +29,7 @@
       ".sx-bubble{position:fixed;top:16px;right:16px;width:250px;height:250px;z-index:6500;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}",
       ".sx-bubble.sx-away{visibility:hidden}",
       ".sx-bubble.sx-inbar{position:absolute;top:50%;right:28px;left:auto;width:210px;height:210px;margin-top:-105px;z-index:20}",
-      ".sx-inbar .sx-txt{font-size:10px;letter-spacing:1px}",
-      "@media (max-width:600px){.sx-bubble.sx-inbar{width:134px;height:134px;top:0;margin-top:-14px;right:-6px}.sx-inbar .sx-mark{width:44px}.sx-inbar .sx-plus{font-size:20px;line-height:1}.sx-inbar .sx-txt{font-size:6.5px;letter-spacing:.2px;margin-top:2px}}",
+      "@media (max-width:600px){.sx-bubble.sx-inbar{width:134px;height:134px;top:0;margin-top:-14px;right:-6px}.sx-inbar .sx-mark{width:50px}.sx-inbar .sx-rule{width:30px;margin:4px 0 4px}.sx-inbar .sx-txt{font-size:9px;letter-spacing:.5px;line-height:1.12}.sx-inbar .sx-plus{font-size:16px}}",
       ".sx-bubble:focus-visible{outline:none}.sx-bubble:focus-visible .sx-orb{outline:2px solid #fff;outline-offset:-30px;border-radius:50%}",
       ".sx-float{position:relative;width:100%;height:100%;animation:sx-drift 7s ease-in-out infinite}",
       "@keyframes sx-drift{0%,100%{transform:translate(0,0)}25%{transform:translate(3px,-8px)}50%{transform:translate(-2px,-3px)}75%{transform:translate(2px,5px)}}",
@@ -43,13 +42,14 @@
       ".sx-star{animation:sx-twinkle var(--t) ease-in-out infinite;animation-delay:var(--d)}",
       "@keyframes sx-twinkle{0%,100%{opacity:.15}50%{opacity:1}}",
       ".sx-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:3;text-shadow:0 1px 10px rgba(0,0,0,.7)}",
-      ".sx-mark{display:block;width:96px;height:auto;margin-bottom:2px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6))}",
-      ".sx-plus{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:46px;line-height:1;color:#fff}",
-      ".sx-txt{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#fff;text-align:center;margin-top:5px;line-height:1.4}",
-      ".sx-bubble.sx-applied{cursor:default}.sx-bubble.sx-applied .sx-plus{font-size:36px}",
+      ".sx-mark{display:block;width:78px;height:auto;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6))}",
+      ".sx-rule{width:46px;height:2px;margin:7px 0 7px;border-radius:2px;background:linear-gradient(90deg,transparent,#a78bfa,#60a5fa,transparent)}",
+      ".sx-plus{display:none;font-family:'Archivo',sans-serif;font-weight:900;font-size:26px;line-height:1;color:#fff;margin-bottom:2px}",
+      ".sx-txt{font-family:'Archivo','Segoe UI',sans-serif;font-weight:900;font-size:14px;letter-spacing:1.1px;text-transform:uppercase;color:#fff;text-align:center;line-height:1.15;text-shadow:0 0 14px rgba(139,92,246,.9),0 1px 3px rgba(0,0,0,.9)}",
+      ".sx-bubble.sx-applied{cursor:default}.sx-bubble.sx-applied .sx-plus{display:block}",
       ".sx-bubble.sx-arrive .sx-orb{animation:sx-arrive .5s cubic-bezier(.2,.9,.3,1.4)}",
       "@keyframes sx-arrive{from{transform:scale(.85)}to{transform:scale(1)}}",
-      "@media (max-width:600px){.sx-bubble{width:176px;height:176px}.sx-mark{width:68px}.sx-plus{font-size:32px}.sx-txt{font-size:8px;letter-spacing:1.2px}}",
+      "@media (max-width:600px){.sx-bubble{width:176px;height:176px}.sx-mark{width:60px}.sx-txt{font-size:11px;letter-spacing:.8px}}",
       "@media (prefers-reduced-motion:reduce){.sx-bubble *{animation:none!important}}",
       /* the planet skin the form window wears while it grows out of / shrinks into the bubble */
       ".sx-skin{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:0;background:radial-gradient(circle at 42% 38%,#3b2d82 0,#17113d 34%,#05040d 72%)}",
@@ -267,7 +267,7 @@
         '</svg>';
     }
     b.innerHTML = '<div class="sx-float"><div class="sx-orb">' + planetSVG() + "</div>" +
-      '<div class="sx-label"><img class="sx-mark" src="/stratos-logo-white.png" alt="Stratos Ventures" draggable="false"><div class="sx-plus">+</div><div class="sx-txt">Add your company<br>to the map</div></div></div>';
+      '<div class="sx-label"><img class="sx-mark" src="/stratos-logo-white.png" alt="Stratos Ventures" draggable="false"><div class="sx-rule"></div><div class="sx-plus">✓</div><div class="sx-txt">Add your<br>company<br>to the map</div></div></div>';
     var bar = document.querySelector(".masthead");
     if (bar) { b.classList.add("sx-inbar"); bar.appendChild(b); } else document.body.appendChild(b);
 
