@@ -29,7 +29,8 @@
       ".sx-bubble{position:fixed;top:16px;right:16px;width:250px;height:250px;z-index:6500;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}",
       ".sx-bubble.sx-away{visibility:hidden}",
       ".sx-bubble.sx-inbar{position:absolute;top:50%;right:28px;left:auto;width:210px;height:210px;margin-top:-105px;z-index:20}",
-      "@media (max-width:600px){.sx-bubble.sx-inbar{width:116px;height:116px;top:0;margin-top:-8px;right:0}.sx-inbar .sx-mark{width:40px}.sx-inbar .sx-plus{font-size:20px}.sx-inbar .sx-txt{font-size:6px;letter-spacing:.8px}}",
+      ".sx-inbar .sx-txt{font-size:10px;letter-spacing:1px}",
+      "@media (max-width:600px){.sx-bubble.sx-inbar{width:134px;height:134px;top:0;margin-top:-14px;right:-6px}.sx-inbar .sx-mark{width:44px}.sx-inbar .sx-plus{font-size:20px;line-height:1}.sx-inbar .sx-txt{font-size:6.5px;letter-spacing:.2px;margin-top:2px}}",
       ".sx-bubble:focus-visible{outline:none}.sx-bubble:focus-visible .sx-orb{outline:2px solid #fff;outline-offset:-30px;border-radius:50%}",
       ".sx-float{position:relative;width:100%;height:100%;animation:sx-drift 7s ease-in-out infinite}",
       "@keyframes sx-drift{0%,100%{transform:translate(0,0)}25%{transform:translate(3px,-8px)}50%{transform:translate(-2px,-3px)}75%{transform:translate(2px,5px)}}",
@@ -179,16 +180,14 @@
           { name: "Investor or ecosystem", desc: "Funds, primes, government, programs", group: O.industryGroups[1] },
         ]},
         { k: "companyType", t: "choice", l: "Company type", req: 1, opts: O.companyType },
-        { k: "stealth", t: "choice", l: "Are you in stealth mode?", req: 1, opts: ["yes", "no"], names: { yes: "Yes", no: "No" } },
       ]},
       { title: "Ownership & funding", sub: "", fields: [
         { k: "ownership", t: "choice", l: "Ownership", req: 1, opts: O.ownership, cards: 1, descs: {
           "Private": "Privately held startup or company", "Public": "Traded on a stock exchange",
-          "Acquired": "Bought by another company", "N/A": "Government, military, programs",
-          "Joint Venture": "Owned jointly by companies", "State-owned": "Owned by a government" } },
+          "Acquired": "Bought by another company", "N/A": "Government, military, programs, anything else" } },
         { k: "fundingStage", t: "two", l: "Funding stage", q: "Which describes you?", req: 1, sides: [
-          { name: "Startup / private", desc: "Funding round or maturity", group: O.fundingGroups[0], hint: "Not raised yet? Choose Private." },
-          { name: "Publicly listed", desc: "Traded on a stock exchange", group: O.fundingGroups[1], hint: "Not listed above? Choose Other exchange." },
+          { name: "Startup / private", desc: "Funding round or maturity", group: O.fundingGroups[0] },
+          { name: "Publicly listed", desc: "Traded on a stock exchange", group: O.fundingGroups[1] },
           { name: "Investor / fund", desc: "Fund size under management", group: O.fundingGroups[2] },
         ],
           // Earlier answers decide which kind applies — matches how the Companies
@@ -202,25 +201,15 @@
             if (d.ownership === "N/A") return [];
             return [0];
           },
-          auto: function (d) { return O.fundingNotNeeded(d) ? "Unknown" : O.isInvestor(d) ? "AUM undisclosed" : null; },
+          auto: function (d) { return O.fundingNotNeeded(d) ? "Unknown" : O.isInvestor(d) ? "AUM undisclosed" : d.ownership === "Acquired" ? "Acquired" : null; },
           needs: "ownership" },
-        { k: "fundingNotes", t: "textarea", l: "Funding details", alt: { l: "Assets under management", ph: "Roughly how much does the fund manage? e.g. ~$250M — or \"prefer not to say\"" }, req: 1, optional: function (d) { return O.fundingNotNeeded(d); }, when: function (d) { return !!d.ownership; }, max: 1000, ph: "Who invested and how much? e.g. $4M seed led by …" },
+        { k: "fundingNotes", t: "textarea", l: "Funding details", alt: { l: "Assets under management", ph: "Roughly how much does the fund manage? e.g. ~$250M — or \"prefer not to say\"" }, when: function (d) { return !!d.ownership; }, max: 1000, ph: "Who invested and how much? e.g. $4M seed led by …" },
       ]},
       { title: "Main contact", sub: "Who should Stratos talk to?", fields: [
         { k: "c1Name", t: "text", l: "Full name", req: 1 },
         { k: "c1Role", t: "text", l: "Role", req: 1, ph: "e.g. CEO & Co-founder" },
         { k: "c1LinkedIn", t: "url", l: "LinkedIn profile", req: 1, ph: "https://www.linkedin.com/in/…", li: 1 },
         { k: "c1Email", t: "email", l: "Email", req: 1, ph: "name@company.com" },
-      ]},
-      { title: "More contacts", sub: "Optional — add up to two more people.", fields: [
-        { sep: "Contact 2" },
-        { k: "c2Name", t: "text", l: "Full name", grp: 2 },
-        { k: "c2Role", t: "text", l: "Role", grp: 2 },
-        { k: "c2LinkedIn", t: "url", l: "LinkedIn profile", grp: 2, li: 1, ph: "https://www.linkedin.com/in/…" },
-        { sep: "Contact 3" },
-        { k: "c3Name", t: "text", l: "Full name", grp: 3 },
-        { k: "c3Role", t: "text", l: "Role", grp: 3 },
-        { k: "c3LinkedIn", t: "url", l: "LinkedIn profile", grp: 3, li: 1, ph: "https://www.linkedin.com/in/…" },
       ]},
       { title: "Review & apply", review: true, fields: [] },
     ];
@@ -234,7 +223,7 @@
     b.className = "sx-bubble";
     b.setAttribute("role", "button");
     b.setAttribute("tabindex", "0");
-    b.setAttribute("aria-label", "Add your company");
+    b.setAttribute("aria-label", "Add your company to the map");
     var rnd = (function (seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; })(7);
     // a dark, quiet planet: slow-turning surface, thin atmosphere, a tilted ring and a red moon
     function planetSVG() {
@@ -278,7 +267,7 @@
         '</svg>';
     }
     b.innerHTML = '<div class="sx-float"><div class="sx-orb">' + planetSVG() + "</div>" +
-      '<div class="sx-label"><img class="sx-mark" src="/stratos-logo-white.png" alt="Stratos Ventures" draggable="false"><div class="sx-plus">+</div><div class="sx-txt">Add your<br>company</div></div></div>';
+      '<div class="sx-label"><img class="sx-mark" src="/stratos-logo-white.png" alt="Stratos Ventures" draggable="false"><div class="sx-plus">+</div><div class="sx-txt">Add your company<br>to the map</div></div></div>';
     var bar = document.querySelector(".masthead");
     if (bar) { b.classList.add("sx-inbar"); bar.appendChild(b); } else document.body.appendChild(b);
 
@@ -332,7 +321,7 @@
       if (f.t === "choice") {
         h += lab + '<div class="sx-choices' + (f.cards ? " sx-side" : "") + '" role="radiogroup" aria-label="' + esc(f.l) + '">';
         f.opts.forEach(function (o) {
-          var name = (f.names && f.names[o]) || (o === "N/A" ? "Other / N/A" : o);
+          var name = (f.names && f.names[o]) || (o === "N/A" && f.k === "ownership" ? "Other" : o === "N/A" ? "Other / N/A" : o);
           h += '<label><input type="radio" name="' + f.k + '" value="' + esc(o) + '"><span>' + (f.descs ? "<b>" + esc(name) + "</b><small>" + esc(f.descs[o] || "") + "</small>" : esc(name)) + "</span></label>";
         });
         h += "</div>";
@@ -450,9 +439,14 @@
     // investors describe their fund size in the same box (Stratos sets the exact AUM when approving)
     var notesEl = ov.querySelector('.sx-f[data-k="fundingNotes"]'), notesF = null;
     STEPS.forEach(function (st) { st.fields.forEach(function (f) { if (f.k === "fundingNotes") notesF = f; }); });
+    function notesLabel(d) {
+      if (d.ownership === "N/A") return { l: "Details", ph: "Anything Stratos should know" };
+      if (d.ownership === "Acquired") return { l: "Acquisition details", ph: "Who acquired you and when? e.g. Acquired by … in 2024" };
+      return O.isInvestor(d) ? notesF.alt : notesF;
+    }
     function syncNotes() {
-      var inv = O.isInvestor(data), t = inv ? notesF.alt : notesF;
-      notesEl.querySelector("span").innerHTML = esc(t.l) + (O.fundingNotNeeded(data) ? ' <em style="text-transform:none;font-style:normal;font-weight:500;opacity:.7">(optional)</em>' : "");
+      var t = notesLabel(data);
+      notesEl.querySelector("span").innerHTML = esc(t.l) + ' <em style="text-transform:none;font-style:normal;font-weight:500;opacity:.7">(optional)</em>';
       notesEl.querySelector("textarea").placeholder = t.ph;
     }
     syncNotes();
@@ -534,28 +528,19 @@
         (val("website") ? '<a href="' + esc(val("website")) + '" target="_blank" rel="noopener">' + esc(val("website").replace(/^https?:\/\//, "")) + "</a>" : "") +
         "<p>" + esc(val("blurb")) + '</p></div><button type="button" class="sx-edit" data-go="0" style="align-self:flex-start;margin-left:auto">Edit</button></div>';
 
-      var stealth = val("stealth") === "yes" ? "Yes" : val("stealth") === "no" ? "No" : "";
       var type = val("companyType") === "N/A" ? "Other / N/A" : val("companyType");
       html += card("Where you fit", 1, "#a78bfa", "rgba(167,139,250,.2)", "<ul>" +
-        li("Sector", label(val("industry")), true) + li("Company type", type, true) + li("Stealth mode", stealth, true) + "</ul>");
+        li("Sector", label(val("industry")), true) + li("Company type", type, true) + "</ul>");
 
       html += card("Ownership & funding", 2, "#60a5fa", "rgba(96,165,250,.2)", "<ul>" +
-        li("Ownership", val("ownership") === "N/A" ? "Other / N/A" : val("ownership"), true) +
-        (O.fundingNotNeeded(data) ? li("Funding stage", "Not applicable", true) + (val("fundingNotes") ? li("Funding details", val("fundingNotes")) : "")
-          : O.isInvestor(data) ? li("Assets under management", val("fundingNotes"))
-          : li("Funding stage", label(val("fundingStage")), true) + li("Funding details", val("fundingNotes"))) + "</ul>");
+        li("Ownership", val("ownership") === "N/A" ? "Other" : val("ownership"), true) +
+        (O.isInvestor(data) || val("ownership") === "N/A" || val("ownership") === "Acquired" ? "" : li("Funding stage", label(val("fundingStage")), true)) +
+        li(notesLabel(data).l, val("fundingNotes")) + "</ul>");
 
       html += card("Main contact", 3, "#f472b6", "rgba(244,114,182,.2)", "<ul>" +
         li("Name", val("c1Name")) + li("Role", val("c1Role")) + li("Email", val("c1Email")) +
         li("LinkedIn", val("c1LinkedIn").replace(/^https?:\/\/(www\.)?/, "")) + "</ul>");
 
-      var extra = [2, 3].filter(function (n) { return val("c" + n + "Name"); }).map(function (n) {
-        var who = val("c" + n + "Name") + (val("c" + n + "Role") ? " — " + val("c" + n + "Role") : "");
-        var link = val("c" + n + "LinkedIn").replace(/^https?:\/\/(www\.)?/, "");
-        return "<li><span>" + esc(who) + (link ? '<br><small style="color:#fff;opacity:.75;font-weight:500">' + esc(link) + "</small>" : "") + "</span></li>";
-      });
-      html += card("More contacts", 4, "#2dd4bf", "rgba(45,212,191,.2)",
-        extra.length ? "<ul>" + extra.join("") + "</ul>" : '<div class="sx-none">No extra contacts added</div>');
 
       box.innerHTML = html;
       Array.prototype.forEach.call(box.querySelectorAll("[data-go]"), function (btn) {

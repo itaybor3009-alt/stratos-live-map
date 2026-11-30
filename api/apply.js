@@ -80,10 +80,11 @@ function validate(b) {
   if (noFunding) v.fundingStage = "Unknown";   // notes still saved if they wrote any
   // Investors type their fund size into the notes; Stratos sets the exact AUM option on approval
   else if (OPTIONS.isInvestor({ industry: v.industry })) v.fundingStage = "AUM undisclosed";
+  // Acquired companies aren't asked for a funding stage
+  else if (v.ownership === "Acquired") v.fundingStage = "Acquired";
   ["name", "website", "blurb", "industry", "companyType", "ownership", "fundingStage",
    "c1Name", "c1Role", "c1LinkedIn", "c1Email"].forEach(req);
-  if (!noFunding) req("fundingNotes");
-  if (v.stealthAnswer !== "yes" && v.stealthAnswer !== "no" && typeof v.stealthAnswer !== "boolean") errors.stealth = "required";
+  // funding / acquisition details are optional; the stealth question is no longer asked (saved unticked)
 
   if (v.website && !isUrl(v.website)) errors.website = "invalid";
   if (v.c1Email && !isEmail(v.c1Email)) errors.c1Email = "invalid";

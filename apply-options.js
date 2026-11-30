@@ -34,13 +34,15 @@
     { label: "Startup / private", options: [
       "Pre-Seed", "Seed", "Series A", "Series B", "Series C", "Series D+",
       "Private", "Acquired", "Unknown",
-    ]},
+    ],
+      // what the form offers: funding rounds only
+      pick: ["Pre-Seed", "Seed", "Series A", "Series B", "Series C", "Series D+"] },
     { label: "Publicly listed", options: [
       "Public/Listed", "Listed",
       "Euronext", "NYSE", "Nasdaq", "ASX", "Frankfurt", "Milan", "TASE", "KRX", "LSE", "SGX",
     ],
       // what the form offers: exchanges only ("Public/Listed" is never used; "Listed" = other exchange)
-      pick: ["TASE", "Nasdaq", "NYSE", "LSE", "Euronext", "Frankfurt", "Milan", "ASX", "KRX", "SGX", "Listed"] },
+      pick: ["TASE", "Nasdaq", "NYSE"] },
     { label: "Investor / fund", options: [
       "Investor / Fund", "AUM undisclosed",
       "~$35M AUM", "~$50M AUM", "~$59M AUM", "~$60M AUM", "~$70M AUM",
@@ -60,7 +62,7 @@
     fundingGroups: fundingGroups,
     industry: flat(industryGroups),
     fundingStage: flat(fundingGroups),
-    ownership: ["Private", "Public", "Acquired", "N/A", "Joint Venture", "State-owned"],
+    ownership: ["Private", "Public", "Acquired", "N/A"],   // "N/A" is shown as "Other"
     companyType: ["Startup", "Enterprise", "N/A"],
     // Ownership answers that need a ticker / acquirer note
     needsOwnershipNote: ["Public", "Acquired"],
