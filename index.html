@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stratos — Israeli Defense Tech Ecosystem</title>
 <meta name="description" content="The Israeli defense, HLS and dual-use technology ecosystem — startups, public companies, investors, primes and programs. By Stratos Ventures.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050508%27/%3E%3Cpath d=%27M14 30a26 14 0 0 1 36 0%27 stroke=%27%238b36ff%27 stroke-width=%275%27 fill=%27none%27/%3E%3Ctext x=%2732%27 y=%2754%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2732%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="/api/companies" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://v5.airtableusercontent.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +44,8 @@ button{font:inherit;color:inherit}
 .brand img{width:352px;max-width:70vw;height:auto;display:block}
 .brand h1{margin:20px 0 0;font:500 20px var(--sans);letter-spacing:.22em;text-transform:uppercase}
 .edition{margin-top:20px;padding:7px 16px;border:1px solid rgba(255,255,255,.28);border-radius:6px;background:rgba(255,255,255,.06);font:500 11px var(--mono);letter-spacing:.3em;color:#d6daff}
-.sx-dock{position:absolute;top:22px;right:calc(var(--gut) - 30px);width:210px;height:210px;z-index:3}
+/* planet: level with the Stratos logo block, right side */
+.sx-dock{position:absolute;top:240px;right:calc(var(--gut) - 24px);width:270px;height:270px;z-index:3}
 
 /* ── Sticky filter bar ── */
 .bar{position:sticky;top:0;z-index:50;background:var(--bar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
@@ -80,6 +82,7 @@ main{padding:24px 0 90px}
 .row .logos{display:flex;flex-wrap:wrap;justify-content:center}.row .co{width:134px}
 .co{position:relative;height:61px;display:flex;align-items:center;justify-content:center;border-radius:12px;padding:6px 10px;cursor:pointer;transition:background .15s,box-shadow .15s,transform .15s}
 .co:hover{background:#f3f4fa;box-shadow:0 0 0 1px #e3e6f3;transform:translateY(-1px)}
+.co.nolink{cursor:default}
 .co:focus-visible{outline:2px solid #6366f1;outline-offset:1px}
 .co img{display:block;max-width:100%;max-height:44px;width:auto;height:auto;object-fit:contain;opacity:0;transition:opacity .35s}
 .co img.on{opacity:1}
@@ -106,7 +109,8 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
 .f-bot{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;font:400 12px var(--sans);color:var(--dim)}
 
 /* ── Smaller screens ── */
-@media (max-width:1100px){ :root{--gut:32px} .sx-dock{width:170px;height:170px;right:4px} .row{flex-wrap:wrap}.row>.sec{flex-basis:300px} }
+@media (max-width:1100px){ :root{--gut:32px} .sx-dock{width:210px;height:210px;top:270px;right:0} .row{flex-wrap:wrap}.row>.sec{flex-basis:300px} }
+@media (max-width:1000px) and (min-width:761px){ .sx-dock{top:14px;right:8px;width:160px;height:160px} .nav{right:170px;flex-wrap:wrap;row-gap:12px} }
 @media (max-width:760px){
   :root{--gut:16px}
   html{scroll-padding-top:120px}
@@ -269,7 +273,7 @@ var all = [], byKey = {}, active = "all", query = "";
 /* ── logos: trim empty margins, then size every logo to the same visual weight ── */
 function fitLogo(im){
   var W=im.naturalWidth,H=im.naturalHeight; if(!W||!H) return;
-  var r=W/H, tile=im.parentNode, maxW=tile.clientWidth-20, maxH=parseFloat(getComputedStyle(im).maxHeight)||44;
+  var r=W/H, tile=im.parentNode, maxW=tile.clientWidth-(tile.clientWidth<120?10:20), maxH=parseFloat(getComputedStyle(im).maxHeight)||44;
   var area = maxH*maxH*1.0;               // equal "ink area" for round, square and wide logos
   var w=Math.sqrt(area*r), h=w/r;
   if(w>maxW){ w=maxW; h=w/r; } if(h>maxH){ h=maxH; w=h*r; }
@@ -313,9 +317,11 @@ window._mapLogoErr=function(im){
 /* ── render ── */
 function tileHTML(c){
   var lab=esc(c.name);
-  if(!c.logo) return '<a class="co" href="'+esc(c.url||"#")+'" target="_blank" rel="noopener" aria-label="'+lab+'" data-i="'+c.i+'"><span class="nm">'+lab+"</span></a>";
-  return '<a class="co wait" href="'+esc(c.url||"#")+'" target="_blank" rel="noopener" aria-label="'+lab+'" data-i="'+c.i+'">'+
-    '<img src="'+esc(c.logo)+'" alt="'+lab+'" crossorigin="anonymous" loading="lazy" decoding="async" onload="_mapLogoLoad(this)" onerror="_mapLogoErr(this)"></a>';
+  var open = c.url ? '<a class="co' : '<div tabindex="0" class="co nolink', close = c.url ? "</a>" : "</div>";
+  var attrs = (c.url ? '" href="'+esc(c.url)+'" target="_blank" rel="noopener' : "")+'" aria-label="'+lab+'" data-i="'+c.i+'">';
+  if(!c.logo) return open+attrs+'<span class="nm">'+lab+"</span>"+close;
+  return open+" wait"+attrs+
+    '<img src="'+esc(c.logo)+'" alt="'+lab+'" crossorigin="anonymous" loading="lazy" decoding="async" onload="_mapLogoLoad(this)" onerror="_mapLogoErr(this)">'+close;
 }
 function matches(c){
   if(active!=="all"){ var p=PILLS.filter(function(x){return x.id===active;})[0]; if(p && p.k.indexOf(c.key)<0) return false; }
@@ -365,23 +371,31 @@ function renderChips(){
 function setPill(id){
   active=id; renderChips(); render();
   var on=$("#chips .chip.on"); if(on && on.scrollIntoView) on.scrollIntoView({block:"nearest",inline:"center"});
-  var top=$("#sectors").getBoundingClientRect().top+window.scrollY;
-  if(window.scrollY>top) window.scrollTo({top:top,behavior:"smooth"});
+  var mapTop=$("#map").getBoundingClientRect().top+window.scrollY-barH()-8;
+  if(window.scrollY>mapTop) window.scrollTo({top:mapTop,behavior:"smooth"});
+  setPad();
 }
 document.addEventListener("click",function(e){
   var t=e.target.closest("[data-pill]"); if(t){ setPill(t.getAttribute("data-pill")); return; }
 });
 
+/* jumps (menu links, pills) land just below the sticky filter bar, whatever its height */
+var bar=$("#sectors"); function barH(){ return bar.getBoundingClientRect().height; }
+function setPad(){ document.documentElement.style.scrollPaddingTop=(barH()+12)+"px"; document.querySelectorAll(".sec").forEach(function(x){ x.style.scrollMarginTop=(barH()+12)+"px"; }); }
+window.addEventListener("resize",setPad); setTimeout(setPad,0);
+
 /* search */
 var q=$("#q"), timer;
-q.addEventListener("input",function(){ clearTimeout(timer); timer=setTimeout(function(){ query=q.value.trim().toLowerCase(); render(); },120); });
+q.addEventListener("input",function(){ clearTimeout(timer); timer=setTimeout(function(){ query=q.value.trim().toLowerCase(); if(query && active!=="all"){ active="all"; renderChips(); } render(); setPad(); },120); });
 q.addEventListener("keydown",function(e){ if(e.key==="Enter"){ var m=$("#map"); window.scrollTo({top:m.getBoundingClientRect().top+window.scrollY-140,behavior:"smooth"}); } if(e.key==="Escape"){ q.value=""; query=""; render(); q.blur(); } });
 var isMac=/Mac|iPhone|iPad/.test(navigator.platform||""); $("#kbd").textContent=isMac?"⌘K":"Ctrl K";
 document.addEventListener("keydown",function(e){ if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); q.focus(); q.select(); } });
 
 /* hover card: name + short description */
 var tip=$("#tip"), tipFor=null;
+var canHover=window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 document.addEventListener("mouseover",function(e){
+  if(!canHover) return;
   var t=e.target.closest(".co"); if(!t||t===tipFor) return; tipFor=t;
   var c=all[+t.getAttribute("data-i")]; if(!c) return;
   tip.innerHTML="<b>"+esc(c.name)+"</b>"+(c.blurb?esc(c.blurb.length>170?c.blurb.slice(0,167)+"…":c.blurb):"");
@@ -414,7 +428,7 @@ function load(){
     all=list;
     q.placeholder="Search "+all.length+" companies";
     document.querySelector("main").classList.remove("loading");
-    renderChips(); render();
+    renderChips(); render(); setPad();
   }).catch(function(e){
     console.warn("Company list failed to load",e);
     $("#map").innerHTML=""; var em=$("#empty"); em.textContent="The map couldn't load right now. Please refresh the page."; em.classList.add("show");
