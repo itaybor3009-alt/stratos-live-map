@@ -29,6 +29,10 @@
       ".sx-bubble{position:fixed;top:16px;right:16px;width:250px;height:250px;z-index:6500;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}",
       ".sx-bubble.sx-away{visibility:hidden}",
       ".sx-bubble.sx-inbar{position:absolute;top:50%;right:28px;left:auto;width:210px;height:210px;margin-top:-105px;z-index:20}",
+      ".sx-bubble.sx-indock{position:absolute;inset:0;width:100%;height:100%;z-index:3}",
+      ".sx-indock .sx-mark{width:70px}.sx-indock .sx-txt{font-size:12.5px;letter-spacing:.9px}",
+      "@media (max-width:1100px){.sx-indock .sx-mark{width:64px}.sx-indock .sx-txt{font-size:11.5px;letter-spacing:.8px}}",
+      "@media (max-width:760px){.sx-bubble.sx-indock{width:100%;height:100%}.sx-indock .sx-mark{width:42px}.sx-indock .sx-rule{width:24px;margin:3px 0}.sx-indock .sx-txt{font-size:7px;letter-spacing:.25px;line-height:1.1}.sx-indock .sx-plus{font-size:15px}}",
       "@media (max-width:600px){.sx-bubble.sx-inbar{width:134px;height:134px;top:0;margin-top:-14px;right:-6px}.sx-inbar .sx-mark{width:50px}.sx-inbar .sx-rule{width:30px;margin:4px 0 4px}.sx-inbar .sx-txt{font-size:9px;letter-spacing:.5px;line-height:1.12}.sx-inbar .sx-plus{font-size:16px}}",
       ".sx-bubble:focus-visible{outline:none}.sx-bubble:focus-visible .sx-orb{outline:2px solid #fff;outline-offset:-30px;border-radius:50%}",
       ".sx-float{position:relative;width:100%;height:100%;animation:sx-drift 7s ease-in-out infinite}",
@@ -268,8 +272,10 @@
     }
     b.innerHTML = '<div class="sx-float"><div class="sx-orb">' + planetSVG() + "</div>" +
       '<div class="sx-label"><img class="sx-mark" src="/stratos-logo-white.png" alt="Stratos Ventures" draggable="false"><div class="sx-rule"></div><div class="sx-plus">✓</div><div class="sx-txt">Add your<br>company<br>to the map</div></div></div>';
-    var bar = document.querySelector(".masthead");
-    if (bar) { b.classList.add("sx-inbar"); bar.appendChild(b); } else document.body.appendChild(b);
+    // new design: a reserved spot in the header (.sx-dock); old design: right end of the purple bar
+    var dock = document.querySelector(".sx-dock"), bar = document.querySelector(".masthead");
+    if (dock) { b.classList.add("sx-indock"); dock.appendChild(b); }
+    else if (bar) { b.classList.add("sx-inbar"); bar.appendChild(b); } else document.body.appendChild(b);
 
     // fixed in the top-right corner; a click (or Enter) opens the form
     b.addEventListener("click", function () { openForm(); });
