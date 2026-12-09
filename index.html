@@ -65,7 +65,8 @@ main{padding:24px 0 90px}
 .group-h{display:flex;align-items:baseline;gap:14px;margin:0 0 8px;font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--link)}
 .group-h b{font-weight:500;color:var(--dim);letter-spacing:.1em}
 .row{display:flex;gap:24px;align-items:stretch}
-.row>.sec{flex:1 1 0;min-width:0}
+.row>.sec{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.row>.sec>.panel{flex:1}
 .sec{padding-top:32px;scroll-margin-top:150px}
 .sec-h{display:flex;align-items:flex-end;gap:16px;min-height:38px}
 .sec-h h2{margin:0;font:500 30px/1.25 var(--sans);letter-spacing:-.02em;flex:1;min-width:0}
@@ -78,8 +79,9 @@ main{padding:24px 0 90px}
 .panel{background:#fff;border-radius:20px;padding:24px 32px}
 .sub{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a8aa3;margin:0 0 10px}
 .sub~.sub{margin-top:18px;padding-top:16px;border-top:1px solid #eceef5}
-.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:12px}
-.row .logos{display:flex;flex-wrap:wrap;justify-content:center}.row .co{width:134px}
+/* full lines span the box; a part-filled last line is centred (tile width set by script) */
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;--gap:12px}
+.logos>.co{width:var(--tw,134px);flex:none}
 .co{position:relative;height:61px;display:flex;align-items:center;justify-content:center;border-radius:12px;padding:6px 10px;cursor:pointer;transition:background .15s,box-shadow .15s,transform .15s}
 .co:hover{background:#f3f4fa;box-shadow:0 0 0 1px #e3e6f3;transform:translateY(-1px)}
 .co.nolink{cursor:default}
@@ -111,6 +113,14 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
 /* ── Smaller screens ── */
 @media (max-width:1100px){ :root{--gut:32px} .sx-dock{width:210px;height:210px;top:270px;right:0} .row{flex-wrap:wrap}.row>.sec{flex-basis:300px} }
 @media (max-width:1000px) and (min-width:761px){ .sx-dock{top:14px;right:8px;width:160px;height:160px} .nav{right:170px;flex-wrap:wrap;row-gap:12px} }
+/* tablets: the sticky filter bar stays one swipeable line so it doesn't eat the screen */
+@media (max-width:1200px){
+  .bar .wrap{padding-top:14px;padding-bottom:14px}.bar .wrap:before{display:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 var(--gut);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+}
+@media (hover:none){ .search kbd{display:none} }
 @media (max-width:760px){
   :root{--gut:16px}
   html{scroll-padding-top:120px}
@@ -132,7 +142,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
   .sec-meta{padding-bottom:0}
   .sec-rule{margin:14px 0}
   .panel{padding:14px 12px;border-radius:16px}
-  .logos{grid-template-columns:repeat(3,1fr);gap:6px}
+  .logos{gap:6px;--gap:6px}
   .co{height:52px;padding:4px 6px}
   .co img{max-height:36px}
   .f-top{flex-direction:column;align-items:flex-start}
@@ -259,10 +269,12 @@ var PILLS = [
 ];
 // boxes, top to bottom. g = group; each box lists keys (two keys = shared box with sub-headings)
 var GROUPS = [
-  { id:"startups", title:"Startups", boxes:[["autonomy"],["sensing"],["data"],["warfighter"],["space"],["wireless"],["cyber"],["maritime","energy"],["quantum"],["infra"]] },
+  { id:"startups", title:"Startups", boxes:[["autonomy"],["sensing"],["data"],["warfighter"],["space"],["wireless"],["cyber"],["maritime"],["energy"],["quantum"],["infra"]] },
   { id:"public", title:"Public & acquired companies", boxes:[["autonomy"],["sensing"],["data"],["warfighter"],["space"],["wireless"],["cyber"],["maritime"],["energy"],["quantum"],["infra"]] },
   { id:"ecosystem", title:"Investors & ecosystem", boxes:[["inv-il"],["inv-fo"],["primes-il"],["trad-il"],["primes-fo"],["neo-il"],["neo-fo"],["accel"],["gov"]] }
 ];
+// boxes that always share a line (each its own white box and title)
+var PAIRS = { "startups":[["maritime","energy"]] };
 var SMALL = 4;   // boxes with this many logos or fewer sit side by side
 
 var $ = function(s,el){ return (el||document).querySelector(s); };
@@ -314,6 +326,15 @@ window._mapLogoErr=function(im){
   var t=im.parentNode; t.classList.remove("wait"); t.innerHTML='<span class="nm">'+esc(t.getAttribute("aria-label"))+"</span>";
 };
 
+/* ── tile width: as many columns as fit, full lines reach both edges ── */
+function layoutTiles(){
+  var phone=window.innerWidth<=760;
+  document.querySelectorAll(".logos").forEach(function(L){
+    var W=L.clientWidth, gap=phone?6:12, cols=phone?3:Math.max(1,Math.floor((W+gap)/(134+gap)));
+    L.style.setProperty("--tw", Math.floor((W-(cols-1)*gap)/cols*100)/100+"px");
+  });
+}
+
 /* ── render ── */
 function tileHTML(c){
   var lab=esc(c.name);
@@ -325,7 +346,12 @@ function tileHTML(c){
 }
 function matches(c){
   if(active!=="all"){ var p=PILLS.filter(function(x){return x.id===active;})[0]; if(p && p.k.indexOf(c.key)<0) return false; }
-  if(query){ var h=(c.name+" "+(c.blurb||"")).toLowerCase(); return query.split(/\s+/).every(function(w){ return h.indexOf(w)>-1; }); }
+  if(query){
+    // punctuation and spacing in names are ignored: "eshtech" finds "Esh-Tech"
+    var h=(c.name+" "+(c.blurb||"")).toLowerCase(), flat=c.name.toLowerCase().replace(/[^a-z0-9]/g,""), fq=query.replace(/[^a-z0-9]/g,"");
+    if(fq && flat.indexOf(fq)>-1) return true;
+    return query.split(/\s+/).every(function(w){ var fw=w.replace(/[^a-z0-9]/g,""); return h.indexOf(w)>-1 || (fw && flat.indexOf(fw)>-1); });
+  }
   return true;
 }
 function pillFor(keys){ var p=PILLS.filter(function(x){ return x.k.indexOf(keys[0])>-1; })[0]; return p?p.id:"all"; }
@@ -340,7 +366,7 @@ function boxHTML(g,keys){
   var pid=pillFor(keys);
   var meta='<div class="sec-meta"><span>'+n+(n===1?" company":" companies")+"</span>"+
     (active==="all" ? '<i>—</i><button class="view" type="button" data-pill="'+pid+'">View all ↗</button>' : '<i>—</i><button class="view" type="button" data-pill="all">Show all sectors</button>')+"</div>";
-  return { n:n, html:'<section class="sec" id="'+g.id+"-"+keys.join("-")+'"><div class="sec-h"><h2>'+esc(title)+"</h2>"+meta+'</div><div class="sec-rule"></div><div class="panel">'+body+"</div></section>" };
+  return { n:n, key:keys[0], html:'<section class="sec" id="'+g.id+"-"+keys.join("-")+'"><div class="sec-h"><h2>'+esc(title)+"</h2>"+meta+'</div><div class="sec-rule"></div><div class="panel">'+body+"</div></section>" };
 }
 function render(){
   var html="", shown=0;
@@ -349,9 +375,11 @@ function render(){
     if(!boxes.length) return;
     var total=boxes.reduce(function(a,b){ return a+b.n; },0); shown+=total;
     html+='<div class="group" id="'+g.id+'"><div class="group-h">'+esc(g.title)+" <b>"+total+"</b></div>";
-    // small boxes next to each other share one row
+    var paired=function(a,b){ return a&&b&&(PAIRS[g.id]||[]).some(function(pr){ return pr[0]===a.key&&pr[1]===b.key; }); };
+    // paired boxes, and small boxes next to each other, share one row
     for(var i=0;i<boxes.length;){
-      if(boxes[i].n<=SMALL && boxes[i+1] && boxes[i+1].n<=SMALL){
+      if(paired(boxes[i],boxes[i+1])){ html+='<div class="row">'+boxes[i].html+boxes[i+1].html+"</div>"; i+=2; }
+      else if(boxes[i].n<=SMALL && boxes[i+1] && boxes[i+1].n<=SMALL){
         var run=[]; while(boxes[i] && boxes[i].n<=SMALL && run.length<4){ run.push(boxes[i].html); i++; }
         html+='<div class="row">'+run.join("")+"</div>";
       } else { html+=boxes[i].html; i++; }
@@ -359,6 +387,7 @@ function render(){
     html+="</div>";
   });
   $("#map").innerHTML=html;
+  layoutTiles();
   $("#empty").classList.toggle("show", !shown && !!all.length);
 }
 function renderChips(){
@@ -411,7 +440,7 @@ var add=$("#f-add"); var openForm=function(){ var b=document.querySelector(".sx-
 add.addEventListener("click",openForm); add.addEventListener("keydown",function(e){ if(e.key==="Enter") openForm(); });
 
 /* placeholders while loading */
-(function(){ var h=""; GROUPS[0].boxes.slice(0,3).forEach(function(k){ h+='<section class="sec"><div class="sec-h"><h2>'+esc(NAMES[k[0]])+'</h2></div><div class="sec-rule"></div><div class="panel"><div class="logos">'+new Array(17).join('<div class="co wait"></div>')+"</div></div></section>"; }); $("#map").innerHTML='<div class="group">'+h+"</div>"; })();
+(function(){ var h=""; GROUPS[0].boxes.slice(0,3).forEach(function(k){ h+='<section class="sec"><div class="sec-h"><h2>'+esc(NAMES[k[0]])+'</h2></div><div class="sec-rule"></div><div class="panel"><div class="logos">'+new Array(17).join('<div class="co wait"></div>')+"</div></div></section>"; }); $("#map").innerHTML='<div class="group">'+h+"</div>"; layoutTiles(); })();
 
 /* ── data ── */
 function load(){
@@ -435,7 +464,7 @@ function load(){
   });
 }
 load();
-var rz; window.addEventListener("resize",function(){ clearTimeout(rz); rz=setTimeout(function(){ document.querySelectorAll(".co img.on").forEach(fitLogo); },150); });
+var rz; window.addEventListener("resize",function(){ clearTimeout(rz); rz=setTimeout(function(){ layoutTiles(); document.querySelectorAll(".co img.on").forEach(fitLogo); },150); });
 })();
 </script>
 <script src="/apply-options.js" defer></script>
