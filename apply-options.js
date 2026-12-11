@@ -6,7 +6,6 @@
     { label: "Technology sectors", options: [
       "Autonomy, Robotics & Drones",
       "Sensing, Vision & C4I 22",
-      "Cyber",
       "War-Fighter Gear & Solutions",
       "Satellites & Space",
       "Data Analysis & Intelligence",

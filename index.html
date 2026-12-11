@@ -19,6 +19,7 @@
   --link:#8b9bff; --grad:linear-gradient(90deg,#1747ff,#8b36ff);
   --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Space Grotesk',system-ui,sans-serif;
   --wrap:1312px; --gut:64px;
+  --theme:#5b4cff; --theme-rgb:91,76,255;   /* Stratos theme colour: change here */
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:150px}
@@ -43,7 +44,9 @@ button{font:inherit;color:inherit}
 .brand{position:absolute;left:0;right:0;top:263px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .brand img{width:352px;max-width:70vw;height:auto;display:block}
 .brand h1{margin:20px 0 0;font:500 20px var(--sans);letter-spacing:.22em;text-transform:uppercase}
-.edition{margin-top:20px;padding:7px 16px;border:1px solid rgba(255,255,255,.28);border-radius:6px;background:rgba(255,255,255,.06);font:500 11px var(--mono);letter-spacing:.3em;color:#d6daff}
+.edition{margin-top:0;font:500 11px var(--mono);letter-spacing:.3em;color:var(--link);text-transform:uppercase}
+/* soft theme-colour line: thick in the middle, thinning to nothing at the ends */
+.taper{width:240px;max-width:60vw;height:3px;margin:18px 0 16px;background:linear-gradient(90deg,transparent,var(--theme) 30%,var(--theme) 70%,transparent);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);opacity:.9;filter:drop-shadow(0 0 6px rgba(var(--theme-rgb),.8))}
 /* planet: level with the Stratos logo block, right side */
 .sx-dock{position:absolute;top:240px;right:calc(var(--gut) - 24px);width:270px;height:270px;z-index:3}
 
@@ -64,9 +67,6 @@ main{padding:24px 0 90px}
 .group{padding-top:40px}
 .group-h{display:flex;align-items:baseline;gap:14px;margin:0 0 8px;font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--link)}
 .group-h b{font-weight:500;color:var(--dim);letter-spacing:.1em}
-.row{display:flex;gap:24px;align-items:stretch}
-.row>.sec{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
-.row>.sec>.panel{flex:1}
 .sec{padding-top:32px;scroll-margin-top:150px}
 .sec-h{display:flex;align-items:flex-end;gap:16px;min-height:38px}
 .sec-h h2{margin:0;font:500 30px/1.25 var(--sans);letter-spacing:-.02em;flex:1;min-width:0}
@@ -77,6 +77,7 @@ main{padding:24px 0 90px}
 .sec-rule{position:relative;height:1px;background:var(--rule);margin:20px 0}
 .sec-rule:before{content:"";position:absolute;left:0;top:0;width:120px;height:2px;background:var(--grad)}
 .panel{background:#fff;border-radius:20px;padding:24px 32px}
+.panel.one{padding-top:10px;padding-bottom:10px}
 .sub{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a8aa3;margin:0 0 10px}
 .sub~.sub{margin-top:18px;padding-top:16px;border-top:1px solid #eceef5}
 /* full lines span the box; a part-filled last line is centred (tile width set by script) */
@@ -92,9 +93,9 @@ main{padding:24px 0 90px}
 .co .nm{font:700 12px/1.2 var(--sans);color:#1e1b4b;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .co.wait:after{content:"";position:absolute;left:18%;right:18%;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:linear-gradient(90deg,#eceef5 0%,#f7f8fc 50%,#eceef5 100%);background-size:200% 100%;animation:shim 1.2s linear infinite}
 @keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
-.tip{position:fixed;z-index:80;pointer-events:none;max-width:280px;padding:10px 12px;border-radius:10px;background:#12121f;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.5);font:400 12.5px/1.45 var(--sans);color:#d4d4e0;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.tip{position:fixed;z-index:80;pointer-events:none;max-width:280px;width:max-content;padding:10px 12px;border-radius:10px;background:#12121f;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.5);font:400 12.5px/1.45 var(--sans);color:#d4d4e0;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
 .tip.show{opacity:1;transform:none}
-.tip b{display:block;font:500 13.5px var(--sans);color:#fff;margin-bottom:3px}
+.tip b{display:block;font:500 13.5px var(--sans);color:#fff}
 .empty{display:none;padding:60px 0;text-align:center;font:400 15px var(--sans);color:var(--muted)}
 .empty.show{display:block}
 .loading .panel{min-height:150px}
@@ -111,7 +112,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
 .f-bot{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;font:400 12px var(--sans);color:var(--dim)}
 
 /* ── Smaller screens ── */
-@media (max-width:1100px){ :root{--gut:32px} .sx-dock{width:210px;height:210px;top:270px;right:0} .row{flex-wrap:wrap}.row>.sec{flex-basis:300px} }
+@media (max-width:1100px){ :root{--gut:32px} .sx-dock{width:210px;height:210px;top:270px;right:0} }
 @media (max-width:1000px) and (min-width:761px){ .sx-dock{top:14px;right:8px;width:160px;height:160px} .nav{right:170px;flex-wrap:wrap;row-gap:12px} }
 /* tablets: the sticky filter bar stays one swipeable line so it doesn't eat the screen */
 @media (max-width:1200px){
@@ -186,8 +187,6 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
   <div class="wrap">
     <nav class="nav" aria-label="Main">
       <a href="#top" class="on">MAP</a>
-      <a href="#sectors">SECTORS</a>
-      <a href="#ecosystem">INVESTORS</a>
       <a href="#about">ABOUT</a>
       <label class="search">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -198,7 +197,8 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
     <div class="brand">
       <img src="/stratos-logo.svg" alt="Stratos Ventures" width="352" height="128">
       <h1>Israeli Defense Tech Ecosystem</h1>
-      <div class="edition">2026 EDITION</div>
+      <div class="taper" aria-hidden="true"></div>
+      <div class="edition">2027 Edition</div>
     </div>
     <div class="sx-dock" aria-label="Add your company"></div>
   </div>
@@ -229,7 +229,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
     </div>
     <div class="f-rule"></div>
     <div class="f-bot">
-      <span>Israeli HLS, Dual-Use &amp; Defense-Tech Ecosystem · 2026</span>
+      <span>Israeli HLS, Dual-Use &amp; Defense-Tech Ecosystem · 2027</span>
       <span>Logos are trademarks of their respective owners · For research purposes only · Based on DefenseTechMap.com by Ilan Regenbaum</span>
     </div>
   </div>
@@ -256,26 +256,23 @@ var NAMES = { autonomy:"Autonomy, robotics & drones", sensing:"Sensing, vision &
   "inv-il":"Israeli investors","inv-fo":"Foreign investors","primes-il":"Israeli primes","trad-il":"Traditional & established Israeli defense",
   "primes-fo":"Foreign primes & corporates","neo-il":"Israeli neoprimes","neo-fo":"Neoprimes",
   accel:"Programs, accelerators & ecosystem support", gov:"Government & military" };
-var SECTOR_KEYS = ["autonomy","sensing","data","warfighter","space","wireless","cyber","maritime","energy","quantum","infra"];
+var SECTOR_KEYS = ["autonomy","sensing","data","warfighter","space","wireless","maritime","energy","quantum","infra"];
 // filter pills (design labels); each pill covers one or more keys
 var PILLS = [
   {id:"autonomy",l:"Autonomy & drones",k:["autonomy"]},{id:"sensing",l:"Sensing & C4I",k:["sensing"]},
   {id:"data",l:"Data & intelligence",k:["data"]},{id:"warfighter",l:"War-fighter gear",k:["warfighter"]},
   {id:"space",l:"Satellites & space",k:["space"]},{id:"wireless",l:"Wireless & EW",k:["wireless"]},
-  {id:"cyber",l:"Cyber",k:["cyber"]},{id:"maritime",l:"Maritime",k:["maritime"]},{id:"energy",l:"Directed energy",k:["energy"]},
+  {id:"maritime",l:"Maritime",k:["maritime"]},{id:"energy",l:"Directed energy",k:["energy"]},
   {id:"quantum",l:"Quantum",k:["quantum"]},{id:"infra",l:"Infrastructure",k:["infra"]},
   {id:"investors",l:"Investors",k:["inv-il","inv-fo"]},{id:"primes",l:"Primes",k:["primes-il","trad-il","primes-fo"]},
   {id:"neoprimes",l:"Neoprimes",k:["neo-il","neo-fo"]},{id:"programs",l:"Programs & government",k:["accel","gov"]}
 ];
 // boxes, top to bottom. g = group; each box lists keys (two keys = shared box with sub-headings)
 var GROUPS = [
-  { id:"startups", title:"Startups", boxes:[["autonomy"],["sensing"],["data"],["warfighter"],["space"],["wireless"],["cyber"],["maritime"],["energy"],["quantum"],["infra"]] },
-  { id:"public", title:"Public & acquired companies", boxes:[["autonomy"],["sensing"],["data"],["warfighter"],["space"],["wireless"],["cyber"],["maritime"],["energy"],["quantum"],["infra"]] },
+  { id:"startups", title:"Startups", boxes:[["autonomy"],["sensing"],["data"],["warfighter"],["space"],["wireless"],["maritime"],["energy"],["quantum"],["infra"]] },
+  { id:"public", title:"Public & acquired companies", boxes:[["autonomy"],["sensing"],["data"],["warfighter"],["space"],["wireless"],["maritime"],["energy"],["quantum"],["infra"]] },
   { id:"ecosystem", title:"Investors & ecosystem", boxes:[["inv-il"],["inv-fo"],["primes-il"],["trad-il"],["primes-fo"],["neo-il"],["neo-fo"],["accel"],["gov"]] }
 ];
-// boxes that always share a line (each its own white box and title)
-var PAIRS = { "startups":[["maritime","energy"]] };
-var SMALL = 4;   // boxes with this many logos or fewer sit side by side
 
 var $ = function(s,el){ return (el||document).querySelector(s); };
 var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
@@ -332,6 +329,8 @@ function layoutTiles(){
   document.querySelectorAll(".logos").forEach(function(L){
     var W=L.clientWidth, gap=phone?6:12, cols=phone?3:Math.max(1,Math.floor((W+gap)/(134+gap)));
     L.style.setProperty("--tw", Math.floor((W-(cols-1)*gap)/cols*100)/100+"px");
+    // a box whose logos fit on one line becomes a slim strip
+    var p=L.closest(".panel"); if(p && !p.querySelector(".sub")) p.classList.toggle("one", L.children.length<=cols);
   });
 }
 
@@ -375,15 +374,7 @@ function render(){
     if(!boxes.length) return;
     var total=boxes.reduce(function(a,b){ return a+b.n; },0); shown+=total;
     html+='<div class="group" id="'+g.id+'"><div class="group-h">'+esc(g.title)+" <b>"+total+"</b></div>";
-    var paired=function(a,b){ return a&&b&&(PAIRS[g.id]||[]).some(function(pr){ return pr[0]===a.key&&pr[1]===b.key; }); };
-    // paired boxes, and small boxes next to each other, share one row
-    for(var i=0;i<boxes.length;){
-      if(paired(boxes[i],boxes[i+1])){ html+='<div class="row">'+boxes[i].html+boxes[i+1].html+"</div>"; i+=2; }
-      else if(boxes[i].n<=SMALL && boxes[i+1] && boxes[i+1].n<=SMALL){
-        var run=[]; while(boxes[i] && boxes[i].n<=SMALL && run.length<4){ run.push(boxes[i].html); i++; }
-        html+='<div class="row">'+run.join("")+"</div>";
-      } else { html+=boxes[i].html; i++; }
-    }
+    boxes.forEach(function(b){ html+=b.html; });
     html+="</div>";
   });
   $("#map").innerHTML=html;
@@ -427,8 +418,8 @@ document.addEventListener("mouseover",function(e){
   if(!canHover) return;
   var t=e.target.closest(".co"); if(!t||t===tipFor) return; tipFor=t;
   var c=all[+t.getAttribute("data-i")]; if(!c) return;
-  tip.innerHTML="<b>"+esc(c.name)+"</b>"+(c.blurb?esc(c.blurb.length>170?c.blurb.slice(0,167)+"…":c.blurb):"");
-  var r=t.getBoundingClientRect(), tw=280, x=Math.min(window.innerWidth-tw-10, Math.max(10, r.left+r.width/2-tw/2));
+  tip.innerHTML="<b>"+esc(c.name)+"</b>";
+  tip.style.left="0px"; var r=t.getBoundingClientRect(), tw=tip.offsetWidth, x=Math.min(window.innerWidth-tw-10, Math.max(10, r.left+r.width/2-tw/2));
   tip.style.left=x+"px"; tip.style.top=(r.bottom+8)+"px"; tip.classList.add("show");
   var tr=tip.getBoundingClientRect(); if(tr.bottom>window.innerHeight-8) tip.style.top=(r.top-tr.height-8)+"px";
 });
@@ -446,7 +437,7 @@ add.addEventListener("click",openForm); add.addEventListener("keydown",function(
 function load(){
   fetch("/api/companies").then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
     var list=(d.companies||[]).map(function(c){
-      var key=CAT[(c.category||"").toLowerCase().trim()]; if(!key) return null;
+      var key=CAT[(c.category||"").toLowerCase().trim()]; if(!key || key==="cyber") return null;   // Cyber is not shown on this map
       var own=(c.ownership||"").toLowerCase(), sector=SECTOR_KEYS.indexOf(key)>-1;
       var grp = !sector ? "ecosystem" : (own==="public"||own==="acquired") ? "public" : "startups";
       var url=c.website ? (/^https?:\/\//i.test(c.website)?c.website:"https://"+c.website) : "";
