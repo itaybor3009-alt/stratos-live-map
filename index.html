@@ -49,8 +49,7 @@ button{font:inherit;color:inherit}
 .taper{width:240px;max-width:60vw;height:3px;margin:18px 0 16px;background:linear-gradient(90deg,transparent,var(--theme) 30%,var(--theme) 70%,transparent);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);opacity:.9;filter:drop-shadow(0 0 6px rgba(var(--theme-rgb),.8))}
 /* "Remove your company" link: same style as the menu, top right, above the planet */
 .nav-r{position:absolute;top:28px;right:var(--gut);height:41px;display:flex;align-items:center;z-index:4;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--muted);transition:color .15s;text-transform:uppercase}
-.nav-r span{position:relative;padding-bottom:7px}
-.nav-r span:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--grad)}
+.nav-r span{text-decoration:underline;text-decoration-color:#3d6bff;text-decoration-thickness:1px;text-underline-offset:6px}
 .nav-r:hover{color:#fff}.nav-r:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .nav button.nav-a{background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--muted);transition:color .15s}
 .nav button.nav-a:hover{color:#fff}.nav button.nav-a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
@@ -66,12 +65,6 @@ button{font:inherit;color:inherit}
 .dlg-x:hover{background:rgba(255,255,255,.07);color:#fff}
 .dlg-x:focus{outline:none}.dlg-x:focus-visible{box-shadow:0 0 0 1px rgba(var(--theme-rgb),.7)}
 body.dlg-on{overflow:hidden}
-.dlg-box.small{max-width:600px;min-height:0}
-.dlg-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.dlg-btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 20px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#fff;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:border-color .15s,box-shadow .15s}
-.dlg-btn:hover{border-color:rgba(var(--theme-rgb),.75);box-shadow:0 0 14px rgba(var(--theme-rgb),.25)}
-.dlg-btn.main{background:var(--grad);border-color:transparent}
-.dlg-mail{margin-top:18px;font:400 13px var(--mono);color:var(--muted)}
 /* planet: level with the Stratos logo block, right side */
 .sx-dock{position:absolute;top:240px;right:calc(var(--gut) - 24px);width:270px;height:270px;z-index:3}
 
@@ -227,7 +220,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
       <div class="taper" aria-hidden="true"></div>
       <div class="edition">2027 Edition</div>
     </div>
-    <a class="nav-r" href="mailto:jonathans.ovadia@gmail.com?subject=Removal%20request%20%E2%80%93%20%5Bcompany%20name%5D&amp;body=Hi%20Stratos%20team%2C%0A%0AI%20am%20writing%20on%20behalf%20of%20my%20company%20and%20would%20like%20to%20request%20that%20it%20be%20removed%20from%20the%20Israeli%20Defense%20Tech%20Ecosystem%20map.%0A%0ATo%20confirm%20I%20represent%20the%20company%3A%0ACompany%20name%3A%0ACompany%20website%3A%0AMy%20full%20name%3A%0AMy%20role%20at%20the%20company%3A%0AMy%20work%20email%20(on%20the%20company's%20domain)%3A%0AMy%20LinkedIn%20profile%3A%0A%0AReason%20for%20removal%20(optional)%3A%0A%0AI%20confirm%20that%20I%20am%20authorized%20to%20make%20this%20request%20on%20behalf%20of%20the%20company.%0A(Tip%3A%20sending%20this%20from%20your%20company%20email%20address%20helps%20us%20confirm%20the%20request%20faster.)%0A%0AThank%20you%2C%0A" data-dlg="remove"><span>Remove your company from the map</span></a>
+    <a class="nav-r" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jonathans.ovadia%40gmail.com&amp;su=Removal%20request%20%E2%80%93%20%5Bcompany%20name%5D&amp;body=Hi%20Stratos%20team%2C%0A%0AI%20am%20writing%20on%20behalf%20of%20my%20company%20and%20would%20like%20to%20request%20that%20it%20be%20removed%20from%20the%20Israeli%20Defense%20Tech%20Ecosystem%20map.%0A%0ATo%20confirm%20I%20represent%20the%20company%3A%0ACompany%20name%3A%0ACompany%20website%3A%0AMy%20full%20name%3A%0AMy%20role%20at%20the%20company%3A%0AMy%20work%20email%20(on%20the%20company's%20domain)%3A%0AMy%20LinkedIn%20profile%3A%0A%0AReason%20for%20removal%20(optional)%3A%0A%0AI%20confirm%20that%20I%20am%20authorized%20to%20make%20this%20request%20on%20behalf%20of%20the%20company.%0A(Tip%3A%20sending%20this%20from%20your%20company%20email%20address%20helps%20us%20confirm%20the%20request%20faster.)%0A%0AThank%20you%2C%0A" target="_blank" rel="noopener"><span>Remove your company from the map</span></a>
     <div class="sx-dock" aria-label="Add your company"></div>
   </div>
 </header>
@@ -264,20 +257,6 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
   </div>
 </footer>
 <div class="tip" id="tip" role="tooltip"></div>
-<div class="dlg" id="remove" role="dialog" aria-modal="true" aria-labelledby="rm-t">
-  <div class="dlg-box small">
-    <button class="dlg-x" type="button" aria-label="Close">×</button>
-    <h2 id="rm-t">Remove your company</h2>
-    <div class="sec-rule"></div>
-    <div class="dlg-text">Send us a short email and we'll take your company off the map. The email is already written for you; just fill in your details so we can confirm you're from the company. Sending it from your company email address speeds things up.</div>
-    <div class="dlg-acts">
-      <a class="dlg-btn main" id="rm-gmail" target="_blank" rel="noopener">Write in Gmail</a>
-      <a class="dlg-btn" id="rm-app">Open my email app</a>
-      <button class="dlg-btn" type="button" id="rm-copy">Copy email address</button>
-    </div>
-    <div class="dlg-mail">Or email us at <span id="rm-addr"></span></div>
-  </div>
-</div>
 <div class="dlg" id="disclaimer" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
   <div class="dlg-box">
     <button class="dlg-x" type="button" aria-label="Close">×</button>
@@ -484,13 +463,6 @@ function closeDlg(){ if(!dlgOpen) return; dlgOpen.classList.remove("open"); dlgO
 document.addEventListener("click",function(e){ var t=e.target.closest("[data-dlg]"); if(t){ e.preventDefault(); openDlg(t.getAttribute("data-dlg")); } else if(e.target.classList.contains("dlg") || e.target.closest(".dlg-x")) closeDlg(); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDlg(); if(e.key==="Enter" && e.target.matches && e.target.matches("a[data-dlg]")) openDlg(e.target.getAttribute("data-dlg")); });
 if(location.hash==="#disclaimer") setTimeout(function(){ openDlg("disclaimer"); },300);
-// removal email: same pre-written email in Gmail, in the computer's email app, or just the address
-(function(){ var m=$(".nav-r").getAttribute("href"), addr=m.slice(7,m.indexOf("?")), qs=new URLSearchParams(m.slice(m.indexOf("?")+1));
-  $("#rm-app").href=m; $("#rm-addr").textContent=addr;
-  $("#rm-gmail").href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(addr)+"&su="+encodeURIComponent(qs.get("subject"))+"&body="+encodeURIComponent(qs.get("body"));
-  $("#rm-copy").addEventListener("click",function(){ var b=this; var done=function(){ b.textContent="Copied ✓"; setTimeout(function(){ b.textContent="Copy email address"; },1800); };
-    if(navigator.clipboard) navigator.clipboard.writeText(addr).then(done,function(){ prompt("Email address:",addr); }); else prompt("Email address:",addr); });
-})();
 
 /* footer: "Add company" opens the planet's form */
 var add=$("#f-add"); var openForm=function(){ var b=document.querySelector(".sx-bubble"); if(b){ window.scrollTo({top:0,behavior:"smooth"}); setTimeout(function(){ b.click(); },400); } };
