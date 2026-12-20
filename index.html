@@ -453,7 +453,10 @@ function load(){
       var url=c.website ? (/^https?:\/\//i.test(c.website)?c.website:"https://"+c.website) : "";
       return { name:(c.name||"").trim(), blurb:c.blurb||"", logo:c.logo||"", url:url, key:key, grp:grp };
     }).filter(function(c){ return c && c.name; });
-    list.sort(function(a,b){ return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
+    list.sort(function(a,b){
+      var pin=function(c){ return c.key==="inv-il" && /^stratos/i.test(c.name) ? 0 : 1; };   // Stratos first among Israeli investors
+      return pin(a)-pin(b) || a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+    });
     list.forEach(function(c,i){ c.i=i; (byKey[c.grp+":"+c.key]=byKey[c.grp+":"+c.key]||[]).push(c); });
     all=list;
     q.placeholder="Search "+all.length+" companies";
