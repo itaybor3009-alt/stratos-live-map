@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disclaimer — Stratos Israeli Defense Tech Ecosystem</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050508%27/%3E%3Cpath d=%27M14 30a26 14 0 0 1 36 0%27 stroke=%27%238b36ff%27 stroke-width=%275%27 fill=%27none%27/%3E%3Ctext x=%2732%27 y=%2754%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2732%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Same design tokens as the map page (Figma "Stratos – Defense Tech Map") */
+:root{
+  --bg:#050508; --foot:#030305; --line:rgba(255,255,255,.08); --rule:rgba(255,255,255,.10);
+  --muted:#8a8aa3; --dim:#6e6e85; --link:#8b9bff; --grad:linear-gradient(90deg,#1747ff,#8b36ff);
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Space Grotesk',system-ui,sans-serif;
+  --wrap:1312px; --gut:64px; --theme:#5b4cff; --theme-rgb:91,76,255;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:#fff;font-family:var(--sans);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding:0 var(--gut);width:100%}
+/* top: soft theme glow, menu, logo */
+.top{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.top:before{content:"";position:absolute;left:50%;top:-220px;width:900px;height:360px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--theme-rgb),.35),rgba(var(--theme-rgb),0));pointer-events:none}
+.top .wrap{position:relative;padding-top:28px;padding-bottom:36px}
+.nav{display:flex;align-items:center;gap:28px;height:41px}
+.nav a{font:500 12px var(--mono);letter-spacing:.12em;color:var(--muted);transition:color .15s}
+.nav a:hover,.nav a.on{color:#fff}
+.nav .back{margin-left:auto}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:28px}
+.brand img{width:220px;max-width:60vw;height:auto;display:block}
+.brand .sub{margin-top:14px;font:500 13px var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.taper{width:180px;height:3px;margin:14px 0 12px;background:linear-gradient(90deg,transparent,var(--theme) 30%,var(--theme) 70%,transparent);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);opacity:.9;filter:drop-shadow(0 0 6px rgba(var(--theme-rgb),.8))}
+.edition{font:500 11px var(--mono);letter-spacing:.3em;color:var(--link);text-transform:uppercase}
+/* the page itself: same heading, rule and white box as the map's sector boxes */
+main{flex:1;padding:56px 0 80px}
+.sec-h h1{margin:0;font:500 30px/1.25 var(--sans);letter-spacing:-.02em}
+.sec-rule{position:relative;height:1px;background:var(--rule);margin:20px 0}
+.sec-rule:before{content:"";position:absolute;left:0;top:0;width:120px;height:2px;background:var(--grad)}
+.panel{background:#fff;border-radius:20px;padding:40px 48px;min-height:360px}
+.legal{max-width:860px;font:400 16px/1.7 var(--sans);color:#1e1b4b;white-space:pre-line}
+footer{background:var(--foot);border-top:1px solid var(--line)}
+footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;font:400 12px var(--sans);color:var(--dim)}
+@media (max-width:760px){
+  :root{--gut:20px}
+  .nav{gap:18px}
+  .nav .back{display:none}
+  .brand .sub{font-size:11px;letter-spacing:.14em}
+  .sec-h h1{font-size:22px}
+  .panel{padding:26px 22px}
+  main{padding:36px 0 56px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a href="/">MAP</a>
+      <a href="/disclaimer.html" class="on" aria-current="page">DISCLAIMER</a>
+      <a href="/" class="back">← BACK TO THE MAP</a>
+    </nav>
+    <div class="brand">
+      <img src="/stratos-logo.svg" alt="Stratos Ventures" width="220" height="80">
+      <div class="sub">Israeli Defense Tech Ecosystem</div>
+      <div class="taper" aria-hidden="true"></div>
+      <div class="edition">2027 Edition</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="sec-h"><h1>Disclaimer</h1></div>
+    <div class="sec-rule"></div>
+    <div class="panel">
+      <div class="legal">Legal text here</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Israeli HLS, Dual-Use &amp; Defense-Tech Ecosystem · 2027</span>
+    <span>Logos are trademarks of their respective owners · For research purposes only</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -51,20 +51,6 @@ button{font:inherit;color:inherit}
 .nav-r{position:absolute;top:28px;right:var(--gut);height:41px;display:flex;align-items:center;z-index:4;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--muted);transition:color .15s;text-transform:uppercase}
 .nav-r span{text-decoration:underline;text-decoration-color:#3d6bff;text-decoration-thickness:1px;text-underline-offset:6px}
 .nav-r:hover{color:#fff}.nav-r:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.nav button.nav-a{background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--muted);transition:color .15s}
-.nav button.nav-a:hover{color:#fff}.nav button.nav-a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-/* Disclaimer window: the map blurs behind it */
-.dlg{position:fixed;inset:0;z-index:10600;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,5,8,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.dlg.open{display:flex;animation:dlgIn .2s ease}
-@keyframes dlgIn{from{opacity:0}to{opacity:1}}
-.dlg-box{position:relative;width:100%;max-width:820px;max-height:min(760px,calc(100vh - 48px));min-height:min(640px,calc(100vh - 48px));overflow:auto;background:#0b0b14;border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:44px 52px 48px;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 60px rgba(var(--theme-rgb),.12)}
-.dlg-box h2{margin:0;font:500 34px/1.2 var(--sans);letter-spacing:-.02em;color:#fff}
-.dlg-box .sec-rule{margin:20px 0 26px}
-.dlg-text{font:400 16px/1.65 var(--sans);color:#fff;white-space:pre-line}
-.dlg-x{position:absolute;top:18px;right:18px;width:38px;height:38px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer}
-.dlg-x:hover{background:rgba(255,255,255,.07);color:#fff}
-.dlg-x:focus{outline:none}.dlg-x:focus-visible{box-shadow:0 0 0 1px rgba(var(--theme-rgb),.7)}
-body.dlg-on{overflow:hidden}
 /* planet: level with the Stratos logo block, right side */
 .sx-dock{position:absolute;top:240px;right:calc(var(--gut) - 24px);width:270px;height:270px;z-index:3}
 
@@ -149,7 +135,6 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
   .search{order:5;width:calc(100vw - 150px);height:40px;margin-top:2px}.search kbd{display:none}
   .sx-dock{top:6px;right:6px;width:118px;height:118px}
   .nav-r{top:126px;right:6px;height:auto;width:118px;font-size:9px;letter-spacing:.06em;text-align:center;line-height:1.35}
-  .dlg{padding:0}.dlg-box{max-height:100%;height:100%;border-radius:0;padding:56px 22px 32px}.dlg-box h2{font-size:26px}.dlg-text{font-size:15px}
   .brand{top:200px}
   .brand img{width:250px}
   .brand h1{font-size:13px;letter-spacing:.18em;padding:0 10px}
@@ -207,7 +192,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
   <div class="wrap">
     <nav class="nav" aria-label="Main">
       <a href="#top" class="on">MAP</a>
-      <button type="button" class="nav-a" data-dlg="disclaimer">DISCLAIMER</button>
+      <a href="/disclaimer.html" target="_blank" rel="noopener">DISCLAIMER</a>
       <label class="search">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Search companies" autocomplete="off" aria-label="Search companies">
@@ -245,7 +230,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
         <a href="#sectors">SECTORS</a>
         <a href="#ecosystem">INVESTORS</a>
         <a id="f-add" role="button" tabindex="0">ADD COMPANY</a>
-        <a role="button" tabindex="0" data-dlg="disclaimer">DISCLAIMER</a>
+        <a href="/disclaimer.html" target="_blank" rel="noopener">DISCLAIMER</a>
         <a href="#about">CONTACT</a>
       </div>
     </div>
@@ -257,14 +242,6 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
   </div>
 </footer>
 <div class="tip" id="tip" role="tooltip"></div>
-<div class="dlg" id="disclaimer" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
-  <div class="dlg-box">
-    <button class="dlg-x" type="button" aria-label="Close">×</button>
-    <h2 id="dlg-t">Disclaimer</h2>
-    <div class="sec-rule"></div>
-    <div class="dlg-text">Legal text here</div>
-  </div>
-</div>
 
 <script>
 (function(){
@@ -456,13 +433,8 @@ document.addEventListener("mouseover",function(e){
 document.addEventListener("mouseout",function(e){ var t=e.target.closest(".co"); if(t && !t.contains(e.relatedTarget)){ tip.classList.remove("show"); tipFor=null; } });
 window.addEventListener("scroll",function(){ if(tipFor){ tip.classList.remove("show"); tipFor=null; } },{passive:true});
 
-/* windows: Disclaimer (also opens from a link ending in #disclaimer) and Remove your company */
-var dlgOpen=null, dlgFrom=null;
-function openDlg(id){ var d=document.getElementById(id); if(!d) return; dlgFrom=document.activeElement; dlgOpen=d; d.classList.add("open"); document.body.classList.add("dlg-on"); d.querySelector(".dlg-x").focus(); }
-function closeDlg(){ if(!dlgOpen) return; dlgOpen.classList.remove("open"); dlgOpen=null; document.body.classList.remove("dlg-on"); if(location.hash==="#disclaimer") history.replaceState(null,"",location.pathname+location.search); if(dlgFrom&&dlgFrom.focus) dlgFrom.focus(); }
-document.addEventListener("click",function(e){ var t=e.target.closest("[data-dlg]"); if(t){ e.preventDefault(); openDlg(t.getAttribute("data-dlg")); } else if(e.target.classList.contains("dlg") || e.target.closest(".dlg-x")) closeDlg(); });
-document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDlg(); if(e.key==="Enter" && e.target.matches && e.target.matches("a[data-dlg]")) openDlg(e.target.getAttribute("data-dlg")); });
-if(location.hash==="#disclaimer") setTimeout(function(){ openDlg("disclaimer"); },300);
+/* old links ending in #disclaimer now go to the Disclaimer page */
+if(location.hash==="#disclaimer") location.replace("/disclaimer.html");
 
 /* footer: "Add company" opens the planet's form */
 var add=$("#f-add"); var openForm=function(){ var b=document.querySelector(".sx-bubble"); if(b){ window.scrollTo({top:0,behavior:"smooth"}); setTimeout(function(){ b.click(); },400); } };
