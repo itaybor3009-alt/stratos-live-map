@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Disclaimer — Stratos Israeli Defense Tech Ecosystem</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050508%27/%3E%3Cpath d=%27M14 30a26 14 0 0 1 36 0%27 stroke=%27%238b36ff%27 stroke-width=%275%27 fill=%27none%27/%3E%3Ctext x=%2732%27 y=%2754%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2732%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050508%27/%3E%3Cpath d=%27M14 30a26 14 0 0 1 36 0%27 stroke=%27%238620FE%27 stroke-width=%275%27 fill=%27none%27/%3E%3Ctext x=%2732%27 y=%2754%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2732%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Same design tokens as the map page (Figma "Stratos – Defense Tech Map") */
 :root{
   --bg:#050508; --foot:#030305; --line:rgba(255,255,255,.08); --rule:rgba(255,255,255,.10);
-  --muted:#8a8aa3; --dim:#6e6e85; --link:#8b9bff; --grad:linear-gradient(90deg,#1747ff,#8b36ff);
+  --muted:#8a8aa3; --dim:#83839c; --link:#8b9bff; --grad:linear-gradient(90deg,#1B53FF,#8620FE);
   --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Space Grotesk',system-ui,sans-serif;
-  --wrap:1312px; --gut:64px; --theme:#5b4cff; --theme-rgb:91,76,255;
+  --wrap:1312px; --gut:64px; --theme:#8620FE; --theme-rgb:134,32,254;
 }
 *{box-sizing:border-box}
 html,body{min-height:100%}
@@ -51,14 +51,22 @@ footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;gap:24px;justify-
   .panel{padding:26px 22px}
   main{padding:36px 0 56px}
 }
+.skip{position:absolute;left:12px;top:-80px;z-index:11000;background:#fff;color:#000;padding:12px 18px;border-radius:10px;font:700 14px var(--sans)}.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+main:focus{outline:none}
 </style>
+<link rel="stylesheet" href="/a11y-modes.css">
+<script>try{var s=JSON.parse(localStorage.getItem("stratosA11y")||"{}"),c=document.documentElement.classList;if(s.size>100)c.add("ax-z"+s.size);if(s.colour)c.add("ax-"+s.colour);["font","space","lh","links","focus","cursor","motion"].forEach(function(k){if(s[k])c.add("ax-"+(k==="motion"?"nomotion":k))})}catch(e){}</script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to the content</a>
 <header class="top">
   <div class="wrap">
     <nav class="nav" aria-label="Main">
       <a href="/">MAP</a>
       <a href="/disclaimer.html" class="on" aria-current="page">DISCLAIMER</a>
+      <a href="/accessibility.html">ACCESSIBILITY</a>
       <a href="/" class="back">← BACK TO THE MAP</a>
     </nav>
     <div class="brand">
@@ -70,7 +78,7 @@ footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;gap:24px;justify-
   </div>
 </header>
 
-<main>
+<main id="content" tabindex="-1">
   <div class="wrap">
     <div class="sec-h"><h1>Disclaimer</h1></div>
     <div class="sec-rule"></div>
@@ -86,5 +94,6 @@ footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;gap:24px;justify-
     <span>Logos are trademarks of their respective owners · For research purposes only</span>
   </div>
 </footer>
+<script src="/a11y-widget.js" defer></script>
 </body>
 </html>

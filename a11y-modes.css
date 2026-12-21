@@ -1,0 +1,68 @@
+/* What each accessibility option does to the page. a11y-widget.js only adds or
+   removes these classes on <html>. Never filter, zoom or transform html/body:
+   it breaks fixed and sticky elements. */
+
+/* ── Text size (the pages use px, so whole regions are zoomed) ── */
+html.ax-z115 body>header,html.ax-z115 body>.bar,html.ax-z115 body>main,html.ax-z115 body>footer,html.ax-z115 .sx-ov .sx-modal{zoom:1.15}
+html.ax-z130 body>header,html.ax-z130 body>.bar,html.ax-z130 body>main,html.ax-z130 body>footer,html.ax-z130 .sx-ov .sx-modal{zoom:1.3}
+html.ax-z150 body>header,html.ax-z150 body>.bar,html.ax-z150 body>main,html.ax-z150 body>footer,html.ax-z150 .sx-ov .sx-modal{zoom:1.5}
+/* a tall filter bar must not stick and cover the screen */
+html.ax-z115 body>.bar,html.ax-z130 body>.bar,html.ax-z150 body>.bar{position:static}
+@media (max-width:760px){
+  html.ax-z130 .sx-ov .sx-modal,html.ax-z150 .sx-ov .sx-modal{zoom:1.15}
+}
+
+/* ── Readable font and spacing ── */
+html.ax-font{--sans:Verdana,Arial,sans-serif;--mono:Arial,Verdana,sans-serif}
+html.ax-font body,html.ax-font body :not(.ax-root):not(.ax-root *){font-family:Verdana,Arial,sans-serif!important}
+html.ax-space body>*:not(.ax-root),html.ax-space body>*:not(.ax-root) *{letter-spacing:.08em!important;word-spacing:.18em!important}
+html.ax-lh body>*:not(.ax-root),html.ax-lh body>*:not(.ax-root) *:not(img):not(svg){line-height:1.9!important}
+
+/* ── Colour: one at a time ── */
+html.ax-mono body>header,html.ax-mono body>.bar,html.ax-mono body>main,html.ax-mono body>footer,html.ax-mono .sx-modal{filter:grayscale(1)}
+html.ax-lowsat body>header,html.ax-lowsat body>.bar,html.ax-lowsat body>main,html.ax-lowsat body>footer,html.ax-lowsat .sx-modal{filter:saturate(.45)}
+html.ax-highsat body>header,html.ax-highsat body>.bar,html.ax-highsat body>main,html.ax-highsat body>footer,html.ax-highsat .sx-modal{filter:saturate(1.8)}
+
+/* dark high contrast */
+html.ax-dark{--bg:#000;--bar:#000;--foot:#000;--text:#fff;--muted:#fff;--dim:#eee;--soft:#fff;--count:#fff;--dash:#fff;--link:#ffe500;--line:#fff;--rule:#fff}
+html.ax-dark .hero-art,html.ax-dark .top:before{display:none}
+html.ax-dark body,html.ax-dark .hero{background:#000}
+html.ax-dark .chip{background:#000;border-color:#fff;color:#fff}
+html.ax-dark .chip.on{background:#ffe500;border-color:#ffe500;color:#000}
+html.ax-dark .chip.on small{color:#000}
+html.ax-dark .search{border-color:#fff;background:#000}
+html.ax-dark .panel{border:2px solid #fff}
+html.ax-dark .panel .sub,html.ax-dark .panel .legal{color:#000}
+
+/* light contrast */
+html.ax-light{--bg:#fff;--bar:#fff;--foot:#fff;--text:#000;--muted:#111;--dim:#222;--soft:#000;--count:#222;--dash:#555;--link:#0a2a9e;--line:#555;--rule:#555}
+html.ax-light .hero-art,html.ax-light .top:before{display:none}
+html.ax-light body,html.ax-light .hero{background:#fff;color:#000}
+html.ax-light .nav a:hover,html.ax-light .nav a.on,html.ax-light .view:hover,html.ax-light .f-links a:hover,html.ax-light .f-links button:hover{color:#000}
+html.ax-light .chip{background:#fff;border-color:#333;color:#000}
+html.ax-light .chip.on{background:#000;border-color:#000;color:#fff}
+html.ax-light .chip.on small{color:#fff}
+html.ax-light .search{border-color:#333;background:#fff}
+html.ax-light .search input{color:#000}
+html.ax-light .panel{border:2px solid #333}
+/* the Stratos logo is white: turn it black on white. Company logos keep their colours */
+html.ax-light img[src$="stratos-logo.svg"]:not(.sx-modal img):not(.sx-bubble img){filter:brightness(0)}
+
+/* ── Navigation help ── */
+html.ax-links body>*:not(.ax-root) a:not(.co):not(.skip),html.ax-links .view{text-decoration:underline!important;background:#ffe500!important;color:#000!important;padding:2px 4px}
+html.ax-links .nav-r span{text-decoration-color:#000}
+html.ax-links .co{outline:2px dashed #1B53FF;outline-offset:-2px}
+html.ax-focus body :focus-visible{outline:4px solid #ff8a00!important;outline-offset:2px!important;box-shadow:0 0 0 8px #000!important}
+html.ax-cursor,html.ax-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l17 11h-7.5l4 8-3.6 1.6-3.8-8L3 20z' fill='black' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") 6 4,auto!important}
+html.ax-nomotion{scroll-behavior:auto!important}
+html.ax-nomotion *,html.ax-nomotion *::before,html.ax-nomotion *::after{animation:none!important;transition:none!important}
+html.ax-read .co{cursor:help}
+
+/* narrow screens: the accessibility button sits in the bottom corner, the footer leaves room for it */
+@media (max-width:1100px){ body>footer{padding-bottom:56px} }
+/* phones: the header has no spare width, so it grows less than the rest of the page */
+@media (max-width:760px){
+  html.ax-z115 body>header,html.ax-z130 body>header,html.ax-z150 body>header{zoom:1.15}
+  html.ax-z115 .search,html.ax-z130 .search,html.ax-z150 .search{width:calc(86vw - 150px)}
+}
+@media (min-width:1101px){ html.ax-z150 .sx-dock{width:220px;height:220px} }

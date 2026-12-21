@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stratos — Israeli Defense Tech Ecosystem</title>
 <meta name="description" content="The Israeli defense, HLS and dual-use technology ecosystem — startups, public companies, investors, primes and programs. By Stratos Ventures.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050508%27/%3E%3Cpath d=%27M14 30a26 14 0 0 1 36 0%27 stroke=%27%238b36ff%27 stroke-width=%275%27 fill=%27none%27/%3E%3Ctext x=%2732%27 y=%2754%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2732%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050508%27/%3E%3Cpath d=%27M14 30a26 14 0 0 1 36 0%27 stroke=%27%238620FE%27 stroke-width=%275%27 fill=%27none%27/%3E%3Ctext x=%2732%27 y=%2754%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2732%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="/api/companies" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://v5.airtableusercontent.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,11 +15,11 @@
 :root{
   --bg:#050508; --bar:rgba(7,7,12,.92); --foot:#030305;
   --line:rgba(255,255,255,.08); --rule:rgba(255,255,255,.10);
-  --text:#fff; --muted:#8a8aa3; --dim:#6e6e85; --soft:#c9c9d6; --count:#7c7c92; --dash:#3a3a52;
-  --link:#8b9bff; --grad:linear-gradient(90deg,#1747ff,#8b36ff);
+  --text:#fff; --muted:#8a8aa3; --dim:#83839c; --soft:#c9c9d6; --count:#7c7c92; --dash:#3a3a52;
+  --link:#8b9bff; --grad:linear-gradient(90deg,#1B53FF,#8620FE);
   --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Space Grotesk',system-ui,sans-serif;
   --wrap:1312px; --gut:64px;
-  --theme:#5b4cff; --theme-rgb:91,76,255;   /* Stratos theme colour: change here */
+  --theme:#8620FE; --theme-rgb:134,32,254;   /* Stratos theme colour: change here */
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:150px}
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit}
 .nav a{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--muted);transition:color .15s}
 .nav a:hover,.nav a.on{color:#fff}
 .search{display:flex;align-items:center;gap:10px;width:290px;height:41px;padding:0 14px;margin-left:0;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.04);transition:border-color .15s,background .15s}
-.search:focus-within{border-color:rgba(139,155,255,.7);background:rgba(255,255,255,.07)}
+.search:focus-within{outline:2px solid var(--link);outline-offset:2px;border-color:rgba(139,155,255,.7);background:rgba(255,255,255,.07)}
 .search svg{flex:none;color:var(--muted)}
 .search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:400 14px var(--sans)}
 .search input::placeholder{color:var(--dim)}
@@ -47,10 +47,6 @@ button{font:inherit;color:inherit}
 .edition{margin-top:0;font:500 11px var(--mono);letter-spacing:.3em;color:var(--link);text-transform:uppercase}
 /* soft theme-colour line: thick in the middle, thinning to nothing at the ends */
 .taper{width:240px;max-width:60vw;height:3px;margin:18px 0 16px;background:linear-gradient(90deg,transparent,var(--theme) 30%,var(--theme) 70%,transparent);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);opacity:.9;filter:drop-shadow(0 0 6px rgba(var(--theme-rgb),.8))}
-/* "Remove your company" link: same style as the menu, top right, above the planet */
-.nav-r{position:absolute;top:28px;right:var(--gut);height:41px;display:flex;align-items:center;z-index:4;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--muted);transition:color .15s;text-transform:uppercase}
-.nav-r span{text-decoration:underline;text-decoration-color:#3d6bff;text-decoration-thickness:1px;text-underline-offset:6px}
-.nav-r:hover{color:#fff}.nav-r:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 /* planet: level with the Stratos logo block, right side */
 .sx-dock{position:absolute;top:240px;right:calc(var(--gut) - 24px);width:270px;height:270px;z-index:3}
 
@@ -73,7 +69,7 @@ main{padding:24px 0 90px}
 .group-h b{font-weight:500;color:var(--dim);letter-spacing:.1em}
 .sec{padding-top:32px;scroll-margin-top:150px}
 .sec-h{display:flex;align-items:flex-end;gap:16px;min-height:38px}
-.sec-h h2{margin:0;font:500 30px/1.25 var(--sans);letter-spacing:-.02em;flex:1;min-width:0}
+.sec-h h3{margin:0;font:500 30px/1.25 var(--sans);letter-spacing:-.02em;flex:1;min-width:0}
 .sec-meta{flex:none;display:flex;gap:14px;align-items:center;padding-bottom:7px;font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--count);white-space:nowrap}
 .sec-meta i{font-style:normal;color:var(--dash)}
 .view{background:none;border:0;padding:0;cursor:pointer;font:500 11px var(--mono);letter-spacing:.14em;color:var(--link);text-transform:uppercase}
@@ -82,7 +78,7 @@ main{padding:24px 0 90px}
 .sec-rule:before{content:"";position:absolute;left:0;top:0;width:120px;height:2px;background:var(--grad)}
 .panel{background:#fff;border-radius:20px;padding:24px 32px}
 .panel.one{padding-top:10px;padding-bottom:10px}
-.sub{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a8aa3;margin:0 0 10px}
+.sub{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#62627a;margin:0 0 10px}
 .sub~.sub{margin-top:18px;padding-top:16px;border-top:1px solid #eceef5}
 /* full lines span the box; a part-filled last line is centred (tile width set by script) */
 .logos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;--gap:12px}
@@ -90,7 +86,7 @@ main{padding:24px 0 90px}
 .co{position:relative;height:61px;display:flex;align-items:center;justify-content:center;border-radius:12px;padding:6px 10px;cursor:pointer;transition:background .15s,box-shadow .15s,transform .15s}
 .co:hover{background:#f3f4fa;box-shadow:0 0 0 1px #e3e6f3;transform:translateY(-1px)}
 .co.nolink{cursor:default}
-.co:focus-visible{outline:2px solid #6366f1;outline-offset:1px}
+.co:focus-visible{outline:2px solid #1B53FF;outline-offset:1px}
 .co img{display:block;max-width:100%;max-height:44px;width:auto;height:auto;object-fit:contain;opacity:0;transition:opacity .35s}
 .co img.on{opacity:1}
 .co.inv{background:#0d0d18}.co.inv:hover{background:#181828}
@@ -109,15 +105,15 @@ footer{background:var(--foot);border-top:1px solid var(--line)}
 footer .wrap{padding-top:40px;padding-bottom:40px}
 .f-top{display:flex;align-items:center;gap:24px}
 .f-top img{width:176px;height:auto;display:block}
-.f-links{margin-left:auto;display:flex;gap:24px;flex-wrap:wrap}
-.f-links a{font:500 11px var(--mono);letter-spacing:.12em;color:var(--muted);cursor:pointer}
-.f-links a:hover{color:#fff}
+.f-links{margin-left:auto;display:flex;gap:14px 24px;flex-wrap:wrap;justify-content:flex-end}
+.f-links a,.f-links button{font:500 11px var(--mono);letter-spacing:.12em;color:var(--muted);cursor:pointer;background:none;border:0;padding:0}
+.f-links a:hover,.f-links button:hover{color:#fff}
 .f-rule{height:1px;background:var(--line);margin:28px 0}
 .f-bot{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;font:400 12px var(--sans);color:var(--dim)}
 
 /* ── Smaller screens ── */
 @media (max-width:1100px){ :root{--gut:32px} .sx-dock{width:210px;height:210px;top:270px;right:0} }
-@media (max-width:1000px) and (min-width:761px){ .sx-dock{top:14px;right:8px;width:160px;height:160px} .nav-r{top:176px;right:12px;height:auto;font-size:10px;letter-spacing:.08em;max-width:160px;text-align:center;line-height:1.4} .nav{right:170px;flex-wrap:wrap;row-gap:12px} }
+@media (max-width:1000px) and (min-width:761px){ .sx-dock{top:14px;right:8px;width:160px;height:160px} .nav{right:170px;flex-wrap:wrap;row-gap:12px} }
 /* tablets: the sticky filter bar stays one swipeable line so it doesn't eat the screen */
 @media (max-width:1200px){
   .bar .wrap{padding-top:14px;padding-bottom:14px}.bar .wrap:before{display:none}
@@ -134,7 +130,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
   .nav a{font-size:10.5px}
   .search{order:5;width:calc(100vw - 150px);height:40px;margin-top:2px}.search kbd{display:none}
   .sx-dock{top:6px;right:6px;width:118px;height:118px}
-  .nav-r{top:126px;right:6px;height:auto;width:118px;font-size:9px;letter-spacing:.06em;text-align:center;line-height:1.35}
+ 
   .brand{top:200px}
   .brand img{width:250px}
   .brand h1{font-size:13px;letter-spacing:.18em;padding:0 10px}
@@ -144,7 +140,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
   .chip{flex:none;padding:8px 13px;font-size:11px}
   .sec{padding-top:26px}
   .sec-h{flex-direction:column;align-items:flex-start;gap:6px}
-  .sec-h h2{font-size:22px}
+  .sec-h h3{font-size:22px}
   .sec-meta{padding-bottom:0}
   .sec-rule{margin:14px 0}
   .panel{padding:14px 12px;border-radius:16px}
@@ -152,12 +148,19 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
   .co{height:52px;padding:4px 6px}
   .co img{max-height:36px}
   .f-top{flex-direction:column;align-items:flex-start}
-  .f-links{margin-left:0;gap:16px}
+  .f-links{margin-left:0;gap:16px;justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:12px;top:-80px;z-index:11000;background:#fff;color:#000;padding:12px 18px;border-radius:10px;font:700 14px var(--sans)}.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+main:focus{outline:none}
 </style>
+<link rel="stylesheet" href="/a11y-modes.css">
+<script>try{var s=JSON.parse(localStorage.getItem("stratosA11y")||"{}"),c=document.documentElement.classList;if(s.size>100)c.add("ax-z"+s.size);if(s.colour)c.add("ax-"+s.colour);["font","space","lh","links","focus","cursor","motion"].forEach(function(k){if(s[k])c.add("ax-"+(k==="motion"?"nomotion":k))})}catch(e){}</script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to the map</a>
 
 <header class="hero" id="top">
   <!-- Background art: rebuilt from the Figma vector layers (bands, glows, fade) -->
@@ -168,16 +171,16 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
       <filter id="b70" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="35"/></filter>
       <filter id="b50" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="25"/></filter>
       <filter id="b30" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="15"/></filter>
-      <linearGradient id="g1" x1="0" x2="1" y1="0" y2="0"><stop offset=".06" stop-color="#0a1a6e"/><stop offset=".29" stop-color="#0a1a6e"/><stop offset=".43" stop-color="#081350" stop-opacity=".9"/><stop offset=".54" stop-color="#060a30" stop-opacity=".35"/><stop offset=".65" stop-color="#060a30" stop-opacity="0"/></linearGradient>
-      <linearGradient id="g2" x1="0" x2="1" y1="0" y2="0"><stop offset=".04" stop-color="#0e24a0"/><stop offset=".28" stop-color="#0e24a0"/><stop offset=".42" stop-color="#0b1870" stop-opacity=".9"/><stop offset=".54" stop-color="#080c3a" stop-opacity=".35"/><stop offset=".65" stop-color="#080c3a" stop-opacity="0"/></linearGradient>
-      <linearGradient id="g3" x1="0" x2="1" y1="0" y2="0"><stop offset=".01" stop-color="#2234ff"/><stop offset=".26" stop-color="#2234ff"/><stop offset=".42" stop-color="#4a2cd0" stop-opacity=".9"/><stop offset=".55" stop-color="#22104f" stop-opacity=".35"/><stop offset=".66" stop-color="#22104f" stop-opacity="0"/></linearGradient>
-      <linearGradient id="g4" x1="0" x2="1" y1="0" y2="0"><stop offset=".01" stop-color="#1e36d6"/><stop offset=".24" stop-color="#2530f0"/><stop offset=".35" stop-color="#2e2aee"/><stop offset=".45" stop-color="#5a2cc8" stop-opacity=".95"/><stop offset=".55" stop-color="#2a1460" stop-opacity=".55"/><stop offset=".66" stop-color="#0b0820" stop-opacity=".1"/></linearGradient>
-      <linearGradient id="g5" x1="0" x2="1" y1="0" y2="0"><stop offset=".03" stop-color="#6f86ff" stop-opacity=".9"/><stop offset=".33" stop-color="#7a7cff" stop-opacity=".7"/><stop offset=".51" stop-color="#7a5cff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="g1" x1="0" x2="1" y1="0" y2="0"><stop offset=".06" stop-color="#0C2776" stop-opacity="0.75"/><stop offset=".29" stop-color="#0C2776" stop-opacity="0.75"/><stop offset=".43" stop-color="#0C2776" stop-opacity="0.55"/><stop offset=".54" stop-color="#0C2776" stop-opacity="0.25"/><stop offset=".65" stop-color="#0C2776" stop-opacity="0"/></linearGradient>
+      <linearGradient id="g2" x1="0" x2="1" y1="0" y2="0"><stop offset=".04" stop-color="#0C2776"/><stop offset=".28" stop-color="#0C2776"/><stop offset=".42" stop-color="#0C2776" stop-opacity="0.8"/><stop offset=".54" stop-color="#0C2776" stop-opacity="0.3"/><stop offset=".65" stop-color="#0C2776" stop-opacity="0"/></linearGradient>
+      <linearGradient id="g3" x1="0" x2="1" y1="0" y2="0"><stop offset=".01" stop-color="#1B53FF"/><stop offset=".26" stop-color="#1B53FF"/><stop offset=".42" stop-color="#8620FE" stop-opacity="0.9"/><stop offset=".55" stop-color="#0C2776" stop-opacity="0.35"/><stop offset=".66" stop-color="#0C2776" stop-opacity="0"/></linearGradient>
+      <linearGradient id="g4" x1="0" x2="1" y1="0" y2="0"><stop offset=".01" stop-color="#1B53FF"/><stop offset=".24" stop-color="#1B53FF"/><stop offset=".35" stop-color="#1B53FF"/><stop offset=".45" stop-color="#8620FE" stop-opacity="0.95"/><stop offset=".55" stop-color="#0C2776" stop-opacity="0.55"/><stop offset=".66" stop-color="#0C2776" stop-opacity="0.1"/></linearGradient>
+      <linearGradient id="g5" x1="0" x2="1" y1="0" y2="0"><stop offset=".03" stop-color="#1B53FF" stop-opacity="0.9"/><stop offset=".33" stop-color="#1B53FF" stop-opacity="0.7"/><stop offset=".51" stop-color="#8620FE" stop-opacity="0"/></linearGradient>
       <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#050508" stop-opacity="0"/><stop offset=".7" stop-color="#050508" stop-opacity=".85"/><stop offset="1" stop-color="#050508"/></linearGradient>
     </defs>
     <rect width="1440" height="536" fill="#050508"/>
     <g clip-path="url(#artclip)">
-      <ellipse cx="710" cy="478" rx="650" ry="260" fill="#14205e" fill-opacity=".75" filter="url(#b120)"/>
+      <ellipse cx="710" cy="478" rx="650" ry="260" fill="#0C2776" fill-opacity=".75" filter="url(#b120)"/>
       <ellipse cx="1080" cy="788" rx="1226" ry="715" fill="none" stroke="url(#g1)" stroke-width="34" opacity=".9"/>
       <ellipse cx="1080" cy="788" rx="1186" ry="675" fill="none" stroke="url(#g2)" stroke-width="40" opacity=".95"/>
       <ellipse cx="1080" cy="788" rx="1101" ry="590" fill="none" stroke="url(#g3)" stroke-width="130" opacity=".5" filter="url(#b50)"/>
@@ -205,8 +208,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
       <div class="taper" aria-hidden="true"></div>
       <div class="edition">2027 Edition</div>
     </div>
-    <a class="nav-r" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jonathans.ovadia%40gmail.com&amp;su=Removal%20request%20%E2%80%93%20%5Bcompany%20name%5D&amp;body=Hi%20Stratos%20team%2C%0A%0AI%20am%20writing%20on%20behalf%20of%20my%20company%20and%20would%20like%20to%20request%20that%20it%20be%20removed%20from%20the%20Israeli%20Defense%20Tech%20Ecosystem%20map.%0A%0ATo%20confirm%20I%20represent%20the%20company%3A%0ACompany%20name%3A%0ACompany%20website%3A%0AMy%20full%20name%3A%0AMy%20role%20at%20the%20company%3A%0AMy%20work%20email%20(on%20the%20company's%20domain)%3A%0AMy%20LinkedIn%20profile%3A%0A%0AReason%20for%20removal%20(optional)%3A%0A%0AI%20confirm%20that%20I%20am%20authorized%20to%20make%20this%20request%20on%20behalf%20of%20the%20company.%0A(Tip%3A%20sending%20this%20from%20your%20company%20email%20address%20helps%20us%20confirm%20the%20request%20faster.)%0A%0AThank%20you%2C%0A" target="_blank" rel="noopener"><span>Remove your company from the map</span></a>
-    <div class="sx-dock" aria-label="Add your company"></div>
+    <div class="sx-dock"></div>
   </div>
 </header>
 
@@ -214,9 +216,10 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
   <div class="wrap"><div class="chips" id="chips" role="toolbar" aria-label="Filter by sector"></div></div>
 </div>
 
-<main class="loading">
+<main class="loading" id="content" tabindex="-1">
   <div class="wrap">
     <div id="map"></div>
+    <div class="sr-only" id="status" role="status" aria-live="polite"></div>
     <div class="empty" id="empty">No companies match your search.</div>
   </div>
 </main>
@@ -227,11 +230,10 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
       <img src="/stratos-logo.svg" alt="Stratos Ventures" width="176" height="64">
       <div class="f-links">
         <a href="#top">MAP</a>
-        <a href="#sectors">SECTORS</a>
-        <a href="#ecosystem">INVESTORS</a>
-        <a id="f-add" role="button" tabindex="0">ADD COMPANY</a>
+        <button type="button" id="f-add">ADD YOUR COMPANY</button>
         <a href="/disclaimer.html" target="_blank" rel="noopener">DISCLAIMER</a>
-        <a href="#about">CONTACT</a>
+        <a href="/accessibility.html" target="_blank" rel="noopener">ACCESSIBILITY</a>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jonathans.ovadia%40gmail.com&amp;su=Removal%20request%20%E2%80%93%20%5Bcompany%20name%5D&amp;body=Hi%20Stratos%20team%2C%0A%0AI%20am%20writing%20on%20behalf%20of%20my%20company%20and%20would%20like%20to%20request%20that%20it%20be%20removed%20from%20the%20Israeli%20Defense%20Tech%20Ecosystem%20map.%0A%0ATo%20confirm%20I%20represent%20the%20company%3A%0ACompany%20name%3A%0ACompany%20website%3A%0AMy%20full%20name%3A%0AMy%20role%20at%20the%20company%3A%0AMy%20work%20email%20(on%20the%20company's%20domain)%3A%0AMy%20LinkedIn%20profile%3A%0A%0AReason%20for%20removal%20(optional)%3A%0A%0AI%20confirm%20that%20I%20am%20authorized%20to%20make%20this%20request%20on%20behalf%20of%20the%20company.%0A(Tip%3A%20sending%20this%20from%20your%20company%20email%20address%20helps%20us%20confirm%20the%20request%20faster.)%0A%0AThank%20you%2C%0A" target="_blank" rel="noopener">REMOVE YOUR COMPANY FROM THE MAP</a>
       </div>
     </div>
     <div class="f-rule"></div>
@@ -241,7 +243,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
     </div>
   </div>
 </footer>
-<div class="tip" id="tip" role="tooltip"></div>
+<div class="tip" id="tip" aria-hidden="true"></div>
 
 <script>
 (function(){
@@ -344,7 +346,7 @@ function layoutTiles(){
 /* ── render ── */
 function tileHTML(c){
   var lab=esc(c.name);
-  var open = c.url ? '<a class="co' : '<div tabindex="0" class="co nolink', close = c.url ? "</a>" : "</div>";
+  var open = c.url ? '<a class="co' : '<div role="img" tabindex="0" class="co nolink', close = c.url ? "</a>" : "</div>";
   var attrs = (c.url ? '" href="'+esc(c.url)+'" target="_blank" rel="noopener' : "")+'" aria-label="'+lab+'" data-i="'+c.i+'">';
   if(!c.logo) return open+attrs+'<span class="nm">'+lab+"</span>"+close;
   return open+" wait"+attrs+
@@ -372,7 +374,7 @@ function boxHTML(g,keys){
   var pid=pillFor(keys);
   var meta='<div class="sec-meta"><span>'+n+(n===1?" company":" companies")+"</span>"+
     (active==="all" ? '<i>—</i><button class="view" type="button" data-pill="'+pid+'">View all ↗</button>' : '<i>—</i><button class="view" type="button" data-pill="all">Show all sectors</button>')+"</div>";
-  return { n:n, key:keys[0], html:'<section class="sec" id="'+g.id+"-"+keys.join("-")+'"><div class="sec-h"><h2>'+esc(title)+"</h2>"+meta+'</div><div class="sec-rule"></div><div class="panel">'+body+"</div></section>" };
+  return { n:n, key:keys[0], html:'<section class="sec" id="'+g.id+"-"+keys.join("-")+'"><div class="sec-h"><h3>'+esc(title)+"</h3>"+meta+'</div><div class="sec-rule"></div><div class="panel">'+body+"</div></section>" };
 }
 function render(){
   var html="", shown=0;
@@ -380,13 +382,14 @@ function render(){
     var boxes=g.boxes.map(function(keys){ return boxHTML(g,keys); }).filter(Boolean);
     if(!boxes.length) return;
     var total=boxes.reduce(function(a,b){ return a+b.n; },0); shown+=total;
-    html+='<div class="group" id="'+g.id+'"><div class="group-h">'+esc(g.title)+" <b>"+total+"</b></div>";
+    html+='<div class="group" id="'+g.id+'"><h2 class="group-h">'+esc(g.title)+" <b>"+total+"</b></h2>";
     boxes.forEach(function(b){ html+=b.html; });
     html+="</div>";
   });
   $("#map").innerHTML=html;
   layoutTiles();
   $("#empty").classList.toggle("show", !shown && !!all.length);
+  if(all.length) $("#status").textContent = shown ? shown+(shown===1?" company":" companies")+" shown" : "No companies match your search.";
 }
 function renderChips(){
   var count=function(p){ return all.filter(function(c){ return p.k.indexOf(c.key)>-1; }).length; };
@@ -396,7 +399,9 @@ function renderChips(){
   $("#chips").innerHTML=html;
 }
 function setPill(id){
+  var had=document.activeElement && document.activeElement.closest && document.activeElement.closest("[data-pill]");
   active=id; renderChips(); render();
+  if(had){ var f=$("#chips .chip.on"); if(f) f.focus({preventScroll:true}); }
   var on=$("#chips .chip.on"); if(on && on.scrollIntoView) on.scrollIntoView({block:"nearest",inline:"center"});
   var mapTop=$("#map").getBoundingClientRect().top+window.scrollY-barH()-8;
   if(window.scrollY>mapTop) window.scrollTo({top:mapTop,behavior:"smooth"});
@@ -436,12 +441,17 @@ window.addEventListener("scroll",function(){ if(tipFor){ tip.classList.remove("s
 /* old links ending in #disclaimer now go to the Disclaimer page */
 if(location.hash==="#disclaimer") location.replace("/disclaimer.html");
 
-/* footer: "Add company" opens the planet's form */
-var add=$("#f-add"); var openForm=function(){ var b=document.querySelector(".sx-bubble"); if(b){ window.scrollTo({top:0,behavior:"smooth"}); setTimeout(function(){ b.click(); },400); } };
-add.addEventListener("click",openForm); add.addEventListener("keydown",function(e){ if(e.key==="Enter") openForm(); });
+/* footer: "Add your company" scrolls up, then opens the planet's form */
+var add=$("#f-add"), waiting=false;
+add.addEventListener("click",function(){
+  var b=document.querySelector(".sx-bubble"); if(!b||waiting) return; waiting=true;
+  var calm=document.documentElement.classList.contains("ax-nomotion") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  window.scrollTo({top:0,behavior:calm?"instant":"smooth"});
+  var t0=Date.now(); (function wait(){ if(window.scrollY<2 || Date.now()-t0>3000){ waiting=false; b.click(); } else requestAnimationFrame(wait); })();
+});
 
 /* placeholders while loading */
-(function(){ var h=""; GROUPS[0].boxes.slice(0,3).forEach(function(k){ h+='<section class="sec"><div class="sec-h"><h2>'+esc(NAMES[k[0]])+'</h2></div><div class="sec-rule"></div><div class="panel"><div class="logos">'+new Array(17).join('<div class="co wait"></div>')+"</div></div></section>"; }); $("#map").innerHTML='<div class="group">'+h+"</div>"; layoutTiles(); })();
+(function(){ var h=""; GROUPS[0].boxes.slice(0,3).forEach(function(k){ h+='<section class="sec"><div class="sec-h"><h3>'+esc(NAMES[k[0]])+'</h3></div><div class="sec-rule"></div><div class="panel"><div class="logos">'+new Array(17).join('<div class="co wait"></div>')+"</div></div></section>"; }); $("#map").innerHTML='<div class="group">'+h+"</div>"; layoutTiles(); })();
 
 /* ── data ── */
 function load(){
@@ -473,5 +483,6 @@ var rz; window.addEventListener("resize",function(){ clearTimeout(rz); rz=setTim
 </script>
 <script src="/apply-options.js" defer></script>
 <script src="/apply-widget.js" defer></script>
+<script src="/a11y-widget.js" defer></script>
 </body>
 </html>
