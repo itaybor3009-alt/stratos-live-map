@@ -59,7 +59,7 @@ html.ax-nomotion *,html.ax-nomotion *::before,html.ax-nomotion *::after{animatio
 html.ax-read .co{cursor:help}
 
 /* narrow screens: the accessibility button sits in the bottom corner, the footer leaves room for it */
-@media (max-width:1100px){ body>footer{padding-bottom:56px} }
+@media (max-width:1100px){ body>footer{padding-bottom:72px} }
 /* phones: the header has no spare width, so it grows less than the rest of the page */
 @media (max-width:760px){
   html.ax-z115 body>header,html.ax-z130 body>header,html.ax-z150 body>header{zoom:1.15}

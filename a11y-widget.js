@@ -100,10 +100,10 @@
     var SANS = "font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif", MONO = "font-family:'JetBrains Mono',ui-monospace,monospace";
     var st = document.createElement("style");
     st.textContent = [
-      ".ax-btn{position:fixed;left:12px;top:60%;z-index:9000;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#1B53FF;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}",
+      ".ax-btn{position:fixed;left:12px;top:calc(50% - 24px);z-index:9000;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#1B53FF;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}",
       ".ax-btn svg{width:100%;height:100%;display:block}",
       ".ax-btn:focus-visible{outline:3px solid #ffe500!important;outline-offset:4px}",
-      "@media (max-width:1100px){.ax-btn{top:auto;bottom:12px;left:8px;width:44px;height:44px}}",
+      "@media (max-width:1100px){.ax-btn{top:auto;bottom:24px;left:8px;width:44px;height:44px}}",
       ".ax-veil{position:fixed;inset:0;z-index:9400}",
       ".ax-panel{position:fixed;left:0;top:0;bottom:0;z-index:9500;width:400px;max-width:100%;display:flex;flex-direction:column;background:#12122a;color:#fff;box-shadow:0 0 60px rgba(0,0,0,.6);border-right:1px solid rgba(255,255,255,.14);" + SANS + "}",
       "@media (max-width:600px){.ax-panel{width:100%;border:0}}",
@@ -140,7 +140,7 @@
     function el(tag, cls, inner) { var e = document.createElement(tag); e.className = cls; if (inner) e.innerHTML = inner; return e; }
     var root = el("div", "ax-root");
     var btn = el("button", "ax-btn",
-      '<svg viewBox="0 0 366 366" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round">' +
+      '<svg viewBox="0 12 366 366" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round">' +
       '<circle cx="183" cy="101" r="26" fill="#fff" stroke="none"/>' +
       '<path d="M106 120Q150 139 183 139Q216 139 260 120" stroke-width="29"/>' +
       '<path d="M159 134H207L204 185L210 217H156L162 185Z" fill="#fff" stroke="none"/>' +
