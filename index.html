@@ -63,10 +63,18 @@ button{font:inherit;color:inherit}
 .chip:focus-visible,.view:focus-visible,.nav a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 
 /* ── Sections ── */
-main{padding:24px 0 90px}
-.group{padding-top:40px}
-.group-h{display:flex;align-items:baseline;gap:14px;margin:0 0 8px;font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--link)}
-.group-h b{font-weight:500;color:var(--dim);letter-spacing:.1em}
+main{padding:0 0 90px}
+/* group banner (Figma "Option 1 — Arc"): the hero arc mirrored at 80%, darkened, fading out before the title */
+.group+.group{margin-top:64px}
+/* below 1440px the arc narrows with the screen, so it always ends about 2/3 across; the title starts under it */
+.ban{--art:260px;position:relative;overflow:hidden}
+.ban-art{position:absolute;left:0;top:0;width:min(100%,1440px);height:var(--art);overflow:hidden}
+.ban:after{content:"";position:absolute;left:0;right:0;top:0;height:var(--art);background:linear-gradient(180deg,rgba(5,5,8,0) 35%,#050508 92%)}
+.ban .wrap{position:relative;z-index:1;padding-top:calc(var(--art)*.757);padding-bottom:6px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.ban h2{margin:0;font:500 min(52px,calc((100vw - 2*var(--gut) - 90px)/12.95))/1.1 var(--sans);letter-spacing:-.035em;color:#b3a6ff}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.ban h2{background:linear-gradient(90deg,#9db0ff,#c99bff);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.ban-n{flex:none;font:400 28px/1 var(--mono);color:#b9c3ff;padding-bottom:7px}
+.ban+.wrap>.sec:first-child{padding-top:40px}
 .sec{padding-top:32px;scroll-margin-top:150px}
 .sec-h{display:flex;align-items:flex-end;gap:16px;min-height:38px}
 .sec-h h3{margin:0;font:500 30px/1.25 var(--sans);letter-spacing:-.02em;flex:1;min-width:0}
@@ -138,6 +146,12 @@ footer .wrap{padding-top:40px;padding-bottom:40px}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:none;padding:8px 13px;font-size:11px}
+  .group+.group{margin-top:44px}
+  .ban{--art:150px}
+  .ban .wrap{gap:12px}
+  .ban h2{font-size:min(44px,calc((100vw - 2*var(--gut) - 47px)/12.95))}
+  .ban-n{font-size:18px;padding-bottom:4px}
+  .ban+.wrap>.sec:first-child{padding-top:24px}
   .sec{padding-top:26px}
   .sec-h{flex-direction:column;align-items:flex-start;gap:6px}
   .sec-h h3{font-size:22px}
@@ -177,6 +191,25 @@ main:focus{outline:none}
       <linearGradient id="g4" x1="0" x2="1" y1="0" y2="0"><stop offset=".01" stop-color="#1B53FF"/><stop offset=".24" stop-color="#1B53FF"/><stop offset=".35" stop-color="#1B53FF"/><stop offset=".45" stop-color="#8620FE" stop-opacity="0.95"/><stop offset=".55" stop-color="#0C2776" stop-opacity="0.55"/><stop offset=".66" stop-color="#0C2776" stop-opacity="0.1"/></linearGradient>
       <linearGradient id="g5" x1="0" x2="1" y1="0" y2="0"><stop offset=".03" stop-color="#1B53FF" stop-opacity="0.9"/><stop offset=".33" stop-color="#1B53FF" stop-opacity="0.7"/><stop offset=".51" stop-color="#8620FE" stop-opacity="0"/></linearGradient>
       <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#050508" stop-opacity="0"/><stop offset=".7" stop-color="#050508" stop-opacity=".85"/><stop offset="1" stop-color="#050508"/></linearGradient>
+      <!-- group banners: same arc as the hero, with the darker colours from Figma "Option 1 — Arc" -->
+      <linearGradient id="b1" x1="0" x2="1" y1="0" y2="0"><stop offset="0.06" stop-color="#0a1a6e"/><stop offset="0.288" stop-color="#0a1a6e"/><stop offset="0.427" stop-color="#081350" stop-opacity="0.9"/><stop offset="0.541" stop-color="#060a30" stop-opacity="0.35"/><stop offset="0.647" stop-color="#060a30" stop-opacity="0"/></linearGradient>
+      <linearGradient id="b2" x1="0" x2="1" y1="0" y2="0"><stop offset="0.045" stop-color="#0e24a0"/><stop offset="0.281" stop-color="#0e24a0"/><stop offset="0.424" stop-color="#0b1870" stop-opacity="0.9"/><stop offset="0.542" stop-color="#080c3a" stop-opacity="0.35"/><stop offset="0.652" stop-color="#080c3a" stop-opacity="0"/></linearGradient>
+      <linearGradient id="b3" x1="0" x2="1" y1="0" y2="0"><stop offset="0.01" stop-color="#2234ff"/><stop offset="0.264" stop-color="#2234ff"/><stop offset="0.418" stop-color="#4a2cd0" stop-opacity="0.9"/><stop offset="0.545" stop-color="#22104f" stop-opacity="0.35"/><stop offset="0.663" stop-color="#22104f" stop-opacity="0"/></linearGradient>
+      <linearGradient id="b4" x1="0" x2="1" y1="0" y2="0"><stop offset="0.01" stop-color="#1e36d6"/><stop offset="0.237" stop-color="#2530f0"/><stop offset="0.355" stop-color="#2e2aee"/><stop offset="0.455" stop-color="#5a2cc8" stop-opacity="0.95"/><stop offset="0.545" stop-color="#2a1460" stop-opacity="0.55"/><stop offset="0.663" stop-color="#0b0820" stop-opacity="0.1"/></linearGradient>
+      <linearGradient id="b5" x1="0" x2="1" y1="0" y2="0"><stop offset="0.029" stop-color="#6f86ff" stop-opacity="0.9"/><stop offset="0.334" stop-color="#7a7cff" stop-opacity="0.7"/><stop offset="0.509" stop-color="#7a5cff" stop-opacity="0"/></linearGradient>
+      <g id="arc">
+        <g clip-path="url(#artclip)">
+          <ellipse cx="710" cy="478" rx="650" ry="260" fill="#14205e" fill-opacity=".75" filter="url(#b120)"/>
+          <ellipse cx="1080" cy="788" rx="1226" ry="715" fill="none" stroke="url(#b1)" stroke-width="34" opacity=".9"/>
+          <ellipse cx="1080" cy="788" rx="1186" ry="675" fill="none" stroke="url(#b2)" stroke-width="40" opacity=".95"/>
+          <ellipse cx="1080" cy="788" rx="1101" ry="590" fill="none" stroke="url(#b3)" stroke-width="130" opacity=".5" filter="url(#b50)"/>
+          <ellipse cx="1080" cy="788" rx="1101" ry="590" fill="none" stroke="url(#b4)" stroke-width="92"/>
+          <ellipse cx="1080" cy="788" rx="1146" ry="635" fill="none" stroke="url(#b5)" stroke-width="1.2" opacity=".8"/>
+          <ellipse cx="660" cy="409" rx="280" ry="85" fill="#d6e0ff" fill-opacity=".85" filter="url(#b70)"/>
+          <ellipse cx="660" cy="406" rx="100" ry="30" fill="#fff" fill-opacity=".9" filter="url(#b30)"/>
+        </g>
+        <rect x="0" y="146" width="1440" height="303" fill="url(#fade)"/>
+      </g>
     </defs>
     <rect width="1440" height="536" fill="#050508"/>
     <g clip-path="url(#artclip)">
@@ -217,8 +250,8 @@ main:focus{outline:none}
 </div>
 
 <main class="loading" id="content" tabindex="-1">
+  <div id="map"></div>
   <div class="wrap">
-    <div id="map"></div>
     <div class="sr-only" id="status" role="status" aria-live="polite"></div>
     <div class="empty" id="empty">No companies match your search.</div>
   </div>
@@ -344,6 +377,7 @@ function layoutTiles(){
 }
 
 /* ── render ── */
+var ARC='<svg class="ban-art" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arc" transform="matrix(-.8 0 0 .8 1080 -31.4)"/></svg>';
 function tileHTML(c){
   var lab=esc(c.name);
   var open = c.url ? '<a class="co' : '<div role="img" tabindex="0" class="co nolink', close = c.url ? "</a>" : "</div>";
@@ -382,9 +416,9 @@ function render(){
     var boxes=g.boxes.map(function(keys){ return boxHTML(g,keys); }).filter(Boolean);
     if(!boxes.length) return;
     var total=boxes.reduce(function(a,b){ return a+b.n; },0); shown+=total;
-    html+='<div class="group" id="'+g.id+'"><h2 class="group-h">'+esc(g.title)+" <b>"+total+"</b></h2>";
+    html+='<div class="group" id="'+g.id+'"><div class="ban">'+ARC+'<div class="wrap"><h2>'+esc(g.title)+'</h2><span class="ban-n">'+total+'<span class="sr-only">'+(total===1?" company":" companies")+'</span></span></div></div><div class="wrap">';
     boxes.forEach(function(b){ html+=b.html; });
-    html+="</div>";
+    html+="</div></div>";
   });
   $("#map").innerHTML=html;
   layoutTiles();
@@ -451,7 +485,7 @@ add.addEventListener("click",function(){
 });
 
 /* placeholders while loading */
-(function(){ var h=""; GROUPS[0].boxes.slice(0,3).forEach(function(k){ h+='<section class="sec"><div class="sec-h"><h3>'+esc(NAMES[k[0]])+'</h3></div><div class="sec-rule"></div><div class="panel"><div class="logos">'+new Array(17).join('<div class="co wait"></div>')+"</div></div></section>"; }); $("#map").innerHTML='<div class="group">'+h+"</div>"; layoutTiles(); })();
+(function(){ var h=""; GROUPS[0].boxes.slice(0,3).forEach(function(k){ h+='<section class="sec"><div class="sec-h"><h3>'+esc(NAMES[k[0]])+'</h3></div><div class="sec-rule"></div><div class="panel"><div class="logos">'+new Array(17).join('<div class="co wait"></div>')+"</div></div></section>"; }); $("#map").innerHTML='<div class="group"><div class="ban">'+ARC+'<div class="wrap"><h2>'+esc(GROUPS[0].title)+'</h2></div></div><div class="wrap">'+h+"</div></div>"; layoutTiles(); })();
 
 /* ── data ── */
 function load(){

@@ -25,7 +25,8 @@ html.ax-highsat body>header,html.ax-highsat body>.bar,html.ax-highsat body>main,
 
 /* dark high contrast */
 html.ax-dark{--bg:#000;--bar:#000;--foot:#000;--text:#fff;--muted:#fff;--dim:#eee;--soft:#fff;--count:#fff;--dash:#fff;--link:#ffe500;--line:#fff;--rule:#fff}
-html.ax-dark .hero-art,html.ax-dark .top:before{display:none}
+html.ax-dark .ban h2,html.ax-dark .ban-n{background:none;color:#fff}
+html.ax-dark .ban-art,html.ax-dark .ban:after,html.ax-dark .hero-art,html.ax-dark .top:before{display:none}
 html.ax-dark body,html.ax-dark .hero{background:#000}
 html.ax-dark .chip{background:#000;border-color:#fff;color:#fff}
 html.ax-dark .chip.on{background:#ffe500;border-color:#ffe500;color:#000}
@@ -36,7 +37,8 @@ html.ax-dark .panel .sub,html.ax-dark .panel .legal{color:#000}
 
 /* light contrast */
 html.ax-light{--bg:#fff;--bar:#fff;--foot:#fff;--text:#000;--muted:#111;--dim:#222;--soft:#000;--count:#222;--dash:#555;--link:#0a2a9e;--line:#555;--rule:#555}
-html.ax-light .hero-art,html.ax-light .top:before{display:none}
+html.ax-light .ban h2,html.ax-light .ban-n{background:none;color:#000}
+html.ax-light .ban-art,html.ax-light .ban:after,html.ax-light .hero-art,html.ax-light .top:before{display:none}
 html.ax-light body,html.ax-light .hero{background:#fff;color:#000}
 html.ax-light .nav a:hover,html.ax-light .nav a.on,html.ax-light .view:hover,html.ax-light .f-links a:hover,html.ax-light .f-links button:hover{color:#000}
 html.ax-light .chip{background:#fff;border-color:#333;color:#000}
